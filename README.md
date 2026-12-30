@@ -1,24 +1,25 @@
-# Touchdown Japan — Visual Culture Guide (2026–28)
+# Touchdown Japan — Warm Daylight Tokyo Film Guide (2026–2028)
 
-An open, click-anywhere **8-guide interactive explorer** for first-time visitors to Japan, featuring **9 bespoke Studio Ghibli × Japanese Ukiyo-e travel illustrations**, interactive **3D flip cards**, tappable decoders, and verified **2024–2028 travel intel**.
+A photo-rich, multi-screen **Warm Daylight Tokyo Film** travel magazine & interactive companion for first-time Japan visitors — with a manual **Dark Mode toggle (`☀️ / 🌙`)**, floating frosted-glass bottom dock (`Explore` | `Tools` | `Passport` | `SOS`), **14 real-world Japan photographs** + **9 editorial illustrations**, swipeable Instagram-style **Photo Stories**, **9 standalone travel tools**, a tactile **Eki Stamp Passport**, and full-screen **SOS Allergy Flashcards**.
 
 - **Custom URL:** https://touchdown-japan.cloud.run
 - **Default Cloud Run URL:** https://touchdown-japan-vjb45vzw3q-wl.a.run.app
 
-## What's Inside Each Guide
-0. **Before You Fly (`準備`)** — **2027 vs. 2028+ JESTA Radar**, **2027 Check-In Hotel Tax Shock Slider** (Tokyo 3% Apr ’27 incl. Airbnbs, Okinawa 2% Feb ’27, Kyoto 5-tier, Osaka), Filterable **Sell-Out Booking Timeline**, **Medication Import Quick-Check** (Adderall ban, Vyvanse, Sudafed, Codeine, Yakkan Shoumei), and **Pre-Flight App Checklist** (Visit Japan Web, NERV, Ecbo Cloak, GO Taxi, Google Lens, Suica + Skip PayPay).
-1. **Airport Arrival (`到着`)** — **First-Hour 4-Step strip**, Haneda vs. Narita switcher, **JR Pass Math with Pre/Post Jul 1, 2027 (+¥700 Nozomi) toggle**, **4-tab Hands-Free Baggage Playbook** (Ship to Hotel, Store at Airport up to 30 days, Coin Lockers & Ecbo Cloak, What Can/Cannot Ship), **Jan 2027 Arrival Card Q4 Reflex Check**, **Welcome Suica Mobile (180d iOS / Galaxy H1 2027)**, **Tokyo Tap-to-Ride** & **Apr 24, 2026 Power Bank rule**.
-2. **Trains & Luggage (`乗車`)** — Animated **Tokyo ↔ Osaka Escalator Flip**, **Mt. Fuji Seat `E` picker**, **Interactive Suitcase Size Checker**, **Automatic Taxi Door & Red `空車` Vacant Sign**, **Kyoto FY2027 Dual-Pricing Showdown** (`¥360` Bus vs. `¥220–¥260` Subway + Nijo Castle `¥2k`), and **Future Rail Radar (Mar 13, 2027 Suica Merge / teppay / Spring 2028 Hands-Free Gates)**.
-3. **The Konbini (`便利`)** — **Big 3 Konbini Switcher**, **Onigiri Kanji & Veg Decoder**, **Apr 1, 2027 1% Take-Out vs. 10% Eat-In Price Flip**, **Yen Coin & Bill Decoder** (¥1–¥10k incl. center holes on ¥5 & ¥50), Hot vs. Cold vending, **Cash Tray (`Karuton`)** & **1-2-3 Onigiri Wrapper** challenge.
-4. **Ramen & Dining (`満腹`)** — **Tabelog 3.5+ rating meter**, **TableCheck** booking note, **Allergy / Veg Show-Staff Cards**, ticket machine & *otoshi* tips, and **0%–20% Tipping Trap Tester**.
-5. **Streets & Shrines (`清潔`)** — **Shrine (`神社`) vs. Temple (`寺`) switcher** + **Temizu**, **Omikuji**, **Restroom handkerchief + Kabukicho/Roppongi tout-scam warning**, **Bike Cop Speed-Trap** (Blue Tickets ¥5k–¥12k, red criminal beer rule & fake-cop cash scams), Gion ¥10k fine & **4-item Trash Sorting Game**.
-6. **Ryokan, Onsen & WC (`極楽`)** — **Yukata LEFT-over-RIGHT** rule, **男/女 bath curtain** decoder, slip-on shoe & ryokan 10 AM tips + clickable **Washlet Control Panel Simulator**.
-7. **Last Day & Quiz (`達人`)** — **Last Day in Japan Checklist** (incl. Apr 24, 2026 max 2 power banks / no in-flight use), **2027 Tax-Free Direct vs. Domestic Connection Toggle** + **4 readiness checks**.
-
-### Built-In Extras
-- **Eki Stamp Passport (`localStorage`, 8 stamps)**
-- **Pocket Cheat Sheet** (Full-screen **Dietary & Allergy Show-Staff cards**, Must-Have 2026 Apps, survival phrases & `110`/`119`/`#7119`/`050-3816-2787`)
-- **2026–28 Intel Modal** (All verified rules, taxes, fees & sources)
+## What's Inside
+- **🧭 Explore** — Full-bleed editorial hero, circular **2027–28 Hot Drops** story bubbles (Jan ’27 Law Q4, Bag Ship, 3% Hotel Tax, 1% Food Tax, Kyoto ¥360 Bus, Bike Fines, FY28 JESTA), and an 8-chapter visual magazine grid.
+- **📸 Chapter Photo Stories + 🎮 Play & Stamp** — One focused swipeable photo story card at a time (Instagram-style progress bars, tap/swipe/arrow keys, expandable *Local Secret*, direct tool links), paired with interactive stamp-unlocking mini-apps across all 8 chapters (`準備`, `到着`, `乗車`, `便利`, `満腹`, `清潔`, `極楽`, `達人`).
+- **🧰 Tools Hub (9 Standalone Utilities)** —
+  1. **Hands-Free Luggage Planner** (Ship to Hotel via Yamato/JAL ABC, Store up to 30 days at Airport, Station Coin Lockers & Ecbo Cloak, What Can/Cannot Ship)
+  2. **2027 Hotel Tax Shock Slider** (Tokyo 3% Apr ’27 incl. Airbnbs, Okinawa 2% Feb ’27, Kyoto 5-tier, Osaka)
+  3. **JR Pass & Airport Trains** (Haneda vs Narita + Pre/Post Jul 1, 2027 Nozomi +¥700 hike)
+  4. **Shinkansen Suitcase Checker** (Jul 2025 free ≤160cm deck racks vs 161–250cm reservation)
+  5. **Sell-Out Ticket Drop Calendar** (Nintendo, Ghibli, Disney, Pokémon Café, Shibuya Sky)
+  6. **Banned Meds Quick-Check** (Adderall ban, Vyvanse, Sudafed, Codeine & Yakkan Shoumei)
+  7. **Yen Coin & Bill Visual Decoder** (`¥5`/`¥50` holes, `¥500`, 2024 notes & karuton cash tray)
+  8. **Big 3 Konbini & Onigiri Kanji** (7-Eleven, FamilyMart, Lawson + kanji decoder)
+  9. **2026–28 Rules, JESTA & Costs** (2027 vs 2028+ toggle + verified yen cost table & sources)
+- **🎫 Passport (`Goshuincho`)** — Tactile Eki Stamp notebook tracking all 8 collectible stamps with safe reset.
+- **🆘 SOS** — High-contrast full-screen **Dietary & Allergy Flashcards**, tap-to-flash survival phrases, must-have 2026–27 apps, 5 Golden Rules, and emergency numbers (`110`, `119`, `#7119`, `050-3816-2787`).
 
 ## Run Locally
 
