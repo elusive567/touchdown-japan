@@ -169,8 +169,18 @@
       color: var(--vermilion-pill-fg);
     }
 
-    @media (max-width: 420px) {
-      .dock-btn { padding: 0 11px; font-size: 12px; gap: 4px; }
+    @media (max-width: 480px) {
+      .bottom-dock { padding: 4px; gap: 2px; }
+      .dock-btn {
+        flex-direction: column;
+        gap: 1px;
+        height: 48px;
+        min-width: 60px;
+        padding: 4px 8px;
+        font-size: 10px;
+        line-height: 1.1;
+      }
+      .dock-btn span:first-child { font-size: 15px; }
     }
 
     .no-scrollbar {
@@ -434,6 +444,7 @@
   <!-- Floating Frosted-Glass Bottom Nav Dock -->
   <nav class="bottom-dock" aria-label="Primary navigation">
     <button type="button" class="dock-btn" data-nav="explore"><span>🧭</span><span>Explore</span></button>
+    <button type="button" class="dock-btn" data-nav="sights"><span>🗾</span><span>Sights</span></button>
     <button type="button" class="dock-btn" data-nav="tools"><span>🧰</span><span>Tools</span></button>
     <button type="button" class="dock-btn" data-nav="passport"><span>🎫</span><span>Passport</span></button>
     <button type="button" class="dock-btn" data-nav="sos"><span>🆘</span><span>SOS</span></button>
@@ -1161,6 +1172,220 @@
         { name: '2027–28 Updates', domain: 'japanprep · wattention · watabi', badge: 'Dec 2026', note: 'Q4 law check, Tokyo 3% tax, 1% food, ¥360 bus, bikes & JESTA.' }
       ];
 
+
+      /* 2026–2027 Sightseeing Suite Data */
+      const CITY_PLAYBOOKS = {
+        tokyo: {
+          name: 'Tokyo',
+          kanji: '東京',
+          image: 'images/stop2.jpg',
+          tagline: 'Group by side of town — West, East, or Central/Bay — so you never waste hours crossing the Yamanote Loop.',
+          alert: 'Shibuya Ward bans street drinking from 6:00 PM to 5:00 AM year-round around Shibuya Station. New 2026 hits: PokéPark KANTO (Feb 2026), Kawaii Monster Land Harajuku (Feb 2026) & reopened Edo-Tokyo Museum (Mar 2026).',
+          zones: [
+            {
+              title: 'West Modern',
+              time: '1 Full Day',
+              spots: [
+                'Shibuya Crossing & Shibuya Sky (book sunset 14d ahead)',
+                'Meiji Jingu Shrine forest walk → Harajuku & Omotesando',
+                'Shinjuku neon, Omoide Yokocho & Kabukicho (skip street touts)'
+              ]
+            },
+            {
+              title: 'East Traditional',
+              time: '1 Full Day',
+              spots: [
+                'Asakusa Senso-ji Temple (arrive before 8 AM; 24/7 grounds)',
+                'Ueno Park museums (note: many closed Mondays) & Ameyoko',
+                'Akihabara pop culture OR quiet old-Tokyo Yanaka alleys'
+              ]
+            },
+            {
+              title: 'Central & Bay',
+              time: '1 Day',
+              spots: [
+                'Tsukiji Outer Market morning street food & sushi',
+                'Ginza flagship shopping & Imperial Palace East Gardens',
+                'Azabudai Hills (teamLab Borderless) or Toyosu (Planets)'
+              ]
+            }
+          ]
+        },
+        kyoto: {
+          name: 'Kyoto',
+          kanji: '京都',
+          image: 'images/photo_gion_omikuji.jpg',
+          tagline: 'Only ~a dozen spots get slammed — do one famous icon at dawn, then explore quieter lanes right around the corner.',
+          alert: 'Most Kyoto museums close Mondays. Check Kyoto City’s free live hourly congestion forecast before departing, and ride the Subway (¥220–¥260) instead of FY2027 visitor buses (¥360).',
+          zones: [
+            {
+              title: 'East Higashiyama',
+              time: 'Morning → Eve',
+              spots: [
+                'Kiyomizu-dera opens 6:00 AM (¥500) — go right at opening',
+                'Sannenzaka & Ninenzaka lantern lanes before 9 AM',
+                'Gion Hanamikoji St (private side alleys carry ¥10k fine)'
+              ]
+            },
+            {
+              title: 'South Fushimi',
+              time: 'Half–Full Day',
+              spots: [
+                'Fushimi Inari torii gates (open 24/7 — sunrise or night!)',
+                'Walk to Fushimi Sake District (same stop, zero crowds)',
+                'teamLab Biovortex Kyoto right near Kyoto Station'
+              ]
+            },
+            {
+              title: 'West Arashiyama',
+              time: 'Early Morning',
+              spots: [
+                'Bamboo Grove around sunrise (24/7 public path)',
+                'Tenryu-ji garden & Togetsukyo Bridge riverside',
+                'Swap crowds for quiet Adashino Nenbutsu-ji bamboo path'
+              ]
+            },
+            {
+              title: 'North & Canal',
+              time: 'Half Day',
+              spots: [
+                'Kinkaku-ji (Golden Pavilion) + Ryoan-ji rock garden',
+                'Philosopher’s Path & Nanzen-ji aqueduct (lovely in rain)',
+                'Nijo Castle jumps to ¥2,000 on June 1, 2027'
+              ]
+            }
+          ]
+        },
+        osaka: {
+          name: 'Osaka',
+          kanji: '大阪',
+          image: 'images/stop4.jpg',
+          tagline: 'Japan’s kitchen and neon playground — stay by Namba/Dotonbori or Umeda for fast Kyoto/Nara rail hops.',
+          alert: 'Remember Osaka’s escalator flip: stand on the RIGHT side (walk on left)! Save Osaka Castle for exterior photos if you plan to tour authentic wooden Himeji Castle nearby.',
+          zones: [
+            {
+              title: 'South Neon & Food',
+              time: 'Afternoon → Late',
+              spots: [
+                'Dotonbori Glico sign, canal cruise & street takoyaki',
+                'Kuromon Market bites & Hozenji Yokocho alley',
+                'Namba dining & kushikatsu (never double-dip sauce!)'
+              ]
+            },
+            {
+              title: 'Retro & Castle',
+              time: 'Half Day',
+              spots: [
+                'Shinsekai retro district & Tsutenkaku Tower',
+                'Osaka Castle Park (reconstructed interior — great grounds)',
+                'Den Den Town (Osaka’s chill answer to Akihabara)'
+              ]
+            },
+            {
+              title: 'Bay & Skyline',
+              time: 'Full Day',
+              spots: [
+                'USJ Super Nintendo World + Donkey Kong Country',
+                'Umeda Sky Building sunset panorama & Depachika food hall',
+                'Osaka Aquarium Kaiyukan (ideal rainy-day pick)'
+              ]
+            }
+          ]
+        }
+      };
+
+      const DAY_TRIPS = [
+        { region: 'tokyo', icon: '🌊', name: 'Kamakura & Enoshima', time: '~60m', bestFor: 'Temples + Coast', tip: 'IC card on JR Yokosuka Line. Hit the Great Buddha, Hasedera views & Enoden coastal tram.' },
+        { region: 'tokyo', icon: '♨️', name: 'Hakone Loop', time: '~85m', bestFor: 'Onsen + Fuji', tip: 'Hakone Freepass is ¥7,100/2d from Shinjuku (Romancecar limited express needs separate ticket). Black eggs at Owakudani!' },
+        { region: 'tokyo', icon: '🗻', name: 'Lake Kawaguchiko', time: '~2h', bestFor: 'Fuji Up Close', tip: 'Direct bus from Shinjuku or Fuji Excursion train. Check clear-sky forecast the night before going.' },
+        { region: 'tokyo', icon: '⛩️', name: 'Nikko', time: '~2h', bestFor: 'Forest Shrines', tip: 'Toshogu Shrine (¥1,600) + Kegon Falls. Prioritize those two — don’t overpack one day!' },
+        { region: 'tokyo', icon: '🏮', name: 'Yokohama / Kawagoe', time: '~30–45m', bestFor: 'Easy Half-Day', tip: 'Yokohama bay & Chinatown (or Cup Noodles Museum), OR Kawagoe’s Edo-era kurazukuri warehouse street.' },
+        { region: 'kansai', icon: '🦌', name: 'Nara', time: '~45m', bestFor: 'Bowing Deer', tip: 'Todai-ji Great Buddha + Kasuga Taisha bronze lanterns + Nara Park. Go early before tour buses.' },
+        { region: 'kansai', icon: '🍵', name: 'Uji', time: '~17m', bestFor: 'Matcha Capital', tip: 'Short hop south of Kyoto. Visit Byodoin Temple (on the ¥10 coin!) & stone-ground matcha cafés.' },
+        { region: 'kansai', icon: '🏯', name: 'Himeji Castle', time: '~45m', bestFor: 'Real Castle', tip: 'Authentic original wooden keep (¥2,500 non-resident) + Koko-en Garden right next door. Pair en route to Hiroshima!' },
+        { region: 'kansai', icon: '🕊️', name: 'Hiroshima & Miyajima', time: 'Full / 1N', bestFor: 'History + Island', tip: 'Peace Memorial Museum + ferry to Itsukushima floating torii + Hiroshima-style okonomiyaki at Okonomimura.' },
+        { region: 'beyond', icon: '🎨', name: 'Kanazawa', time: '2N', bestFor: 'Gardens & Geisha', tip: 'Kenroku-en (top 3 garden in Japan), Nagamachi samurai district & Omicho seafood market via Hokuriku Shinkansen.' },
+        { region: 'beyond', icon: '🏡', name: 'Shirakawa-go & Takayama', time: '1–2N', bestFor: 'Alpine Villages', tip: 'UNESCO thatched-roof farmhouses (reserve highway bus ahead!) paired with Takayama’s wooden old town.' },
+        { region: 'beyond', icon: '🌺', name: 'Okinawa (Shuri Castle)', time: 'Flight', bestFor: 'Beaches + Reopen', tip: 'Shuri Castle main hall reopened Fall 2026 after its 7-year rebuild! Note Feb 1, 2027 2% Okinawa hotel tax (cap ¥2k).' }
+      ];
+
+      const CROWD_SWAPS = [
+        { busy: 'Arashiyama Bamboo (11 AM)', quiet: 'Sunrise (before 8 AM) or Adashino Nenbutsu-ji', icon: '🎋' },
+        { busy: 'Kiyomizu-dera Midday', quiet: '6:00 AM opening, Nanzen-ji or Ohara mountain village', icon: '⛩️' },
+        { busy: 'Lower Fushimi Inari Steps', quiet: 'Hike past halfway OR walk to Fushimi Sake District', icon: '🦊' },
+        { busy: 'Osaka Castle Interior', quiet: 'Original wooden Himeji Castle (45m Shinkansen)', icon: '🏯' }
+      ];
+
+      const PARK_PICKS = {
+        biovortex: { label: 'teamLab Biovortex', city: 'Kyoto Station', price: '¥3,800+', dur: '3–4 hrs', badge: 'NEW & LARGEST', desc: 'Opened Oct 2025 a short walk from Kyoto Station — teamLab’s largest museum in Japan (50+ works, 10,000 m²). Dry museum; ideal rainy-day or arrival anchor!' },
+        planets: { label: 'teamLab Planets', city: 'Toyosu, Tokyo', price: '¥3,800+', dur: '3–4 hrs', badge: 'ENDS 2027!', desc: 'Barefoot sensory museum where knee-deep water surrounds you — top pick with kids. Scheduled to run only until the END OF 2027, so prioritize it now!' },
+        borderless: { label: 'teamLab Borderless', city: 'Azabudai Hills', price: '¥3,400+', dur: '2–3 hrs', badge: 'PERMANENT', desc: 'Dry, map-less digital labyrinth in central Tokyo where artworks drift between rooms. Zero wardrobe planning needed.' },
+        nintendo: { label: 'Nintendo Museum', city: 'Uji / Kyoto', price: 'Lottery', dur: '2–3 hrs', badge: '3-MO LOTTERY', desc: 'Apply 3 months ahead — zero walk-up tickets! Inside uses a 10-coin digital system to play giant retro controllers & exhibits.' },
+        pokepark: { label: 'PokéPark KANTO', city: 'Yomiuriland, Tokyo', price: 'Timed', dur: 'Half–Full Day', badge: 'OPENED FEB ’26', desc: 'World’s first permanent outdoor Pokémon park! Features the 500m Pokémon Forest trail (~600 Pokémon) plus Sedge Town shows & shops.' },
+        themeparks: { label: 'DisneySea & USJ', city: 'Tokyo / Osaka', price: 'Dated', dur: 'Full Day', badge: 'BOOK EARLY', desc: 'Tokyo DisneySea (Fantasy Springs) drops daily at 2 PM JST (2 mo ahead). USJ Express Pass unlocks Super Nintendo World + Donkey Kong Country.' }
+      };
+
+      const ROUTE_PLANS = {
+        '7': {
+          title: '7-Day Express Highlights',
+          split: '4N Tokyo · 3N Kyoto (Osaka evening hop)',
+          days: [
+            ['Days 1–3', 'Tokyo: West Modern (Shibuya/Harajuku/Shinjuku), East Traditional (Asakusa/Ueno) & Tsukiji/teamLab'],
+            ['Day 4', 'Day trip from Tokyo: Kamakura & Enoshima (~60m) OR Lake Kawaguchiko for Mt. Fuji'],
+            ['Days 5–6', 'Bullet train to Kyoto: Fushimi Inari sunrise, Kiyomizu-dera, Gion, Arashiyama & Kinkaku-ji'],
+            ['Day 7', 'Half-day Nara deer OR Osaka Dotonbori food crawl before flying home']
+          ]
+        },
+        '10': {
+          title: '10-Day Classic Golden Route',
+          split: '4N Tokyo · 1N Hakone · 3N Kyoto · 2N Osaka',
+          days: [
+            ['Days 1–4', 'Tokyo (3 city days + 1 day trip to Kamakura, Nikko, or PokéPark KANTO)'],
+            ['Day 5', 'Hakone loop (ship suitcases straight from Tokyo → Kyoto!): onsen ryokan, Lake Ashi & Fuji'],
+            ['Days 6–8', 'Kyoto (East, South + Fushimi Sake, Arashiyama, Biovortex) + half-day Uji matcha'],
+            ['Days 9–10', 'Osaka (Dotonbori, USJ Donkey Kong Country) + Nara morning deer hop']
+          ]
+        },
+        '14': {
+          title: '14-Day Deep Japan Loop',
+          split: '4N Tokyo · 1N Hakone · 4N Kyoto · 2N Hiroshima/Miyajima · 3N Kanazawa/Takayama',
+          days: [
+            ['Days 1–4', 'Tokyo + 1 day trip (Nikko, Kamakura, or Kawaguchiko)'],
+            ['Day 5', 'Hakone overnight ryokan & volcanic Owakudani'],
+            ['Days 6–9', 'Kyoto + half-day Nara + Uji matcha (plus Himeji Castle stop en route west!)'],
+            ['Days 10–11', 'Hiroshima Peace Museum & Miyajima floating torii overnight'],
+            ['Days 12–14', 'Kanazawa (Kenroku-en), Shirakawa-go bus & Takayama old town → Tokyo']
+          ]
+        }
+      };
+
+      const SEASON_INFO = {
+        spring: {
+          title: '🌸 Spring (Mar – May)',
+          best: 'Sweet Spot: Mid-May (post-Golden Week)',
+          summary: 'Sakura 2027 full bloom forecast: ~Mar 28 – Apr 5 in Tokyo & Kyoto (book hotels 6–12 mo ahead!).',
+          alert: '⚠️ Holiday Trap: Golden Week 2027 runs Apr 29 – May 5 — trains & hotels surge; Nozomi goes all-reserved.'
+        },
+        summer: {
+          title: '☀️ Summer (Jun – Aug)',
+          best: 'Best Escape: Hokkaido, festivals & coast',
+          summary: 'Tsuyu rainy season hits June–mid-July (great empty rainy shrine photos!). Late July–August brings heat, fireworks & matsuri.',
+          alert: '⚠️ Holiday Trap: Obon (mid-August) packs domestic trains. Aug–Sep carries typhoon risk for coastal flights/trains.'
+        },
+        autumn: {
+          title: '🍁 Autumn (Sep – Nov)',
+          best: 'Top Overall: October & November',
+          summary: 'Mild 17°C dry weather in November with blazing red maples (Koyo). October gives similar comfort with smaller crowds.',
+          alert: '💡 Peak tip: Book Kyoto autumn stays 6–9 mo ahead and visit Koyo temples right at opening.'
+        },
+        winter: {
+          title: '❄️ Winter (Dec – Feb)',
+          best: 'Best Value: Quietest temples & snow onsen',
+          summary: 'Crispest clear Mt. Fuji mornings, steaming outdoor onsens, ski powder & 2026/27 winter city illuminations.',
+          alert: '⚠️ Holiday Trap: New Year (Dec 25 – Jan 5) closes many shrines’ offices/shops & turns Nozomi all-reserved.'
+        }
+      };
+
       const TOOL_DEFS = [
         { id: 'luggage', icon: '🧳', title: 'Hands-Free Luggage', tag: '4 Tabs', desc: 'Ship to hotel, store 30d at airport, lockers & Ecbo Cloak', accent: 'var(--vermilion)' },
         { id: 'tax', icon: '🏨', title: '2027 Hotel Tax Slider', tag: 'Live Calc', desc: 'Tokyo 3%, Okinawa 2%, Kyoto 5-tier & Osaka nights', accent: 'var(--amber)' },
@@ -1176,7 +1401,13 @@
       function defaultState() {
         return {
           theme: 'light',
-          screen: 'explore', // explore | chapter | tools | passport | sos
+          screen: 'explore', // explore | chapter | sights | tools | passport | sos
+          sightsTab: 'cities',
+          sightsCity: 'tokyo',
+          dayTripFilter: 'all',
+          parkPick: 'biovortex',
+          routeDays: '10',
+          seasonPick: 'spring',
           currentStop: 1,
           chapterMode: 'stories', // stories | play
           storyIndex: 0,
@@ -1249,6 +1480,8 @@
             jrPeriod: saved.jrPeriod === 'post' ? 'post' : 'pre',
             bagSizeCm: Number(saved.bagSizeCm) >= 100 && Number(saved.bagSizeCm) <= 270 ? Number(saved.bagSizeCm) : 155,
             tripYear: saved.tripYear === '2028' ? '2028' : '2027',
+            sightsCity: ['tokyo', 'kyoto', 'osaka'].indexOf(saved.sightsCity) !== -1 ? saved.sightsCity : 'tokyo',
+            routeDays: ['7', '10', '14'].indexOf(saved.routeDays) !== -1 ? saved.routeDays : '10',
             quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === 'object' ? saved.quizAnswers : {}
           });
         } catch (e) {
@@ -1275,6 +1508,8 @@
             jrPeriod: state.jrPeriod,
             bagSizeCm: state.bagSizeCm,
             tripYear: state.tripYear,
+            sightsCity: state.sightsCity,
+            routeDays: state.routeDays,
             quizAnswers: state.quizAnswers
           }));
         } catch (e) {}
@@ -1479,16 +1714,27 @@
               '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' + chaptersHtml + '</div>' +
             '</div>' +
 
-            /* Compact Luggage Spotlight Teaser */
-            '<button type="button" data-open-tool="luggage" class="w-full surface-card rounded-2xl p-4 flex items-center gap-4 text-left cursor-pointer transition hover:-translate-y-0.5">' +
-              '<img src="images/photo_luggage_lockers.jpg" alt="Station coin lockers" class="w-20 h-16 rounded-xl object-cover shrink-0" />' +
-              '<div class="min-w-0 flex-1">' +
-                '<p class="font-mono-ed text-[10px] font-bold uppercase tracking-wider" style="color: var(--vermilion);">Featured Tool</p>' +
-                '<p class="font-serif-ed text-base font-bold leading-tight">Hands-Free Luggage Planner</p>' +
-                '<p class="text-xs mt-0.5 truncate" style="color: var(--muted);">Ship suitcases to hotels, store 30d at airport, lockers & Ecbo Cloak</p>' +
-              '</div>' +
-              '<span class="text-lg font-bold shrink-0" style="color: var(--vermilion);">→</span>' +
-            '</button>' +
+            /* Dual Spotlight: Sightseeing Playbooks + Hands-Free Luggage */
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">' +
+              '<button type="button" data-jump-sights class="w-full surface-card rounded-2xl p-4 flex items-center gap-4 text-left cursor-pointer transition hover:-translate-y-0.5">' +
+                '<img src="images/photo_shrine_temizu.jpg" alt="Kyoto shrine pavilion" class="w-20 h-16 rounded-xl object-cover shrink-0" />' +
+                '<div class="min-w-0 flex-1">' +
+                  '<p class="font-mono-ed text-[10px] font-bold uppercase tracking-wider" style="color: var(--matcha);">New · Sightseeing</p>' +
+                  '<p class="font-serif-ed text-base font-bold leading-tight">Cities, Day Trips &amp; Routes</p>' +
+                  '<p class="text-xs mt-0.5 truncate" style="color: var(--muted);">Tokyo/Kyoto/Osaka zones, teamLab, crowds &amp; 7–14d plans</p>' +
+                '</div>' +
+                '<span class="text-lg font-bold shrink-0" style="color: var(--matcha);">→</span>' +
+              '</button>' +
+              '<button type="button" data-open-tool="luggage" class="w-full surface-card rounded-2xl p-4 flex items-center gap-4 text-left cursor-pointer transition hover:-translate-y-0.5">' +
+                '<img src="images/photo_luggage_lockers.jpg" alt="Station coin lockers" class="w-20 h-16 rounded-xl object-cover shrink-0" />' +
+                '<div class="min-w-0 flex-1">' +
+                  '<p class="font-mono-ed text-[10px] font-bold uppercase tracking-wider" style="color: var(--vermilion-pill-fg);">Featured Tool</p>' +
+                  '<p class="font-serif-ed text-base font-bold leading-tight">Hands-Free Luggage Planner</p>' +
+                  '<p class="text-xs mt-0.5 truncate" style="color: var(--muted);">Ship to hotel, store 30d at airport, lockers &amp; Ecbo</p>' +
+                '</div>' +
+                '<span class="text-lg font-bold shrink-0" style="color: var(--vermilion-pill-fg);">→</span>' +
+              '</button>' +
+            '</div>' +
           '</section>'
         );
       }
@@ -1929,6 +2175,192 @@
         );
       }
 
+
+      /* ---------------- SCREEN: SIGHTS (CITIES · DAY TRIPS · CROWDS & PARKS · ROUTES & SEASONS) ---------------- */
+      function renderSights() {
+        const tab = state.sightsTab || 'cities';
+        const tabs = [
+          ['cities', '🏙️ Cities'],
+          ['daytrips', '🚆 Day Trips'],
+          ['crowds', '⏰ Crowds & Parks'],
+          ['routes', '🗓️ Routes & Seasons']
+        ];
+
+        const tabBar = tabs.map(function (t) {
+          const active = tab === t[0];
+          return '<button type="button" data-sights-tab="' + t[0] + '" class="shrink-0 whitespace-nowrap h-9 px-3.5 rounded-full text-xs font-extrabold cursor-pointer transition" ' +
+            'style="background:' + (active ? 'var(--ink)' : 'var(--surface)') + '; color:' + (active ? 'var(--bg)' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--ink)' : 'var(--line)') + ';">' + t[1] + '</button>';
+        }).join('');
+
+        let content = '';
+        if (tab === 'cities') {
+          const city = CITY_PLAYBOOKS[state.sightsCity] || CITY_PLAYBOOKS.tokyo;
+          content = (
+            '<div class="space-y-4">' +
+              '<div class="flex items-center gap-2">' +
+                [['tokyo', '🗼 Tokyo'], ['kyoto', '⛩️ Kyoto'], ['osaka', '🐙 Osaka']].map(function (c) {
+                  const active = state.sightsCity === c[0];
+                  return '<button type="button" data-sights-city="' + c[0] + '" class="flex-1 h-10 rounded-full text-xs font-extrabold cursor-pointer transition" ' +
+                    'style="background:' + (active ? 'var(--vermilion)' : 'var(--surface)') + '; color:' + (active ? '#fff' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--vermilion)' : 'var(--line)') + ';">' + c[1] + '</button>';
+                }).join('') +
+              '</div>' +
+
+              '<div class="surface-card rounded-3xl overflow-hidden">' +
+                '<div class="relative h-44 sm:h-52 w-full overflow-hidden">' +
+                  '<img src="' + city.image + '" alt="' + escapeHtml(city.name) + '" class="w-full h-full object-cover" />' +
+                  '<div class="absolute inset-0" style="background: var(--scrim-soft);"></div>' +
+                  '<div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">' +
+                    '<div><p class="font-mono-ed text-[10px] font-bold uppercase tracking-widest text-white/85">' + city.kanji + ' · Neighborhood Playbook</p><h2 class="font-serif-ed text-2xl sm:text-3xl font-extrabold text-white">' + escapeHtml(city.name) + '</h2></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="p-4 sm:p-5 space-y-4">' +
+                  '<p class="text-sm leading-relaxed" style="color: var(--muted);">' + escapeHtml(city.tagline) + '</p>' +
+                  '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                    city.zones.map(function (z) {
+                      return '<div class="surface-soft rounded-2xl p-4 space-y-2">' +
+                        '<div class="flex items-center justify-between gap-2"><p class="font-serif-ed text-base font-bold">' + escapeHtml(z.title) + '</p><span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap" style="background: var(--surface); color: var(--vermilion-pill-fg); border: 1px solid var(--line);">' + escapeHtml(z.time) + '</span></div>' +
+                        '<ul class="space-y-1.5 m-0 p-0 list-none text-xs leading-relaxed" style="color: var(--ink);">' +
+                          z.spots.map(function (sp) { return '<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--vermilion);"></span><span>' + escapeHtml(sp) + '</span></li>'; }).join('') +
+                        '</ul>' +
+                      '</div>';
+                    }).join('') +
+                  '</div>' +
+                  '<div class="rounded-2xl p-3.5 text-xs leading-relaxed" style="background: var(--amber-soft); color: var(--ink); border-left: 4px solid var(--amber);"><strong>Local Alert:</strong> ' + escapeHtml(city.alert) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        } else if (tab === 'daytrips') {
+          const flt = state.dayTripFilter || 'all';
+          const list = flt === 'all' ? DAY_TRIPS : DAY_TRIPS.filter(function (d) { return d.region === flt; });
+          content = (
+            '<div class="space-y-4">' +
+              '<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">' +
+                [['all', 'All Trips'], ['tokyo', 'From Tokyo'], ['kansai', 'From Kyoto / Osaka'], ['beyond', 'Beyond Golden Route']].map(function (f) {
+                  const active = flt === f[0];
+                  return '<button type="button" data-daytrip-filter="' + f[0] + '" class="shrink-0 whitespace-nowrap h-9 px-3.5 rounded-full text-xs font-bold cursor-pointer" ' +
+                    'style="background:' + (active ? 'var(--vermilion)' : 'var(--surface)') + '; color:' + (active ? '#fff' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--vermilion)' : 'var(--line)') + ';">' + f[1] + '</button>';
+                }).join('') +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                list.map(function (d) {
+                  return '<div class="surface-card rounded-2xl p-4 space-y-2">' +
+                    '<div class="flex items-start justify-between gap-2">' +
+                      '<p class="font-serif-ed text-base font-bold leading-snug">' + d.icon + ' ' + escapeHtml(d.name) + '</p>' +
+                      '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap" style="background: var(--indigo-soft); color: var(--indigo);">' + escapeHtml(d.time) + '</span>' +
+                    '</div>' +
+                    '<span class="inline-block font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--matcha-soft); color: var(--matcha);">Best for: ' + escapeHtml(d.bestFor) + '</span>' +
+                    '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(d.tip) + '</p>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        } else if (tab === 'crowds') {
+          const pk = PARK_PICKS[state.parkPick] || PARK_PICKS.biovortex;
+          content = (
+            '<div class="space-y-4">' +
+              /* Golden Hours */
+              '<div class="surface-card rounded-3xl p-5 space-y-3">' +
+                '<h2 class="font-serif-ed text-xl font-bold">Crowd-Beating Golden Hours</h2>' +
+                '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">' +
+                  [['Fushimi Inari', 'Open 24/7', 'Go pre-8 AM'], ['Arashiyama', 'Open 24/7', 'Sunrise walk'], ['Senso-ji', 'Open 24/7', 'Lit at night'], ['Kiyomizu-dera', '6:00 AM', 'Beat buses']].map(function (h) {
+                    return '<div class="surface-soft rounded-2xl p-3"><p class="font-bold">' + h[0] + '</p><p class="font-mono-ed font-bold mt-0.5" style="color: var(--vermilion-pill-fg);">' + h[1] + '</p><p class="text-[11px]" style="color: var(--muted);">' + h[2] + '</p></div>';
+                  }).join('') +
+                '</div>' +
+                '<p class="text-xs" style="color: var(--muted);">Tour buses swarm <strong>10 AM – 3 PM</strong>. Light rain days thin crowds dramatically and make stone paths &amp; torii gates glow in photos!</p>' +
+              '</div>' +
+
+              /* Quieter Swaps */
+              '<div class="surface-card rounded-3xl p-5 space-y-3">' +
+                '<h2 class="font-serif-ed text-xl font-bold">Swap This → For That</h2>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">' +
+                  CROWD_SWAPS.map(function (s) {
+                    return '<div class="surface-soft rounded-2xl p-3.5 space-y-1"><p style="color: var(--muted);">' + s.icon + ' Skip: <span class="line-through">' + escapeHtml(s.busy) + '</span></p><p class="font-bold" style="color: var(--matcha);">→ Try: ' + escapeHtml(s.quiet) + '</p></div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              /* teamLab & Theme Park Decision Helper */
+              '<div class="surface-card rounded-3xl p-5 space-y-4">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap"><h2 class="font-serif-ed text-xl font-bold">Which teamLab &amp; Theme Park?</h2><span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">Tap to compare</span></div>' +
+                '<div class="flex flex-wrap gap-2">' +
+                  Object.keys(PARK_PICKS).map(function (k) {
+                    const active = state.parkPick === k;
+                    return '<button type="button" data-park-pick="' + k + '" class="h-9 px-3 rounded-full text-xs font-bold cursor-pointer" style="background:' + (active ? 'var(--indigo)' : 'var(--surface-soft)') + '; color:' + (active ? '#fff' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--indigo)' : 'var(--line)') + ';">' + escapeHtml(PARK_PICKS[k].label) + '</button>';
+                  }).join('') +
+                '</div>' +
+                '<div class="surface-soft rounded-2xl p-4 space-y-2" style="border-left: 4px solid var(--indigo);">' +
+                  '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                    '<h3 class="font-serif-ed text-lg font-bold">' + escapeHtml(pk.label) + '</h3>' +
+                    '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">' + escapeHtml(pk.badge) + '</span>' +
+                  '</div>' +
+                  '<p class="font-mono-ed text-xs" style="color: var(--muted);">' + escapeHtml(pk.city) + ' · ' + escapeHtml(pk.price) + ' · ' + escapeHtml(pk.dur) + '</p>' +
+                  '<p class="text-sm leading-relaxed">' + escapeHtml(pk.desc) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        } else {
+          const rp = ROUTE_PLANS[state.routeDays] || ROUTE_PLANS['10'];
+          const sn = SEASON_INFO[state.seasonPick] || SEASON_INFO.spring;
+          content = (
+            '<div class="space-y-4">' +
+              /* 7 / 10 / 14-Day Route Blueprint */
+              '<div class="surface-card rounded-3xl p-5 space-y-4">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<h2 class="font-serif-ed text-xl font-bold">Route Blueprints</h2>' +
+                  '<div class="inline-flex p-1 rounded-full" style="background: var(--surface-soft); border: 1px solid var(--line);">' +
+                    ['7', '10', '14'].map(function (d) {
+                      const active = state.routeDays === d;
+                      return '<button type="button" data-route-days="' + d + '" class="h-8 px-3 rounded-full text-xs font-extrabold border-0 cursor-pointer" style="background:' + (active ? 'var(--vermilion)' : 'transparent') + '; color:' + (active ? '#fff' : 'var(--ink)') + ';">' + d + ' Days</button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' +
+                '<div class="surface-soft rounded-2xl p-3.5">' +
+                  '<p class="font-serif-ed text-base font-bold">' + escapeHtml(rp.title) + '</p>' +
+                  '<p class="font-mono-ed text-xs font-bold mt-0.5" style="color: var(--vermilion-pill-fg);">' + escapeHtml(rp.split) + '</p>' +
+                '</div>' +
+                '<div class="space-y-2">' +
+                  rp.days.map(function (row) {
+                    return '<div class="flex items-start gap-3 text-xs sm:text-sm py-2" style="border-bottom: 1px solid var(--line);"><span class="font-mono-ed font-bold shrink-0 w-20" style="color: var(--indigo);">' + escapeHtml(row[0]) + '</span><span>' + escapeHtml(row[1]) + '</span></div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              /* 2027 Seasonal & Holiday Calendar */
+              '<div class="surface-card rounded-3xl p-5 space-y-4">' +
+                '<h2 class="font-serif-ed text-xl font-bold">2027 Seasons &amp; Holiday Traps</h2>' +
+                '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
+                  [['spring', '🌸 Spring'], ['summer', '☀️ Summer'], ['autumn', '🍁 Autumn'], ['winter', '❄️ Winter']].map(function (s) {
+                    const active = state.seasonPick === s[0];
+                    return '<button type="button" data-season-pick="' + s[0] + '" class="h-10 rounded-xl text-xs font-extrabold cursor-pointer" style="background:' + (active ? 'var(--matcha)' : 'var(--surface-soft)') + '; color:' + (active ? '#fff' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--matcha)' : 'var(--line)') + ';">' + s[1] + '</button>';
+                  }).join('') +
+                '</div>' +
+                '<div class="surface-soft rounded-2xl p-4 space-y-2">' +
+                  '<p class="font-serif-ed text-lg font-bold">' + escapeHtml(sn.title) + '</p>' +
+                  '<span class="inline-block font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--matcha-soft); color: var(--matcha);">' + escapeHtml(sn.best) + '</span>' +
+                  '<p class="text-sm leading-relaxed">' + escapeHtml(sn.summary) + '</p>' +
+                  '<p class="text-xs font-bold p-2.5 rounded-xl" style="background: var(--amber-soft); color: var(--ink);">' + escapeHtml(sn.alert) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<section class="screen-enter space-y-4 max-w-4xl mx-auto">' +
+            '<div>' +
+              '<p class="font-mono-ed text-[11px] font-bold uppercase tracking-wider" style="color: var(--vermilion-pill-fg);">What To See &amp; Do · 2026–2027</p>' +
+              '<h1 class="font-serif-ed text-3xl font-extrabold leading-tight">Sightseeing Guide</h1>' +
+              '<p class="text-sm mt-1" style="color: var(--muted);">Neighborhood playbooks, day trips, crowd-beating hours, teamLab &amp; 7–14 day route plans.</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">' + tabBar + '</div>' +
+            content +
+          '</section>'
+        );
+      }
+
       /* ---------------- SCREEN 3: TOOLS HUB (9 STANDALONE TOOLS) ---------------- */
       function renderTools() {
         if (!state.activeTool) {
@@ -2312,6 +2744,20 @@
               }).join('') +
             '</div>' +
 
+            '<div class="surface-card rounded-2xl p-5 space-y-2.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<h2 class="font-serif-ed text-lg font-bold">Real Goshuincho Stamp Guide</h2>' +
+                '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">¥300–¥500 Coins</span>' +
+              '</div>' +
+              '<p class="text-xs leading-relaxed" style="color: var(--muted);">In Japan, temples &amp; shrines give hand-brushed red calligraphy seals (<em>goshuin</em>) as proof of your visit. Keep these rules in mind:</p>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">' +
+                '<div class="surface-soft rounded-xl p-3"><strong>1. Buy a Goshuincho (¥1,500–¥2,500):</strong> Accordion-fold book sold at shrine desks. Plain notebooks are refused!</div>' +
+                '<div class="surface-soft rounded-xl p-3"><strong>2. Carry ¥300–¥500 in Coins:</strong> Most seal desks are cash-only (limited paper-cut editions run ¥1,000–¥1,500).</div>' +
+                '<div class="surface-soft rounded-xl p-3"><strong>3. Counter Hours (9 AM – 4 PM):</strong> Visit during daytime — offices close before dusk even if grounds stay open.</div>' +
+                '<div class="surface-soft rounded-xl p-3"><strong>4. Pre-Written Sheets (Kaki-oki):</strong> During busy seasons, staff hand out loose calligraphy sheets to glue in later.</div>' +
+              '</div>' +
+            '</div>' +
+
             '<div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3 flex-wrap">' +
               '<p class="text-xs" style="color: var(--muted);">Progress is saved automatically in your browser.</p>' +
               (!state.resetConfirmPending
@@ -2404,6 +2850,7 @@
         const root = document.getElementById('appRoot');
         if (state.screen === 'explore') root.innerHTML = renderExplore();
         else if (state.screen === 'chapter') root.innerHTML = renderChapter();
+        else if (state.screen === 'sights') root.innerHTML = renderSights();
         else if (state.screen === 'tools') root.innerHTML = renderTools();
         else if (state.screen === 'passport') root.innerHTML = renderPassport();
         else root.innerHTML = renderSos();
@@ -2435,6 +2882,28 @@
 
         const jp = document.querySelector('[data-jump-passport]');
         if (jp) jp.addEventListener('click', function () { navigate('passport'); });
+        const js = document.querySelector('[data-jump-sights]');
+        if (js) js.addEventListener('click', function () { navigate('sights'); });
+
+        /* Sights Screen Listeners */
+        document.querySelectorAll('[data-sights-tab]').forEach(function (el) {
+          el.addEventListener('click', function () { state.sightsTab = el.getAttribute('data-sights-tab'); render(); });
+        });
+        document.querySelectorAll('[data-sights-city]').forEach(function (el) {
+          el.addEventListener('click', function () { state.sightsCity = el.getAttribute('data-sights-city'); saveState(); render(); });
+        });
+        document.querySelectorAll('[data-daytrip-filter]').forEach(function (el) {
+          el.addEventListener('click', function () { state.dayTripFilter = el.getAttribute('data-daytrip-filter'); render(); });
+        });
+        document.querySelectorAll('[data-park-pick]').forEach(function (el) {
+          el.addEventListener('click', function () { state.parkPick = el.getAttribute('data-park-pick'); render(); });
+        });
+        document.querySelectorAll('[data-route-days]').forEach(function (el) {
+          el.addEventListener('click', function () { state.routeDays = el.getAttribute('data-route-days'); saveState(); render(); });
+        });
+        document.querySelectorAll('[data-season-pick]').forEach(function (el) {
+          el.addEventListener('click', function () { state.seasonPick = el.getAttribute('data-season-pick'); render(); });
+        });
 
         /* Chapter */
         const backExp = document.getElementById('backExploreBtn');
