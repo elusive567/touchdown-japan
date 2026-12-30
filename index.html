@@ -240,7 +240,7 @@
   <div id="burstLayer" aria-hidden="true" class="pointer-events-none"></div>
 
   <!-- Top Floating Achievement Toast -->
-  <div id="toastBanner" role="status" aria-live="polite" class="hidden fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-[65] w-[calc(100%-1.5rem)] max-w-md rounded-2xl bg-[var(--card)] border-2 border-[var(--success)] shadow-2xl px-4 py-3 flex items-center justify-between gap-3 animate-pop">
+  <div id="toastBanner" role="status" aria-live="polite" class="hidden fixed top-16 sm:top-20 inset-x-3 mx-auto z-[65] max-w-md rounded-2xl bg-[var(--card)] border-2 border-[var(--success)] shadow-2xl px-4 py-3 flex items-center justify-between gap-3 animate-pop">
     <div class="flex items-center gap-3 min-w-0">
       <span class="text-2xl shrink-0">💮</span>
       <div class="min-w-0">
@@ -343,7 +343,7 @@
     <div class="bg-[var(--card)] border border-[var(--card-border)] w-full sm:max-w-3xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-pop">
       <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3 bg-[var(--content)]">
         <div class="min-w-0">
-          <h2 id="intelModalTitle" class="text-lg font-extrabold text-[var(--foreground)] flex items-center gap-2"><span>📚</span> 2026–27 Updates &amp; Costs</h2>
+          <h2 id="intelModalTitle" class="text-lg font-extrabold text-[var(--foreground)] flex items-center gap-2"><span>📚</span> 2026–28 Updates &amp; Costs</h2>
           <p class="text-xs text-[var(--muted-foreground)]">Verified tips from top Japan travel &amp; official tourism guides.</p>
         </div>
         <button type="button" id="closeIntelBtn" aria-label="Close 2026 intel" class="w-8 h-8 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] flex items-center justify-center text-sm font-bold">✕</button>
@@ -369,7 +369,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'touchdown_japan_state_v5';
+      const STORAGE_KEY = 'touchdown_japan_state_v6';
       const HERO_IMAGE = 'images/hero.jpg';
 
       const STOPS = [
@@ -670,20 +670,29 @@
         { name: 'Never Ending Voyage', domain: 'neverendingvoyage.com', badge: 'Dec 2026', takeaways: ['Pre-register Visit Japan Web (JESTA ~2028+).', 'Pack a Mastercard backup alongside Visa.', 'Activate an eSIM & buy medical insurance.'] },
         { name: 'The Japan Pro', domain: 'thejapanpro.com', badge: 'Nov 2026', takeaways: ['Regular Suica/PASMO + TOURIST PASMO (May 2026).', 'JR Pass ¥50k vs Tokyo–Osaka Nozomi RT ¥29,440.', '¥3k departure tax; Kyoto hotel tax ¥200–¥10k.'] },
         { name: 'Migaku + Konbini Guides', domain: 'migaku.com · watabi.org', badge: '2026', takeaways: ['Gion ¥10k fine, Mt. Fuji permits & Tabelog 3.5+ elite rule.', 'Big 3 konbini hacks: smoothies, Famichiki & 9 PM stickers.', 'Shrine vs. temple bowing, yukata left-over-right & Last Day flow.'] },
-        { name: 'Aviation, Meds & Dual Pricing', domain: 'japan.travel · selfguidejapan.com · my-senpai.com', badge: '2026', takeaways: ['Apr 24, 2026: Max 2 power banks (≤160Wh), NO in-flight use.', 'Adderall strictly banned; Sudafed/Vyvanse/codeine restricted.', 'Himeji dual pricing ¥2.5k, Tap-to-Ride (11 lines) & skip PayPay.'] }
+        { name: 'Aviation, Meds & Dual Pricing', domain: 'japan.travel · selfguidejapan.com · my-senpai.com', badge: '2026', takeaways: ['Apr 24, 2026: Max 2 power banks (≤160Wh), NO in-flight use.', 'Adderall strictly banned; Sudafed/Vyvanse/codeine restricted.', 'Himeji dual pricing ¥2.5k, Tap-to-Ride (11 lines) & skip PayPay.'] },
+        { name: '2027–28 Rules & Rail Updates', domain: 'japanprep.com · wattention.com · deeparrival.com · watabi.org', badge: 'Dec 2026', takeaways: ['Jan ’27 Q4 law check; Tokyo 3% hotel tax (Apr ’27) & Okinawa 2% (Feb ’27).', 'Apr ’27 1% takeout vs 10% eat-in; Kyoto ¥360 bus & Nijo Castle ¥2k.', 'Jul ’27 Nozomi +¥700, Mar ’27 Suica merge, Bike Blue Tickets & FY28 JESTA.'] }
       ];
 
       const FIXED_COSTS_2026 = [
         { item: 'Departure Tax', cost: '¥3,000 (in airfare)', note: 'Jul 2026' },
         { item: 'Kyoto Hotel Tax', cost: '¥200–¥10,000 / night', note: 'Mar 2026' },
+        { item: 'Tokyo Hotel Tax (Apr ’27)', cost: '3% (≥¥13k) · ¥0 (<¥13k)', note: 'Incl. Airbnbs' },
+        { item: 'Okinawa Hotel Tax (Feb ’27)', cost: '2% (cap ¥2,000)', note: 'Per person/night' },
+        { item: 'Kyoto Bus / Nijo Castle', cost: '¥360 bus · ¥2k castle', note: 'FY27 / Jun ’27' },
+        { item: 'Nozomi Hike (Jul 1, ’27)', cost: '+¥700 reserved', note: 'Buy date counts' },
+        { item: 'Food Tax Cut (Apr 1, ’27)', cost: '1% takeout vs 10% eat-in', note: '2-yr law' },
+        { item: 'Bike Blue Tickets (16+)', cost: '¥5k–¥12k (phone/umbrella)', note: 'Bank pay only' },
         { item: '7-Day JR Pass', cost: '¥50,000 online', note: 'Nozomi extra' },
-        { item: 'Tokyo–Osaka Nozomi RT', cost: '¥29,440 reserved', note: 'Beats JR Pass' },
+        { item: 'Tokyo–Osaka Nozomi RT', cost: '¥29,440 → ¥30,840', note: 'Jul 1, ’27+ buy' },
         { item: 'Welcome Suica / T-PASMO', cost: '¥1k–¥10k (28d / 180d iOS)', note: 'Galaxy H1 2027' },
         { item: 'Tokyo Tap-to-Ride', cost: '11 lines (No JR East)', note: 'Mar 25, 2026' },
         { item: 'Oversized Bag (>160cm)', cost: '¥0 res · ¥1,000 fine', note: 'Deck ≤160cm free' },
+        { item: 'Airport Bag Store / Ship', cost: '¥600–1.2k/d · ~¥3k ship', note: 'JAL ABC / Yamato' },
         { item: 'Ecbo Cloak Storage', cost: '¥500–¥800 / day', note: 'Locker backup' },
         { item: 'Power Banks (Flights)', cost: 'Max 2 (≤160Wh) · No use', note: 'Apr 24, 2026 MLIT' },
         { item: 'Dual Pricing (Himeji)', cost: '¥2,500 (vs ¥1k local)', note: '2026 non-resident' },
+        { item: 'JESTA Entry (FY2028)', cost: 'Pre-trip online approval', note: 'Not live in 2027' },
         { item: 'Japan Post ATM', cost: 'Up to ¥220', note: 'Choose JPY · PIN' },
         { item: 'Tipping', cost: '¥0', note: 'Never tip' }
       ];
@@ -720,11 +729,17 @@
           currentStop: 0,
           stamps: {},
           flipped: {},
+          tripYear: '2027',
+          taxCity: 'tokyo',
+          hotelRate: 18000,
           bookingFilter: 'all',
           medPick: 'adderall',
           preflightChecks: {},
           airport: 'haneda',
+          bagGuideTab: 'ship',
+          lawCheckPick: null,
           jrRoute: 'classic',
+          jrPeriod: 'pre',
           arrivalPick: null,
           escalatorCity: 'tokyo',
           fujiDir: 'toKyoto',
@@ -734,6 +749,7 @@
           konbiniChain: 'seven',
           onigiriFilling: 'tuna',
           selectedCoin: '5',
+          konbiniTaxMode: 'takeout',
           vendMode: 'hot',
           onigiriStep: 0,
           onigiriWarning: '',
@@ -741,6 +757,7 @@
           tipTestedNonZero: false,
           tipPaidMessage: '',
           sacredMode: 'shrine',
+          bikeTrapPick: 'phone',
           trashSorted: {},
           trashFeedback: null,
           washletPressed: [],
@@ -748,6 +765,7 @@
           washletPressure: 3,
           washletOtohimeOn: false,
           washletActiveSpray: null,
+          flightType: 'direct',
           quizAnswers: {},
           resetConfirmPending: false
         };
@@ -761,18 +779,24 @@
       function loadState() {
         const base = defaultState();
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('touchdown_japan_state_v4') || localStorage.getItem('touchdown_japan_state_v3') || localStorage.getItem('touchdown_japan_state_v2');
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('touchdown_japan_state_v5') || localStorage.getItem('touchdown_japan_state_v4') || localStorage.getItem('touchdown_japan_state_v3') || localStorage.getItem('touchdown_japan_state_v2');
           if (!raw) return base;
           const saved = JSON.parse(raw);
           return Object.assign(base, {
             view: saved.view === 'stop' ? 'stop' : 'home',
             currentStop: saved.currentStop !== undefined ? validStopId(saved.currentStop) : 0,
             stamps: saved.stamps && typeof saved.stamps === 'object' ? saved.stamps : {},
+            tripYear: saved.tripYear === '2028' ? '2028' : '2027',
+            taxCity: ['tokyo', 'kyoto', 'osaka', 'okinawa'].indexOf(saved.taxCity) !== -1 ? saved.taxCity : 'tokyo',
+            hotelRate: Number(saved.hotelRate) >= 4000 && Number(saved.hotelRate) <= 60000 ? Number(saved.hotelRate) : 18000,
             bookingFilter: ['all', '2-3m', '1m', '2w'].indexOf(saved.bookingFilter) !== -1 ? saved.bookingFilter : 'all',
             medPick: MED_CHECKS.some(function (m) { return m.id === saved.medPick; }) ? saved.medPick : 'adderall',
             preflightChecks: saved.preflightChecks && typeof saved.preflightChecks === 'object' ? saved.preflightChecks : {},
             airport: saved.airport === 'narita' ? 'narita' : 'haneda',
+            bagGuideTab: ['ship', 'store', 'lockers', 'rules'].indexOf(saved.bagGuideTab) !== -1 ? saved.bagGuideTab : 'ship',
+            lawCheckPick: saved.lawCheckPick === 'yes' || saved.lawCheckPick === 'no' ? saved.lawCheckPick : null,
             jrRoute: saved.jrRoute === 'grand' ? 'grand' : 'classic',
+            jrPeriod: saved.jrPeriod === 'post' ? 'post' : 'pre',
             arrivalPick: saved.arrivalPick || null,
             escalatorCity: saved.escalatorCity === 'osaka' ? 'osaka' : 'tokyo',
             fujiDir: saved.fujiDir === 'toTokyo' ? 'toTokyo' : 'toKyoto',
@@ -782,13 +806,16 @@
             konbiniChain: KONBINI_CHAINS[saved.konbiniChain] ? saved.konbiniChain : 'seven',
             onigiriFilling: ONIGIRI_FILLINGS.some(function (f) { return f.id === saved.onigiriFilling; }) ? saved.onigiriFilling : 'tuna',
             selectedCoin: COIN_GUIDE.some(function (c) { return c.id === saved.selectedCoin; }) ? saved.selectedCoin : '5',
+            konbiniTaxMode: saved.konbiniTaxMode === 'eatin' ? 'eatin' : 'takeout',
             onigiriStep: Number(saved.onigiriStep) || 0,
             tipPct: Number(saved.tipPct) || 0,
             tipTestedNonZero: Boolean(saved.tipTestedNonZero),
             sacredMode: saved.sacredMode === 'temple' ? 'temple' : 'shrine',
+            bikeTrapPick: ['phone', 'umbrella', 'drink', 'scam'].indexOf(saved.bikeTrapPick) !== -1 ? saved.bikeTrapPick : 'phone',
             trashSorted: saved.trashSorted && typeof saved.trashSorted === 'object' ? saved.trashSorted : {},
             washletPressed: Array.isArray(saved.washletPressed) ? saved.washletPressed : [],
             washletPressure: Number(saved.washletPressure) >= 1 && Number(saved.washletPressure) <= 5 ? Number(saved.washletPressure) : 3,
+            flightType: saved.flightType === 'connect' ? 'connect' : 'direct',
             quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === 'object' ? saved.quizAnswers : {}
           });
         } catch (_err) {
@@ -805,11 +832,17 @@
             view: state.view,
             currentStop: state.currentStop,
             stamps: state.stamps,
+            tripYear: state.tripYear,
+            taxCity: state.taxCity,
+            hotelRate: state.hotelRate,
             bookingFilter: state.bookingFilter,
             medPick: state.medPick,
             preflightChecks: state.preflightChecks,
             airport: state.airport,
+            bagGuideTab: state.bagGuideTab,
+            lawCheckPick: state.lawCheckPick,
             jrRoute: state.jrRoute,
+            jrPeriod: state.jrPeriod,
             arrivalPick: state.arrivalPick,
             escalatorCity: state.escalatorCity,
             fujiDir: state.fujiDir,
@@ -819,13 +852,16 @@
             konbiniChain: state.konbiniChain,
             onigiriFilling: state.onigiriFilling,
             selectedCoin: state.selectedCoin,
+            konbiniTaxMode: state.konbiniTaxMode,
             onigiriStep: state.onigiriStep,
             tipPct: state.tipPct,
             tipTestedNonZero: state.tipTestedNonZero,
             sacredMode: state.sacredMode,
+            bikeTrapPick: state.bikeTrapPick,
             trashSorted: state.trashSorted,
             washletPressed: state.washletPressed,
             washletPressure: state.washletPressure,
+            flightType: state.flightType,
             quizAnswers: state.quizAnswers
           }));
         } catch (_err) { /* ignore */ }
@@ -1119,12 +1155,33 @@
       }
 
       /* ---------------- STOP 0: BEFORE YOU FLY ---------------- */
+      function calcHotelTax(city, rate) {
+        if (city === 'tokyo') {
+          if (rate < 13000) return { tax: 0, tone: 'var(--success)', note: '🎉 Budget bonus! Stays under ¥13,000/person/night drop to ¥0 from Apr 1, 2027.' };
+          return { tax: Math.round(rate * 0.03), tone: 'var(--warning)', note: '3% from Apr 1, 2027 — based on STAY date even if booked earlier, & now covers Airbnbs (minpaku)!' };
+        }
+        if (city === 'kyoto') {
+          const t = rate < 6000 ? 200 : rate < 20000 ? 400 : rate < 50000 ? 1000 : rate < 100000 ? 4000 : 10000;
+          return { tax: t, tone: t >= 4000 ? 'var(--error)' : 'var(--warning)', note: '5-tier Kyoto City tax (since Mar 2026) per person/night, collected at check-in.' };
+        }
+        if (city === 'osaka') {
+          const t = rate < 5000 ? 0 : rate < 15000 ? 200 : rate < 20000 ? 400 : 500;
+          return { tax: t, tone: t === 0 ? 'var(--success)' : 'var(--accent)', note: 'Osaka Prefecture lodging tax per person/night (exempt under ¥5,000).' };
+        }
+        const ok = Math.min(2000, Math.round(rate * 0.02));
+        return { tax: ok, tone: 'var(--warning)', note: '2% from Feb 1, 2027 (capped at ¥2,000 per person/night).' };
+      }
+
       function renderStop0() {
         const stop = STOPS[0];
         const filter = state.bookingFilter || 'all';
         const filteredDrops = filter === 'all' ? BOOKING_DROPS : BOOKING_DROPS.filter(function (d) { return d.bucket === filter; });
         const activeMed = MED_CHECKS.find(function (m) { return m.id === state.medPick; }) || MED_CHECKS[0];
         const checkedCount = PREFLIGHT_ITEMS.filter(function (i) { return Boolean(state.preflightChecks[i.id]); }).length;
+        const is2028 = state.tripYear === '2028';
+        const taxCity = ['tokyo', 'kyoto', 'osaka', 'okinawa'].indexOf(state.taxCity) !== -1 ? state.taxCity : 'tokyo';
+        const hRate = Number(state.hotelRate) || 18000;
+        const taxRes = calcHotelTax(taxCity, hRate);
 
         return (
           '<div class="space-y-4">' +
@@ -1135,6 +1192,44 @@
               { icon: '⏰', text: 'Ticket Drops = JST Time' },
               { icon: '❌', text: 'Skip PayPay (JP Bank Only)' }
             ]) +
+
+            '<!-- Upgrade #9: Trip Year Radar (2027 vs 2028+ JESTA) -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-2.5 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🔮 When Are You Flying? (JESTA Radar)</h2>' +
+                '<div class="inline-flex p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">' +
+                  '<button type="button" data-trip-year="2027" class="px-3 py-1 rounded-lg text-xs font-extrabold transition ' + (!is2028 ? 'bg-[var(--success)] text-white' : 'text-[var(--muted-foreground)]') + '">2027</button>' +
+                  '<button type="button" data-trip-year="2028" class="px-3 py-1 rounded-lg text-xs font-extrabold transition ' + (is2028 ? 'bg-[var(--warning)] text-white' : 'text-[var(--muted-foreground)]') + '">2028+</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="rounded-xl bg-[var(--content)] border-l-4 p-3 text-xs space-y-0.5 transition-all" style="border-color:' + (!is2028 ? 'var(--success)' : 'var(--warning)') + ';">' +
+                (!is2028
+                  ? '<p class="font-extrabold text-[var(--success)]">✅ No JESTA Needed Yet in 2027!</p><p class="text-[var(--foreground)]">Ignore paid “JESTA” scam sites! Only free <strong>Visit Japan Web</strong> (+ the new Jan 2027 arrival card Q4) applies right now.</p>'
+                  : '<p class="font-extrabold text-[var(--warning)]">🚨 JESTA Launches FY2028</p><p class="text-[var(--foreground)]">Visa-free visitors must apply online before each trip (US-ESTA style, fee expected &lt;$40). Airlines verify approval live before boarding!</p>') +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Upgrade #2: 2027 Check-In Hotel Tax Shock Calculator -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-3 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🏨 2027 Check-In Tax Shock Slider</h2>' +
+                  '<p class="text-xs text-[var(--muted-foreground)]">Collected per person, per night on top of your booking.</p>' +
+                '</div>' +
+                '<span id="hotelRateReadout" class="font-mono font-black text-sm text-[var(--primary)]">¥' + hRate.toLocaleString() + ' / person</span>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-1.5">' +
+                [['tokyo', 'Tokyo (Apr ’27)'], ['kyoto', 'Kyoto'], ['osaka', 'Osaka'], ['okinawa', 'Okinawa (Feb ’27)']].map(function (c) {
+                  const active = taxCity === c[0];
+                  return '<button type="button" data-tax-city="' + c[0] + '" class="px-3 py-1.5 rounded-full border text-xs font-bold transition ' + (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' + c[1] + '</button>';
+                }).join('') +
+              '</div>' +
+              '<input id="hotelTaxSlider" type="range" min="4000" max="60000" step="1000" value="' + hRate + '" class="w-full accent-[var(--primary)] cursor-pointer" aria-label="Hotel room-only rate per person per night in yen" />' +
+              '<div id="hotelTaxBox" class="rounded-xl bg-[var(--content)] border-l-4 p-3 flex flex-wrap items-center justify-between gap-2 text-xs transition-all" style="border-color:' + taxRes.tone + ';">' +
+                '<p id="hotelTaxNote" class="text-[var(--foreground)] font-medium min-w-0 flex-1">' + escapeHtml(taxRes.note) + '</p>' +
+                '<span id="hotelTaxAmount" class="font-mono font-black text-base shrink-0" style="color:' + taxRes.tone + ';">' + (taxRes.tax === 0 ? '🎉 ¥0 Exempt!' : '+¥' + taxRes.tax.toLocaleString() + ' / night') + '</span>' +
+              '</div>' +
+            '</div>' +
 
             '<!-- Interactive Booking Drop Timeline -->' +
             '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-3 shadow-sm">' +
@@ -1226,7 +1321,16 @@
       function renderStop1() {
         const stop = STOPS[1];
         const info = AIRPORT_DATA[state.airport];
-        const jr = JR_ROUTES[state.jrRoute];
+        const baseJr = JR_ROUTES[state.jrRoute];
+        const isPostJul = state.jrPeriod === 'post';
+        const jrSingle = baseJr.single + (isPostJul ? 1400 : 0);
+        const jrWin = jrSingle < baseJr.pass ? 'skip' : 'buy';
+        const jrDiff = Math.abs(baseJr.pass - jrSingle);
+        const jrTip = jrWin === 'skip'
+          ? 'Skip the Pass — save ¥' + jrDiff.toLocaleString() + ' with single tickets!'
+          : 'Pass wins — ride Hikari/Sakura (Nozomi costs extra).';
+        const bagTab = ['ship', 'store', 'lockers', 'rules'].indexOf(state.bagGuideTab) !== -1 ? state.bagGuideTab : 'ship';
+        const lawPick = state.lawCheckPick;
         const chosenOpt = ARRIVAL_SCENARIO.options.find(function (o) { return o.id === state.arrivalPick; });
 
         return (
@@ -1236,7 +1340,7 @@
               { icon: '📲', label: 'Show VJW QR', note: 'Phone screen only' },
               { icon: '🏧', label: 'Pull ¥10k Cash', note: '7-Bank ATM in JPY' },
               { icon: '💳', label: 'Load IC Card', note: 'Apple Wallet or desk' },
-              { icon: '🚆', label: 'Ride Downtown', note: 'Skip taxi queues' }
+              { icon: '🧳', label: 'Ship or Store Bags', note: 'Travel hands-free!' }
             ]) +
 
             '<div class="grid grid-cols-1 lg:grid-cols-5 gap-4">' +
@@ -1267,23 +1371,128 @@
                 '</div>' +
               '</div>' +
 
-              '<div class="lg:col-span-2 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-3 shadow-sm flex flex-col justify-between">' +
+              '<div class="lg:col-span-2 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-2.5 shadow-sm flex flex-col justify-between">' +
                 '<div class="space-y-2">' +
                   '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🧮 JR Pass Math</h2>' +
                   '<div class="inline-flex w-full p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">' +
                     '<button type="button" data-jr-route="classic" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition ' + (state.jrRoute === 'classic' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]') + '">Tokyo–Kyoto</button>' +
                     '<button type="button" data-jr-route="grand" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition ' + (state.jrRoute === 'grand' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]') + '">Multi-City</button>' +
                   '</div>' +
+                  '<div class="inline-flex w-full p-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">' +
+                    '<button type="button" data-jr-period="pre" class="flex-1 py-1 rounded text-xs font-bold transition ' + (!isPostJul ? 'bg-[var(--accent)] text-white' : 'text-[var(--muted-foreground)]') + '">Pre-Jul ’27</button>' +
+                    '<button type="button" data-jr-period="post" class="flex-1 py-1 rounded text-xs font-bold transition ' + (isPostJul ? 'bg-[var(--warning)] text-white' : 'text-[var(--muted-foreground)]') + '">Jul 1, ’27+ (+¥700)</button>' +
+                  '</div>' +
                 '</div>' +
-                '<div class="space-y-2.5 text-xs">' +
-                  '<div><div class="flex justify-between font-bold mb-1"><span>Single Tickets</span><span class="font-mono">¥' + jr.single.toLocaleString() + '</span></div><div class="h-3 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full transition-all duration-500" style="width:' + Math.min(100, Math.round(jr.single / 620)) + '%; background:' + (jr.win === 'skip' ? 'var(--success)' : 'var(--warning)') + ';"></div></div></div>' +
-                  '<div><div class="flex justify-between font-bold mb-1"><span>7-Day JR Pass</span><span class="font-mono">¥' + jr.pass.toLocaleString() + '</span></div><div class="h-3 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full bg-[var(--accent)] transition-all duration-500" style="width:' + Math.round(jr.pass / 620) + '%;"></div></div></div>' +
+                '<div class="space-y-2 text-xs">' +
+                  '<div><div class="flex justify-between font-bold mb-1"><span>Single Tickets</span><span class="font-mono">¥' + jrSingle.toLocaleString() + '</span></div><div class="h-3 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full transition-all duration-500" style="width:' + Math.min(100, Math.round(jrSingle / 640)) + '%; background:' + (jrWin === 'skip' ? 'var(--success)' : 'var(--warning)') + ';"></div></div></div>' +
+                  '<div><div class="flex justify-between font-bold mb-1"><span>7-Day JR Pass</span><span class="font-mono">¥' + baseJr.pass.toLocaleString() + '</span></div><div class="h-3 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full bg-[var(--accent)] transition-all duration-500" style="width:' + Math.round(baseJr.pass / 640) + '%;"></div></div></div>' +
                 '</div>' +
-                '<div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold ' + (jr.win === 'skip' ? 'text-[var(--success)]' : 'text-[var(--accent)]') + '">' + escapeHtml(jr.tip) + '</div>' +
+                '<div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1 text-xs">' +
+                  '<p class="font-bold ' + (jrWin === 'skip' ? 'text-[var(--success)]' : 'text-[var(--accent)]') + '">' + escapeHtml(jrTip) + '</p>' +
+                  '<p class="text-[var(--muted-foreground)]">💡 Buy before Jul 1 to lock old fares — or ride Hikari/unreserved (no hike)! Green Cars +¥3,700 from Dec 15, 2027.</p>' +
+                '</div>' +
               '</div>' +
             '</div>' +
 
+            '<!-- NEW: Hands-Free Airport Baggage Playbook -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--accent)]/40 p-4 space-y-3 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🧳 Hands-Free Baggage Playbook</h2>' +
+                  '<p class="text-xs text-[var(--muted-foreground)]">Travel Japan with just a carry-on — store or ship big suitcases right from the airport!</p>' +
+                '</div>' +
+                '<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--accent)]">Travel Light</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">' +
+                [['ship', '🚚 Ship to Hotel'], ['store', '🔐 Store at Airport'], ['lockers', '🗄️ Lockers & Ecbo'], ['rules', '✅ What Ships?']].map(function (t) {
+                  const active = bagTab === t[0];
+                  return '<button type="button" data-bag-guide="' + t[0] + '" class="py-2 px-2 rounded-xl border text-xs font-extrabold transition ' + (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm' : 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' + t[1] + '</button>';
+                }).join('') +
+              '</div>' +
+              (bagTab === 'ship'
+                ? '<div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">' +
+                    '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-1">' +
+                      '<p class="font-extrabold text-[var(--foreground)]">🐈‍⬛ Next-Day to Any Hotel</p>' +
+                      '<p class="font-mono font-bold text-[var(--primary)]">~¥2,800–¥3,200 (160 cm)</p>' +
+                      '<p class="text-[var(--muted-foreground)]">Drop bags at <strong>Yamato (Black Cat)</strong> or <strong>JAL ABC</strong> in the Arrivals Lobby. Schedule delivery up to 7 days ahead — ride trains with just a backpack!</p>' +
+                    '</div>' +
+                    '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-1">' +
+                      '<p class="font-extrabold text-[var(--foreground)]">⚡ Same-Day Delivery</p>' +
+                      '<p class="font-mono font-bold text-[var(--success)]">¥4,500 (Drop by 2 PM)</p>' +
+                      '<p class="text-[var(--muted-foreground)]">JAL Same-Day at Haneda T3, Narita T1/T2 &amp; Kansai T1 delivers checked bags to city hotels by 10 PM. Limits: 180 cm / 30 kg.</p>' +
+                    '</div>' +
+                    '<div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--warning)] p-3 space-y-1">' +
+                      '<p class="font-extrabold text-[var(--foreground)]">🏠 Staying in an Airbnb?</p>' +
+                      '<p class="font-bold text-[var(--warning)]">Confirm Host First!</p>' +
+                      '<p class="text-[var(--muted-foreground)]">Unattended Airbnbs rarely accept suitcases. Ship to a nearby <strong>Yamato Sales Office</strong> for pickup instead! Max: 200 cm / 30 kg (JAL ABC up to 240–260 cm).</p>' +
+                    '</div>' +
+                  '</div>'
+                : bagTab === 'store'
+                  ? '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">' +
+                      '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-1">' +
+                        '<p class="font-extrabold text-[var(--foreground)]">🔐 Leave Suitcases Up to 30 Days</p>' +
+                        '<p class="font-mono font-bold text-[var(--primary)]">~¥600–¥1,200 / bag / day</p>' +
+                        '<p class="text-[var(--muted-foreground)]">Drop bulky winter gear, extra checked bags, or souvenirs you don’t need at <strong>JAL ABC or airport storage counters</strong> (Haneda, Narita, Kansai) until you fly home!</p>' +
+                      '</div>' +
+                      '<div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--success)] p-3 space-y-1">' +
+                        '<p class="font-extrabold text-[var(--foreground)]">🎒 Classic Carry-On Strategy</p>' +
+                        '<p class="font-bold text-[var(--success)]">Zero Train Hassle!</p>' +
+                        '<p class="text-[var(--muted-foreground)]">Do a multi-day Hakone, Kyoto, or ski loop with only a <strong>small carry-on/daypack</strong> while your main suitcase stays safely stored or ships straight to your final Tokyo hotel. Keep your claim slip!</p>' +
+                      '</div>' +
+                    '</div>'
+                  : bagTab === 'lockers'
+                    ? '<div class="space-y-2.5 text-xs">' +
+                        '<div class="grid grid-cols-3 gap-2 text-center">' +
+                          '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5"><p class="text-lg">🎒</p><p class="font-extrabold">Small</p><p class="font-mono font-bold text-[var(--primary)]">¥300–¥400</p></div>' +
+                          '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5"><p class="text-lg">💼</p><p class="font-extrabold">Medium</p><p class="font-mono font-bold text-[var(--primary)]">¥500–¥600</p></div>' +
+                          '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5"><p class="text-lg">🧳</p><p class="font-extrabold">Large</p><p class="font-mono font-bold text-[var(--primary)]">¥700–¥800</p></div>' +
+                        '</div>' +
+                        '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-1">' +
+                          '<p class="font-extrabold text-[var(--foreground)]">📸 Locker Pro Tips + Ecbo Cloak Backup</p>' +
+                          '<p class="text-[var(--muted-foreground)]">Pay with <strong>Suica or ¥100 coins</strong> — and ALWAYS <strong>snap a photo of your locker number &amp; nearest exit</strong> in huge stations like Shinjuku! Lockers full? Reserve café/shop storage in English on <strong>Ecbo Cloak</strong> (¥500 bag / ¥800 suitcase/day).</p>' +
+                        '</div>' +
+                      '</div>'
+                    : '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">' +
+                        '<div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--success)] p-3 space-y-1">' +
+                          '<p class="font-extrabold text-[var(--success)]">✅ Ships Great (Takkyubin)</p>' +
+                          '<ul class="list-disc pl-4 text-[var(--muted-foreground)] space-y-0.5">' +
+                            '<li>Suitcases (≤200 cm / 30 kg on Yamato)</li>' +
+                            '<li>Ski / snowboard &amp; golf bags</li>' +
+                            '<li>Strollers &amp; boxed souvenirs (&lt;¥300k value)</li>' +
+                            '<li>Dirty laundry boxes shipped to final hotel</li>' +
+                          '</ul>' +
+                        '</div>' +
+                        '<div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--error)] p-3 space-y-1">' +
+                          '<p class="font-extrabold text-[var(--error)]">🚫 Keep in Your Carry-On!</p>' +
+                          '<ul class="list-disc pl-4 text-[var(--muted-foreground)] space-y-0.5">' +
+                            '<li><strong>Passports</strong>, cash &amp; credit cards</li>' +
+                            '<li><strong>Power banks &amp; lithium batteries</strong> (banned on air-routed bags like Hokkaido)</li>' +
+                            '<li>Laptops, cameras &amp; fragile valuables</li>' +
+                            '<li>Aerosols, perfume &amp; 2 days of essential meds</li>' +
+                          '</ul>' +
+                        '</div>' +
+                      '</div>') +
+            '</div>' +
+
             renderFlipCards(FLIP_CARDS.stop1) +
+
+            '<!-- Upgrade #1: Jan 2027 Arrival Card Reflex Check -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-2.5 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<h3 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🛂 Jan 2027 Arrival Card Reflex Check</h3>' +
+                '<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold">New Q4</span>' +
+              '</div>' +
+              '<p class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">“Do you intend to comply with Japanese laws and regulations?”</p>' +
+              '<div class="grid grid-cols-2 gap-2.5">' +
+                '<button type="button" data-law-check="yes" class="py-2.5 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition ' + (lawPick === 'yes' ? 'border-[var(--success)] bg-[var(--success)] text-white' : 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--success)]') + '">✅ Yes</button>' +
+                '<button type="button" data-law-check="no" class="py-2.5 px-3 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition ' + (lawPick === 'no' ? 'border-[var(--error)] bg-[var(--error)] text-white' : 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--error)]') + '">😈 No (just joking!)</button>' +
+              '</div>' +
+              (lawPick === 'yes'
+                ? '<div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--success)] p-2.5 text-xs font-bold text-[var(--success)]">✅ Entry Cleared! Smooth landing — answer honestly and sail right through immigration.</div>'
+                : lawPick === 'no'
+                  ? '<div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--error)] p-2.5 text-xs font-bold text-[var(--error)] shake-warn">🚨 Secondary Screening! Officers WILL pull you aside and can deny entry — zero jokes on Japan’s arrival form!</div>'
+                  : '') +
+            '</div>' +
 
             '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-3 shadow-sm">' +
               '<div class="flex items-center justify-between gap-2">' +
@@ -1441,6 +1650,47 @@
               '</div>' +
             '</div>' +
 
+            '<!-- Upgrade #4: Kyoto Dual-Pricing Showdown (FY2027) -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-2.5 shadow-sm text-xs">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🚌 Kyoto FY2027 Dual-Pricing Showdown</h2>' +
+                '<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">Passed Dec 2026</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+                '<div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--error)] p-3 space-y-0.5">' +
+                  '<p class="font-extrabold text-[var(--foreground)]">🚌 Kyoto City Bus — <span class="font-mono text-[var(--error)]">¥360 Visitors</span></p>' +
+                  '<p class="text-[var(--muted-foreground)]">Locals pay ¥200 (even Tokyo/Osaka visitors pay ¥360!). Heavy traffic &amp; bus coupon tickets abolished.</p>' +
+                '</div>' +
+                '<div class="rounded-xl bg-[var(--content)] border-l-4 border-[var(--success)] p-3 space-y-0.5">' +
+                  '<p class="font-extrabold text-[var(--foreground)]">🚇 Kyoto Subway — <span class="font-mono text-[var(--success)]">¥220–¥260 Local Hack</span></p>' +
+                  '<p class="text-[var(--muted-foreground)]">No dual pricing announced! Faster, cheaper, and regular IC card tap works seamlessly.</p>' +
+                '</div>' +
+              '</div>' +
+              '<p class="text-xs font-semibold text-[var(--muted-foreground)]">🏯 Heads-up: <strong>Nijo Castle + Ninomaru Palace</strong> jumps to <strong>¥2,000</strong> for non-residents from <strong>June 1, 2027</strong> (¥1,000 locals).</p>' +
+            '</div>' +
+
+            '<!-- Upgrade #7: Future Rail Radar (2027–2028) -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-2.5 shadow-sm text-xs">' +
+              '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🚀 Future Rail Radar (2027–2028)</h2>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">' +
+                '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-1">' +
+                  '<span class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-mono font-bold">Mar 13, 2027</span>' +
+                  '<p class="font-extrabold text-[var(--foreground)]">Suica Mega-Merge</p>' +
+                  '<p class="text-[var(--muted-foreground)]">6 JR East zones (Tokyo, Sendai, Niigata, Aomori, Morioka, Akita) merge into 1 seamless tap area (+32 stations).</p>' +
+                '</div>' +
+                '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-1">' +
+                  '<span class="px-1.5 py-0.5 rounded bg-[var(--accent)] text-white font-mono font-bold">H1 2027</span>' +
+                  '<p class="font-extrabold text-[var(--foreground)]">teppay + Galaxy Suica</p>' +
+                  '<p class="text-[var(--muted-foreground)]">teppay breaks Suica’s ¥20k balance cap; Welcome Suica Mobile arrives on select Samsung Galaxy phones.</p>' +
+                '</div>' +
+                '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-1">' +
+                  '<span class="px-1.5 py-0.5 rounded bg-[var(--success)] text-white font-mono font-bold">Spring 2028</span>' +
+                  '<p class="font-extrabold text-[var(--foreground)]">Hands-Free Gates</p>' +
+                  '<p class="text-[var(--muted-foreground)]">Walk-through touchless gates rolling out across 40 Yamanote Line stations — no phone tapping!</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
             renderFlipCards(FLIP_CARDS.stop2) +
 
             '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-3 shadow-sm">' +
@@ -1533,6 +1783,35 @@
                 '<span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-bold shrink-0">' + escapeHtml(activeFilling.tag) + ' · Eat cold!</span>' +
               '</div>' +
             '</div>' +
+
+            '<!-- Upgrade #3: Apr 1, 2027 Take-Out (1%) vs Eat-In (10%) Price Flip -->' +
+            (function () {
+              const isTakeout = state.konbiniTaxMode !== 'eatin';
+              return (
+                '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-2.5 shadow-sm">' +
+                  '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                    '<div>' +
+                      '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🧾 Apr 1, 2027 Tax Flip: 1% vs. 10%</h2>' +
+                      '<p class="text-xs text-[var(--muted-foreground)]">Two-year food tax cut drops groceries &amp; takeout from 8% → 1%!</p>' +
+                    '</div>' +
+                    '<div class="inline-flex p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">' +
+                      '<button type="button" data-konbini-tax="takeout" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ' + (isTakeout ? 'bg-[var(--success)] text-white' : 'text-[var(--muted-foreground)]') + '">🛍️ Take-Out (1%)</button>' +
+                      '<button type="button" data-konbini-tax="eatin" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ' + (!isTakeout ? 'bg-[var(--error)] text-white' : 'text-[var(--muted-foreground)]') + '">🪑 Eat-In (10%)</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="rounded-xl bg-[var(--content)] border-l-4 p-3 flex flex-wrap items-center justify-between gap-3 transition-all" style="border-color:' + (isTakeout ? 'var(--success)' : 'var(--error)') + ';">' +
+                    '<div class="text-xs space-y-0.5 min-w-0">' +
+                      '<p class="font-extrabold text-[var(--foreground)]">' + (isTakeout ? 'Say “Mochikaeri” (Take-Out) — Save 9%!' : 'Sitting Down or Buying Alcohol = 10%!') + '</p>' +
+                      '<p class="text-[var(--muted-foreground)]">' + (isTakeout ? 'Snacks &amp; tea are barely worth a tax-free refund now — clothes &amp; electronics stay 10%.' : 'Even the exact same bento &amp; smoothie jump 9% if you eat inside at the counter.') + '</p>' +
+                    '</div>' +
+                    '<div class="shrink-0 text-right font-mono">' +
+                      '<p class="text-xs text-[var(--muted-foreground)]">¥1,000 basket</p>' +
+                      '<p class="text-xl font-black" style="color:' + (isTakeout ? 'var(--success)' : 'var(--error)') + ';">' + (isTakeout ? '¥1,010' : '¥1,100') + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>'
+              );
+            })() +
 
             renderFlipCards(FLIP_CARDS.stop3) +
 
@@ -1753,6 +2032,40 @@
               '</div>' +
             '</div>' +
 
+            '<!-- Upgrade #6: Bike Cop Speed-Trap (Blue Tickets & Scam Alert) -->' +
+            (function () {
+              const traps = {
+                phone: { icon: '📱', pill: 'Phone / Maps', badge: '🔵 BLUE TICKET · ¥12,000', tone: '#1d4ed8', title: 'Checking Google Maps While Pedaling', desc: 'Pull over to a safe curb first! Holding a phone while rolling costs ¥12,000 — causing danger escalates to criminal court (up to ¥300k).' },
+                umbrella: { icon: '☂️', pill: 'Umbrella / Earphones', badge: '🔵 BLUE TICKET · ¥5,000', tone: '#2563eb', title: 'Umbrella or Earphones on a Bike', desc: 'Grab a cheap konbini rain poncho instead! Wrong-side riding (always keep LEFT) adds a ¥6,000 fine; no light at night = ¥5,000.' },
+                drink: { icon: '🍺', pill: '1 Izakaya Beer', badge: '🔴 RED CRIMINAL TICKET · Up to ¥500k / Jail', tone: '#dc2626', title: 'Zero Tolerance for Drink-Riding!', desc: 'Even riding a rental bike after one beer is a serious criminal offense in Japan (not a minor fine) — up to 3 yrs prison or ¥500,000!' },
+                scam: { icon: '👮', pill: 'Street "Cop" Cash Fine', badge: '🚨 FAKE COP SCAM!', tone: '#b45309', title: 'Never Pay Cash on the Street!', desc: 'Real Japanese police NEVER collect Blue Ticket fines on the spot in cash — legit tickets give you 7–8 days to pay at a bank or post office.' }
+              };
+              const activeKey = traps[state.bikeTrapPick] ? state.bikeTrapPick : 'phone';
+              const active = traps[activeKey];
+              return (
+                '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-3 shadow-sm">' +
+                  '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                    '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🚲 Bike Cop Speed-Trap (Ages 16+)</h2>' +
+                    '<span class="text-xs font-bold text-[var(--primary)]">Live Blue Tickets</span>' +
+                  '</div>' +
+                  '<div class="flex flex-wrap gap-2">' +
+                    Object.keys(traps).map(function (k) {
+                      const t = traps[k];
+                      const isSel = k === activeKey;
+                      return '<button type="button" data-bike-trap="' + k + '" class="px-3 py-1.5 rounded-full border-2 text-xs font-extrabold transition ' + (isSel ? 'text-white shadow-sm' : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]') + '" ' + (isSel ? 'style="background:' + t.tone + '; border-color:' + t.tone + ';"' : '') + '>' + t.icon + ' ' + escapeHtml(t.pill) + '</button>';
+                    }).join('') +
+                  '</div>' +
+                  '<div class="rounded-2xl bg-[var(--content)] border-l-4 p-3.5 space-y-1 transition-all" style="border-color:' + active.tone + ';">' +
+                    '<div class="flex flex-wrap items-center gap-2">' +
+                      '<span class="px-2 py-0.5 rounded-full text-xs font-extrabold text-white" style="background:' + active.tone + ';">' + escapeHtml(active.badge) + '</span>' +
+                      '<p class="text-sm font-extrabold text-[var(--foreground)]">' + escapeHtml(active.title) + '</p>' +
+                    '</div>' +
+                    '<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">' + escapeHtml(active.desc) + '</p>' +
+                  '</div>' +
+                '</div>'
+              );
+            })() +
+
             renderFlipCards(FLIP_CARDS.stop5) +
 
             '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 sm:p-5 space-y-4 shadow-sm">' +
@@ -1875,6 +2188,27 @@
               { icon: '🪙', label: 'Spend Coins & IC', note: 'Welcome Suica = no refund' },
               { icon: '🔋', label: 'Max 2 Power Banks', note: '≤160Wh · NO in-flight use!' }
             ]) +
+
+            '<!-- Upgrade #8: 2027 Tax-Free Connection Trap -->' +
+            (function () {
+              const isDirect = state.flightType !== 'connect';
+              return (
+                '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-2.5 shadow-sm">' +
+                  '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                    '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🧾 2027 Tax-Free Flight Check</h2>' +
+                    '<div class="inline-flex p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">' +
+                      '<button type="button" data-flight-type="direct" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ' + (isDirect ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]') + '">✈️ Direct</button>' +
+                      '<button type="button" data-flight-type="connect" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ' + (!isDirect ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]') + '">🔁 Domestic → Intl</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="rounded-xl bg-[var(--content)] border-l-4 p-3 text-xs space-y-0.5" style="border-color:' + (isDirect ? 'var(--success)' : 'var(--error)') + ';">' +
+                    (isDirect
+                      ? '<p class="font-extrabold text-[var(--success)]">✅ Direct International Departure</p><p class="text-[var(--foreground)]">Scan your passport at a departure lobby kiosk — or in <strong>Visit Japan Web on dedicated airport Wi-Fi</strong> (NRT, HND, KIX, NGO, FUK, CTS, OKA) — <strong>before</strong> checking bags!</p>'
+                      : '<p class="font-extrabold text-[var(--error)]">⚠️ Domestic Connection Trap!</p><p class="text-[var(--foreground)]">Flying Sapporo or Fukuoka → Tokyo → Home? Checking your bag straight through can forfeit your refund! Keep tax-free items in carry-on (or re-collect before intl check-in) and scan at your <strong>FINAL international departure airport</strong>.</p>') +
+                  '</div>' +
+                '</div>'
+              );
+            })() +
 
             '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
               QUIZ_QUESTIONS.map(function (q, qIdx) {
@@ -2163,6 +2497,51 @@
         if (qp) qp.addEventListener('click', openPassport);
         const qc = document.getElementById('quizOpenCheatBtn');
         if (qc) qc.addEventListener('click', openCheat);
+
+        /* 2027–2028+ & Hands-Free Baggage Listeners */
+        document.querySelectorAll('[data-trip-year]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.tripYear = btn.getAttribute('data-trip-year'); saveState(); renderApp(); });
+        });
+        document.querySelectorAll('[data-tax-city]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.taxCity = btn.getAttribute('data-tax-city'); saveState(); renderApp(); });
+        });
+        function updateHotelTaxLiveUI(rate) {
+          state.hotelRate = rate;
+          saveState();
+          const res = calcHotelTax(state.taxCity, rate);
+          const rateEl = document.getElementById('hotelRateReadout');
+          const boxEl = document.getElementById('hotelTaxBox');
+          const amtEl = document.getElementById('hotelTaxAmount');
+          const noteEl = document.getElementById('hotelTaxNote');
+          if (rateEl) rateEl.textContent = '¥' + rate.toLocaleString() + ' / person';
+          if (boxEl) boxEl.style.borderColor = res.tone;
+          if (amtEl) {
+            amtEl.textContent = res.tax === 0 ? '🎉 ¥0 Exempt!' : '+¥' + res.tax.toLocaleString() + ' / night';
+            amtEl.style.color = res.tone;
+          }
+          if (noteEl) noteEl.textContent = res.note;
+        }
+        const hotelTaxSlider = document.getElementById('hotelTaxSlider');
+        if (hotelTaxSlider) hotelTaxSlider.addEventListener('input', function () { updateHotelTaxLiveUI(Number(hotelTaxSlider.value)); });
+
+        document.querySelectorAll('[data-bag-guide]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.bagGuideTab = btn.getAttribute('data-bag-guide'); saveState(); renderApp(); });
+        });
+        document.querySelectorAll('[data-jr-period]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.jrPeriod = btn.getAttribute('data-jr-period'); saveState(); renderApp(); });
+        });
+        document.querySelectorAll('[data-law-check]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.lawCheckPick = btn.getAttribute('data-law-check'); saveState(); renderApp(); });
+        });
+        document.querySelectorAll('[data-konbini-tax]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.konbiniTaxMode = btn.getAttribute('data-konbini-tax'); saveState(); renderApp(); });
+        });
+        document.querySelectorAll('[data-bike-trap]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.bikeTrapPick = btn.getAttribute('data-bike-trap'); saveState(); renderApp(); });
+        });
+        document.querySelectorAll('[data-flight-type]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.flightType = btn.getAttribute('data-flight-type'); saveState(); renderApp(); });
+        });
       }
 
       function checkStop2Stamp() {
@@ -2275,7 +2654,7 @@
               return '<div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1"><div class="flex justify-between gap-2"><p class="text-xs font-extrabold">' + escapeHtml(s.name) + '</p><span class="text-xs font-mono text-[var(--primary)] font-bold">' + escapeHtml(s.badge) + '</span></div><p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(s.domain) + '</p><ul class="text-xs text-[var(--foreground)] list-disc pl-4 space-y-0.5">' + s.takeaways.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>';
             }).join('') +
           '</div>' +
-          '<div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-3 overflow-x-auto"><table class="w-full text-xs text-left"><thead><tr class="text-[var(--muted-foreground)]"><th class="pb-1.5 pr-2">2026–27 Item</th><th class="pb-1.5 px-2">Cost / Rule</th><th class="pb-1.5 pl-2">Note</th></tr></thead><tbody>' +
+          '<div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-3 overflow-x-auto"><table class="w-full text-xs text-left"><thead><tr class="text-[var(--muted-foreground)]"><th class="pb-1.5 pr-2">2026–28 Item</th><th class="pb-1.5 px-2">Cost / Rule</th><th class="pb-1.5 pl-2">Note</th></tr></thead><tbody>' +
             FIXED_COSTS_2026.map(function (c) { return '<tr class="border-t border-[var(--border)]"><td class="py-1.5 pr-2 font-bold">' + escapeHtml(c.item) + '</td><td class="py-1.5 px-2 font-mono text-[var(--primary)] font-bold">' + escapeHtml(c.cost) + '</td><td class="py-1.5 pl-2 text-[var(--muted-foreground)]">' + escapeHtml(c.note) + '</td></tr>'; }).join('') +
           '</tbody></table></div>';
       }
