@@ -1,0 +1,12 @@
+{
+  "name": "touchdown-japan",
+  "version": "1.0.0",
+  "description": "Touchdown Japan — interactive 7-stop first-time visitor culture & etiquette guide",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

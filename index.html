@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Touchdown Japan — 7-Stop Culture Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #e2e8f0;
+      --card-border: #cbd5e1;
+      --primary: #d64045;
+      --primary-foreground: #ffffff;
+      --secondary: #fee2e2;
+      --secondary-foreground: #991b1b;
+      --accent: #2563eb;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #111827;
+        --card: #1e293b;
+        --foreground: #f8fafc;
+        --muted-foreground: #cbd5e1;
+        --border: #334155;
+        --card-border: #475569;
+        --primary: #f43f5e;
+        --primary-foreground: #ffffff;
+        --secondary: #4c0519;
+        --secondary-foreground: #fecdd3;
+        --accent: #60a5fa;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+
+    html, body {
+      scroll-behavior: smooth;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86) translateY(8px); opacity: 0; }
+      70% { transform: scale(1.03) translateY(-1px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes stampSlam {
+      0% { transform: scale(1.9) rotate(-18deg); opacity: 0; }
+      65% { transform: scale(0.95) rotate(-5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(var(--stamp-rot, -6deg)); opacity: 1; }
+    }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.45; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    @keyframes commuterGlide {
+      0% { transform: translateY(10px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(10px); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .stamp-ink {
+      transform: rotate(var(--stamp-rot, -6deg));
+      animation: stampSlam 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    }
+
+    .wave-bar {
+      transform-origin: center bottom;
+      animation: wavePulse 0.85s ease-in-out infinite;
+    }
+
+    .wave-bar:nth-child(2) { animation-delay: 0.14s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.28s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.42s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    .commuter-move {
+      animation: commuterGlide 2.2s ease-in-out infinite;
+    }
+    .commuter-move-slow {
+      animation: commuterGlide 3.4s ease-in-out infinite;
+    }
+
+    .onigiri-film-left, .onigiri-film-right, .onigiri-strip {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .onigiri-film-left.removed {
+      transform: translateX(-110px) rotate(-14deg);
+      opacity: 0;
+    }
+    .onigiri-film-right.removed {
+      transform: translateX(110px) rotate(14deg);
+      opacity: 0;
+    }
+    .onigiri-strip.removed {
+      transform: translateY(-55px) scaleY(0.15);
+      opacity: 0;
+    }
+
+    .eki-stamp-ring {
+      border-style: double;
+      border-width: 4px;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-warn {
+      animation: shakeX 0.38s ease;
+    }
+
+    .escalator-lane {
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.35s ease;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-w-0">
+  <!-- Sticky Top App Header -->
+  <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 min-w-0 text-left group">
+        <span class="w-9 h-9 rounded-xl bg-[var(--card)] border border-[var(--card-border)] flex items-center justify-center text-xl shrink-0 shadow-sm">🇯🇵</span>
+        <span class="min-w-0">
+          <span class="block text-sm sm:text-base font-bold tracking-tight text-[var(--foreground)] truncate leading-tight">Touchdown Japan</span>
+          <span class="hidden sm:block text-xs text-[var(--muted-foreground)] truncate leading-tight">First-timer's 7-stop culture &amp; etiquette journey</span>
+        </span>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="openPassportBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] transition shadow-sm">
+          <span aria-hidden="true">🎫</span>
+          <span class="hidden sm:inline">Passport</span>
+          <span id="headerStampCount" class="px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono tabular-nums text-xs leading-none">0/7</span>
+        </button>
+
+        <button type="button" id="openCheatBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-semibold transition shadow-sm">
+          <span aria-hidden="true">🆘</span>
+          <span>Cheat Sheet</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Transit Line Stepper -->
+    <nav aria-label="Journey stops" class="border-t border-[var(--border)] bg-[var(--content)]">
+      <div class="max-w-5xl mx-auto px-3 sm:px-5">
+        <div id="transitStepper" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-16">
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" role="status" aria-live="polite" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-md rounded-2xl bg-[var(--card)] border-2 border-[var(--success)] shadow-xl px-4 py-3 flex items-center justify-between gap-3 animate-pop">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="toastIcon" class="text-2xl shrink-0">💮</span>
+        <div class="min-w-0">
+          <p id="toastTitle" class="text-sm font-bold text-[var(--foreground)] truncate">Stamp Unlocked!</p>
+          <p id="toastSubtitle" class="text-xs text-[var(--muted-foreground)] truncate">Added to your Eki Stamp Passport</p>
+        </div>
+      </div>
+      <button type="button" id="toastViewPassportBtn" class="shrink-0 px-3 py-1.5 rounded-full bg-[var(--success)] text-white text-xs font-bold hover:opacity-90 transition">View</button>
+    </div>
+
+    <!-- Active Stop View -->
+    <section id="stopContainer" class="animate-pop"></section>
+
+    <!-- Prev / Next Navigation Footer -->
+    <footer id="stopFooterNav" class="mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+      <button type="button" id="prevStopBtn" class="px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] text-sm font-semibold text-[var(--foreground)] transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+        <span>←</span>
+        <span id="prevStopLabel">Previous</span>
+      </button>
+
+      <div class="text-xs text-[var(--muted-foreground)] font-medium text-center order-last sm:order-none w-full sm:w-auto" id="footerProgressLabel">
+        Stop 1 of 7
+      </div>
+
+      <button type="button" id="nextStopBtn" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-sm font-semibold transition flex items-center gap-2">
+        <span id="nextStopLabel">Next Stop</span>
+        <span>→</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Eki Stamp Passport Modal -->
+  <div id="passportModal" role="dialog" aria-modal="true" aria-labelledby="passportModalTitle" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 modal-backdrop">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] w-full sm:max-w-2xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-pop">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3 bg-[var(--content)]">
+        <div class="min-w-0">
+          <h2 id="passportModalTitle" class="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+            <span>🎫</span> Eki Stamp Passport
+          </h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Collect all 7 station ink stamps as you master each stop.</p>
+        </div>
+        <button type="button" id="closePassportBtn" aria-label="Close passport" class="w-8 h-8 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4" id="passportModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Pocket Cheat Sheet Modal -->
+  <div id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatModalTitle" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 modal-backdrop">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] w-full sm:max-w-2xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-pop">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3 bg-[var(--content)]">
+        <div class="min-w-0">
+          <h2 id="cheatModalTitle" class="text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+            <span>🆘</span> Pocket Cheat Sheet
+          </h2>
+          <p class="text-xs text-[var(--muted-foreground)]">5 golden rules, phonetic phrases &amp; emergency numbers.</p>
+        </div>
+        <button type="button" id="closeCheatBtn" aria-label="Close cheat sheet" class="w-8 h-8 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5" id="cheatModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Show Local Enlarged Phrase Modal -->
+  <div id="showLocalModal" role="dialog" aria-modal="true" aria-label="Show phrase to local" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/65 modal-backdrop">
+    <div class="bg-[var(--card)] border-2 border-[var(--primary)] w-full max-w-md rounded-3xl p-6 text-center space-y-4 shadow-2xl animate-pop">
+      <p class="text-xs uppercase tracking-wider font-bold text-[var(--muted-foreground)]">Show this screen</p>
+      <p id="showLocalJp" class="text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] leading-snug break-words"></p>
+      <p id="showLocalRomaji" class="text-base font-semibold text-[var(--primary)]"></p>
+      <p id="showLocalEn" class="text-sm text-[var(--muted-foreground)]"></p>
+      <button type="button" id="closeShowLocalBtn" class="mt-2 px-6 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90">Done</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'touchdown_japan_state_v1';
+
+      const STOPS = [
+        {
+          id: 1,
+          short: 'Airport',
+          title: 'Airport Arrival',
+          icon: '✈️',
+          kanji: '到着',
+          stampTitle: 'Touchdown',
+          stampColor: '#d64045',
+          rot: '-7deg',
+          tagline: 'Pick the right Tokyo airport train, skip the cash panic, and clear customs smoothly.'
+        },
+        {
+          id: 2,
+          short: 'Trains',
+          title: 'Train Station',
+          icon: '🚆',
+          kanji: '乗車',
+          stampTitle: 'Rail Rider',
+          stampColor: '#2563eb',
+          rot: '5deg',
+          tagline: 'Tokyo vs. Osaka escalator flips, silent carriages, and rush-hour manners.'
+        },
+        {
+          id: 3,
+          short: 'Konbini',
+          title: 'The Konbini',
+          icon: '🏪',
+          kanji: '便利',
+          stampTitle: 'Konbini Pro',
+          stampColor: '#059669',
+          rot: '-4deg',
+          tagline: 'Decode rapid-fire cashier questions and master the 1-2-3 onigiri wrapper.'
+        },
+        {
+          id: 4,
+          short: 'Ramen',
+          title: 'Ramen Shops & Dining',
+          icon: '🍜',
+          kanji: '満腹',
+          stampTitle: 'Ramen Master',
+          stampColor: '#d97706',
+          rot: '6deg',
+          tagline: 'Ticket machines, happy slurping, chopstick taboos, and the tipping trap.'
+        },
+        {
+          id: 5,
+          short: 'Streets',
+          title: 'Street Rules & Missing Trash Cans',
+          icon: '🗑️',
+          kanji: '清潔',
+          stampTitle: 'Clean Streets',
+          stampColor: '#0f766e',
+          rot: '-6deg',
+          tagline: 'Spotless sidewalks with almost zero bins — learn where every wrapper actually goes.'
+        },
+        {
+          id: 6,
+          short: 'Washlet',
+          title: 'Shoes Off, Onsen & Sci-Fi Toilets',
+          icon: '♨️',
+          kanji: '極楽',
+          stampTitle: 'Zen Master',
+          stampColor: '#7c3aed',
+          rot: '4deg',
+          tagline: 'Genkan slippers, bathhouse courtesy, and decoding Japan’s legendary Washlet panel.'
+        },
+        {
+          id: 7,
+          short: 'Quiz',
+          title: 'Final Readiness Quiz',
+          icon: '🏆',
+          kanji: '達人',
+          stampTitle: 'Local Ready',
+          stampColor: '#be123c',
+          rot: '-5deg',
+          tagline: 'Three quick street-smart checks to earn your final Local Ready stamp.'
+        }
+      ];
+
+      const AIRPORT_DATA = {
+        haneda: {
+          name: 'Haneda Airport (HND)',
+          badge: 'Closer to Central Tokyo',
+          summary: 'Only 15–35 minutes to central hubs like Hamamatsucho, Shinagawa, or Shibuya.',
+          options: [
+            {
+              mode: 'Tokyo Monorail',
+              icon: '🚝',
+              route: 'To Hamamatsucho (JR Yamanote transfer)',
+              time: '~13–18 min',
+              cost: '¥520',
+              pro: 'Scenic bay view, frequent trains, seamless IC card tap.'
+            },
+            {
+              mode: 'Keikyu Line',
+              icon: '🚆',
+              route: 'To Shinagawa / Asakusa direct',
+              time: '~15–35 min',
+              cost: '¥330–¥650',
+              pro: 'Cheapest rail option; straight shot to Shinagawa Shinkansen.'
+            },
+            {
+              mode: 'Limousine Bus',
+              icon: '🚌',
+              route: 'Direct to Shinjuku, Shibuya & major hotels',
+              time: '~35–60 min',
+              cost: '¥1,000–¥1,400',
+              pro: 'Zero stairs — luggage gets stowed underneath for you.'
+            }
+          ]
+        },
+        narita: {
+          name: 'Narita Airport (NRT)',
+          badge: 'Further East (Chiba)',
+          summary: 'Budget extra time — Narita sits ~60 km east of downtown Tokyo.',
+          options: [
+            {
+              mode: 'Keisei Skyliner',
+              icon: '🚄',
+              route: 'Nonstop to Nippori / Ueno',
+              time: '~36–41 min',
+              cost: '¥2,580',
+              pro: 'Fastest train into Tokyo with reserved luggage racks.'
+            },
+            {
+              mode: "Narita Express (N'EX)",
+              icon: '🚆',
+              route: 'Direct to Tokyo, Shinjuku & Shibuya',
+              time: '~53–80 min',
+              cost: '¥3,070–¥3,250',
+              pro: 'Zero transfers to major western hubs; covered by JR Pass.'
+            },
+            {
+              mode: 'TYO-NRT Low-Cost Bus',
+              icon: '🚌',
+              route: 'Direct to Tokyo Station / Ginza',
+              time: '~65 min',
+              cost: '¥1,500',
+              pro: 'Unbeatable price; runs every 10–20 minutes.'
+            }
+          ]
+        }
+      };
+
+      const ARRIVAL_SCENARIO = {
+        prompt: 'You just cleared customs at Haneda with a rolling suitcase, your iPhone, and ¥0 cash. The line for the train ticket booth is 25 minutes long. What is your smartest first move?',
+        options: [
+          {
+            id: 'a',
+            label: 'Swap currency at the first airport booth, then wait in the train booth line.',
+            correct: false,
+            feedback: 'Airport currency booths charge hefty spreads and the paper ticket queue wastes time. There is a faster local move!'
+          },
+          {
+            id: 'b',
+            label: 'Add a digital Suica/PASMO to Apple Wallet (or grab Welcome Suica), pull ¥10,000 from a 7-Bank ATM, and tap through the gate.',
+            correct: true,
+            feedback: 'Spot on! Digital IC cards bypass ticket booths immediately, and 7-Bank ATMs give fair exchange rates with zero surprise fees.'
+          },
+          {
+            id: 'c',
+            label: 'Hail a street taxi into central Tokyo and pay with a foreign credit card only.',
+            correct: false,
+            feedback: 'A late-night taxi from Haneda can easily run ¥8,000–¥12,000+ when the Keikyu Line or Monorail costs ¥330–¥520.'
+          }
+        ]
+      };
+
+      const TRAIN_SCENARIOS = [
+        {
+          id: 'phone',
+          icon: '📱',
+          title: 'Phone Ringing in a Silent Car',
+          situation: 'Your phone starts buzzing loudly inside a packed Yamanote Line train during evening commute.',
+          options: [
+            { label: 'Answer softly and whisper "I\'m on the train!"', correct: false, msg: 'Even whispering draws stares. Voice calls are taboo in Japanese rail cars.' },
+            { label: 'Decline the call, flip to Manner Mode (silent), and text back.', correct: true, msg: 'Perfect! Keep phones on Manner Mode (マナーモード) and step off at the next station if a call is urgent.' },
+            { label: 'Put it on speaker for 5 seconds so it\'s faster.', correct: false, msg: 'Hard no — that breaks the unspoken calm of the entire carriage.' }
+          ]
+        },
+        {
+          id: 'backpack',
+          icon: '🎒',
+          title: 'Bulky Backpack at Rush Hour',
+          situation: 'The car fills up shoulder-to-shoulder as commuters squeeze aboard at Shinjuku.',
+          options: [
+            { label: 'Keep it on your back so both hands stay free.', correct: false, msg: 'Backpacks on your back bump people behind you every time the train brakes.' },
+            { label: 'Swing it to your front chest or place it on the overhead rack.', correct: true, msg: 'Textbook Tokyo move! Front-carrying gives you awareness and frees space behind you.' },
+            { label: 'Drop it right in the doorway so it doesn\'t crowd seats.', correct: false, msg: 'Blocking the door slows everyone boarding and exiting.' }
+          ]
+        },
+        {
+          id: 'priority',
+          icon: '💺',
+          title: 'Priority Seat Etiquette',
+          situation: 'You spot an empty seat under a blue sign with wheelchair/elderly icons, and the train is half full.',
+          options: [
+            { label: 'Avoid Priority Seats if regular seats exist, or stand immediately if someone needs it.', correct: true, msg: 'Nailed it! Leave Priority Seats (優先席) open when you can, and always yield promptly to elderly, pregnant, injured, or disabled riders.' },
+            { label: 'Pretend to sleep once you sit down so nobody asks.', correct: false, msg: 'Definitely skip that move — offering your seat wins instant local respect.' },
+            { label: 'No one is allowed to sit there unless they hold a special pass.', correct: false, msg: 'You can sit if the car is empty and no one needs it, just stay alert to stand up.' }
+          ]
+        }
+      ];
+
+      const KONBINI_PHRASES = [
+        {
+          jp: '袋はいりますか？',
+          romaji: 'Fukuro wa irimasu ka?',
+          ask: '"Do you need a plastic bag?" (costs ¥3–¥5)',
+          yes: { jp: 'お願いします', romaji: 'Onegaishimasu', en: 'Yes, please' },
+          no: { jp: '大丈夫です', romaji: 'Daijoubu desu', en: 'No, I’m good' }
+        },
+        {
+          jp: '温めますか？',
+          romaji: 'Atatamemasu ka?',
+          ask: '"Shall I microwave your bento/meal?"',
+          yes: { jp: 'お願いします', romaji: 'Onegaishimasu', en: 'Yes, please' },
+          no: { jp: '大丈夫です', romaji: 'Daijoubu desu', en: 'No thanks' }
+        },
+        {
+          jp: 'ポイントカードはお持ちですか？',
+          romaji: 'Pointo kaado wa omochi desu ka?',
+          ask: '"Do you have a loyalty points card?"',
+          yes: { jp: 'はい', romaji: 'Hai', en: 'Yes (scan app)' },
+          no: { jp: 'ないです', romaji: 'Nai desu', en: 'I don’t have one' }
+        }
+      ];
+
+      const TRASH_ITEMS = [
+        {
+          id: 'pet',
+          name: 'Green Tea PET Bottle',
+          icon: '🧴',
+          hint: 'Clear plastic drink bottle (empty liquid first!)',
+          correctBin: 'pet',
+          explanation: 'Remove the cap & label if separated, pour out leftover tea, and drop into the PET Bottle (ペットボトル) slot next to vending machines or konbinis.'
+        },
+        {
+          id: 'can',
+          name: 'Boss Coffee Aluminum Can',
+          icon: '🥫',
+          hint: 'Small metal coffee can from a street machine',
+          correctBin: 'can',
+          explanation: 'Drop empty aluminum and steel drink cans into the Cans (カン) bin — almost every vending machine has one attached!'
+        },
+        {
+          id: 'wrapper',
+          name: 'Onigiri Plastic Wrapper',
+          icon: '🍙',
+          hint: 'Crinkly film peeled off your konbini rice ball',
+          correctBin: 'plastic',
+          explanation: 'Clean plastic food wrappers go in Plastic (プラ), usually found inside konbinis or carried in your bag until your hotel.'
+        },
+        {
+          id: 'tissue',
+          name: 'Used Pocket Tissue',
+          icon: '🧻',
+          hint: 'Paper tissue after eating street snacks',
+          correctBin: 'burnable',
+          explanation: 'Paper tissues cannot be recycled — put them in Burnable (燃えるゴミ), keeping a small pouch in your daypack for carry-home disposal.'
+        }
+      ];
+
+      const TRASH_BINS = [
+        { id: 'pet', label: 'PET Bottles', jp: 'ペットボトル', icon: '♻️', desc: 'Drink bottles (empty)' },
+        { id: 'can', label: 'Cans', jp: 'カン', icon: '🥫', desc: 'Aluminum & steel cans' },
+        { id: 'plastic', label: 'Plastic', jp: 'プラ', icon: '🛍️', desc: 'Wrappers & film' },
+        { id: 'burnable', label: 'Burnable', jp: '燃えるゴミ', icon: '🔥', desc: 'Tissues & paper scraps' }
+      ];
+
+      const WASHLET_BUTTONS = {
+        stop: {
+          kanji: '止',
+          label: 'STOP',
+          romaji: 'Tomaru / Stop',
+          en: 'Stop Spray Immediately',
+          tip: 'Memorize the red square! Always your panic button if a wash or dryer starts unexpectedly.',
+          icon: '⏹️'
+        },
+        rear: {
+          kanji: 'おしり',
+          label: 'Rear Wash',
+          romaji: 'Oshiri',
+          en: 'Posterior Warm-Water Spray',
+          tip: 'Press once to start a warm angled jet; hit the red 止 button when finished.',
+          icon: '🚿'
+        },
+        bidet: {
+          kanji: 'ビデ',
+          label: 'Bidet',
+          romaji: 'Bide',
+          en: 'Front / Feminine Wash',
+          tip: 'Gentler, wider aerated spray aimed forward for comfort.',
+          icon: '💧'
+        },
+        otohime: {
+          kanji: '音姫',
+          label: 'Otohime',
+          romaji: 'Otohime ("Sound Princess")',
+          en: 'Privacy Flushing Sound',
+          tip: 'Plays a realistic rushing-water sound to mask bathroom noises without wasting liters of water.',
+          icon: '🎵'
+        },
+        dryer: {
+          kanji: '乾燥',
+          label: 'Dryer',
+          romaji: 'Kansou',
+          en: 'Warm Air Dryer',
+          tip: 'Blows gentle warm air so you use less paper. Pat dry first for best speed!',
+          icon: '💨'
+        },
+        pressureDown: {
+          kanji: '水勢 −',
+          label: 'Weaker',
+          romaji: 'Suisei (Low)',
+          en: 'Lower Spray Pressure',
+          tip: 'Dial the jet down gently — level 2 or 3 is ideal for first-timers.',
+          icon: '➖'
+        },
+        pressureUp: {
+          kanji: '水勢 ＋',
+          label: 'Stronger',
+          romaji: 'Suisei (High)',
+          en: 'Increase Spray Pressure',
+          tip: 'Careful! Level 5 feels surprisingly enthusiastic.',
+          icon: '➕'
+        },
+        flushBig: {
+          kanji: '大',
+          label: 'Full Flush',
+          romaji: 'Dai ("Large")',
+          en: 'Full Water Flush',
+          tip: 'Big kanji = big flush! Easy mnemonic: 大 looks like a person stretching arms wide.',
+          icon: '🌊'
+        },
+        flushSmall: {
+          kanji: '小',
+          label: 'Eco Flush',
+          romaji: 'Shou ("Small")',
+          en: 'Light / Liquid Flush',
+          tip: 'Small kanji = eco flush! Saves water for quick stops.',
+          icon: '💦'
+        },
+        emergency: {
+          kanji: '呼出',
+          label: 'Call Help',
+          romaji: 'Yobidashi',
+          en: 'Emergency Call Button',
+          tip: 'WHOA — NOT the flush! Pressing this in real life summons staff and flashes an alarm outside.',
+          icon: '🚨'
+        }
+      };
+
+      const QUIZ_QUESTIONS = [
+        {
+          id: 'taxfree',
+          icon: '🛍️',
+          question: 'You want to buy ¥12,000 of Japanese skincare & snacks Tax-Free at Don Quijote. What is required?',
+          options: [
+            { label: 'Show a phone photo of your passport and open the snacks right outside.', correct: false, msg: 'Tax-free shops legally require the physical passport — and sealed consumable bags cannot be opened before leaving Japan.' },
+            { label: 'Bring your physical passport with the entry stamp and keep sealed consumables unopened until departure.', correct: true, msg: 'Exact match! Always carry your physical passport for tax-free shopping and keep sealed bags intact.' },
+            { label: 'Pay the full price and mail receipts after flying home.', correct: false, msg: 'Discounts are normally processed at the tax-free counter inside the store before you leave.' }
+          ]
+        },
+        {
+          id: 'tray',
+          icon: '💴',
+          question: 'At checkout, the cashier points toward a small blue tray on the counter. What should you do?',
+          options: [
+            { label: 'Hand bills straight into the clerk’s palm with one hand.', correct: false, msg: 'Direct hand-to-hand cash feels abrupt; the tray keeps transactions hygienic and polite.' },
+            { label: 'Place your bills and coins neatly onto the cash tray (karuton).', correct: true, msg: 'Smooth! Put payment on the tray, wait for change on the tray, and give a tiny nod.' },
+            { label: 'Leave extra coins on the tray as a thank-you tip.', correct: false, msg: 'Tipping causes confusion — take all your change back!' }
+          ]
+        },
+        {
+          id: 'sumimasen',
+          icon: '🗣️',
+          question: 'What makes the phrase "Sumimasen" (すみません) the single most useful word in Japan?',
+          options: [
+            { label: 'It only means "Goodbye" when leaving a hotel.', correct: false, msg: 'Goodbye is more like "Shitsurei shimasu" or "Sayounara".' },
+            { label: 'It only works when apologizing for a serious mistake.', correct: false, msg: 'That’s "Moushiwake arimasen" — sumimasen is way lighter and more versatile.' },
+            { label: 'It works as "Excuse me", "Sorry", calling a waiter, and a humble "Thank you" for small favors.', correct: true, msg: '100%! "Sumimasen" unlocks squeezing off a train, getting a waiter’s attention, and politely bumping shoulders.' }
+          ]
+        }
+      ];
+
+      const GOLDEN_RULES = [
+        { num: '1', title: 'No Tipping — Ever', desc: 'Great service is built into the price. Leaving cash triggers awkward chases.' },
+        { num: '2', title: 'Keep Trains Whisper-Quiet', desc: 'Flip to Manner Mode, skip voice calls, wear backpacks on your front.' },
+        { num: '3', title: 'Shoes Off at the Genkan', desc: 'Step onto the raised floor in socks only; never wear toilet slippers outside.' },
+        { num: '4', title: 'Carry Trash With You', desc: 'Keep a small zip bag in your daypack; finish snacks next to the shop.' },
+        { num: '5', title: 'Use the Cash Tray', desc: 'Set bills, coins, or cards flat on the counter tray — skip hand-to-hand swaps.' }
+      ];
+
+      const PHRASES = [
+        { jp: 'すみません', romaji: 'Su-mi-ma-sen', en: 'Excuse me / Sorry / Waiter!' },
+        { jp: 'ありがとうございます', romaji: 'A-ri-ga-tou go-zai-ma-su', en: 'Thank you very much' },
+        { jp: 'お願いします', romaji: 'O-ne-gai-shi-ma-su', en: 'Please (requesting an item)' },
+        { jp: '大丈夫です', romaji: 'Dai-jou-bu de-su', en: 'No thank you / I’m okay' },
+        { jp: 'トイレはどこですか？', romaji: 'To-i-re wa do-ko de-su ka?', en: 'Where is the restroom?' },
+        { jp: '英語のメニューはありますか？', romaji: 'Ei-go no me-nyuu wa a-ri-ma-su ka?', en: 'Do you have an English menu?' },
+        { jp: 'お会計お願いします', romaji: 'O-kai-kei o-ne-gai-shi-ma-su', en: 'Check please' },
+        { jp: 'カードは使えますか？', romaji: 'Kaa-do wa tsu-ka-e-ma-su ka?', en: 'Can I pay by card?' }
+      ];
+
+      const EMERGENCY_NUMBERS = [
+        { code: '110', label: 'Police', desc: 'Accidents, theft, urgent safety', color: 'var(--primary)' },
+        { code: '119', label: 'Ambulance & Fire', desc: 'Medical emergencies or fires', color: 'var(--error)' },
+        { code: '#7119', label: 'Medical Advice', desc: 'Non-emergency guidance (Tokyo/major areas)', color: 'var(--warning)' },
+        { code: '050-3816-2787', label: 'Japan Visitor Hotline', desc: '24/7 multilingual tourist support (JNTO)', color: 'var(--success)' }
+      ];
+
+      function defaultState() {
+        return {
+          currentStop: 1,
+          stamps: {},
+          airport: 'haneda',
+          arrivalPick: null,
+          escalatorCity: 'tokyo',
+          flippedCityOnce: false,
+          trainAnswers: {},
+          onigiriStep: 0,
+          onigiriWarning: '',
+          tipPct: 0,
+          tipTestedNonZero: false,
+          tipPaidMessage: '',
+          trashIdx: 0,
+          trashSorted: {},
+          trashFeedback: null,
+          washletPressed: [],
+          washletLast: null,
+          washletPressure: 3,
+          washletOtohimeOn: false,
+          washletActiveSpray: null,
+          quizAnswers: {},
+          resetConfirmPending: false
+        };
+      }
+
+      function loadState() {
+        const base = defaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const saved = JSON.parse(raw);
+          return Object.assign(base, {
+            currentStop: Number(saved.currentStop) >= 1 && Number(saved.currentStop) <= 7 ? Number(saved.currentStop) : 1,
+            stamps: saved.stamps && typeof saved.stamps === 'object' ? saved.stamps : {},
+            airport: saved.airport === 'narita' ? 'narita' : 'haneda',
+            arrivalPick: saved.arrivalPick || null,
+            escalatorCity: saved.escalatorCity === 'osaka' ? 'osaka' : 'tokyo',
+            flippedCityOnce: Boolean(saved.flippedCityOnce),
+            trainAnswers: saved.trainAnswers && typeof saved.trainAnswers === 'object' ? saved.trainAnswers : {},
+            onigiriStep: Number(saved.onigiriStep) || 0,
+            tipPct: Number(saved.tipPct) || 0,
+            tipTestedNonZero: Boolean(saved.tipTestedNonZero),
+            trashSorted: saved.trashSorted && typeof saved.trashSorted === 'object' ? saved.trashSorted : {},
+            washletPressed: Array.isArray(saved.washletPressed) ? saved.washletPressed : [],
+            washletPressure: Number(saved.washletPressure) >= 1 && Number(saved.washletPressure) <= 5 ? Number(saved.washletPressure) : 3,
+            quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === 'object' ? saved.quizAnswers : {}
+          });
+        } catch (_err) {
+          return base;
+        }
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currentStop: state.currentStop,
+            stamps: state.stamps,
+            airport: state.airport,
+            arrivalPick: state.arrivalPick,
+            escalatorCity: state.escalatorCity,
+            flippedCityOnce: state.flippedCityOnce,
+            trainAnswers: state.trainAnswers,
+            onigiriStep: state.onigiriStep,
+            tipPct: state.tipPct,
+            tipTestedNonZero: state.tipTestedNonZero,
+            trashSorted: state.trashSorted,
+            washletPressed: state.washletPressed,
+            washletPressure: state.washletPressure,
+            quizAnswers: state.quizAnswers
+          }));
+        } catch (_err) {
+          // Storage unavailable — continue in memory
+        }
+      }
+
+      function stampCount() {
+        return STOPS.filter(function (s) { return Boolean(state.stamps[s.id]); }).length;
+      }
+
+      function unlockStamp(stopId) {
+        if (state.stamps[stopId]) return false;
+        state.stamps[stopId] = true;
+        saveState();
+        updateHeaderCounts();
+        renderStepper();
+        const stop = STOPS.find(function (s) { return s.id === stopId; });
+        if (stop) {
+          showToast(stop.icon + ' ' + stop.stampTitle + ' Stamp Earned!', stop.kanji + ' · ' + stampCount() + '/7 collected in your Passport');
+        }
+        return true;
+      }
+
+      function showToast(title, subtitle) {
+        const el = document.getElementById('toastBanner');
+        document.getElementById('toastTitle').textContent = title;
+        document.getElementById('toastSubtitle').textContent = subtitle;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 4200);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updateHeaderCounts() {
+        const count = stampCount();
+        document.getElementById('headerStampCount').textContent = count + '/7';
+      }
+
+      function goToStop(id) {
+        const clamped = Math.max(1, Math.min(7, Number(id) || 1));
+        state.currentStop = clamped;
+        saveState();
+        renderStepper();
+        renderStop();
+        renderFooterNav();
+        const activeChip = document.querySelector('[data-step-chip="' + clamped + '"]');
+        if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+          activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderStepper() {
+        const nav = document.getElementById('transitStepper');
+        nav.innerHTML = STOPS.map(function (stop, idx) {
+          const isActive = stop.id === state.currentStop;
+          const isDone = Boolean(state.stamps[stop.id]);
+          const lineClass = idx < STOPS.length - 1
+            ? '<span class="w-4 sm:w-6 h-0.5 shrink-0 ' + (isDone ? 'bg-[var(--success)]' : 'bg-[var(--border)]') + '"></span>'
+            : '';
+          const chipStyle = isActive
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm'
+            : isDone
+              ? 'bg-[var(--card)] text-[var(--foreground)] border-[var(--success)]'
+              : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--foreground)]';
+
+          return (
+            '<div class="flex items-center shrink-0">' +
+              '<button type="button" data-step-chip="' + stop.id + '" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-semibold transition whitespace-nowrap ' + chipStyle + '">' +
+                '<span class="font-mono">' + stop.id + '</span>' +
+                '<span aria-hidden="true">' + stop.icon + '</span>' +
+                '<span>' + escapeHtml(stop.short) + '</span>' +
+                (isDone ? '<span class="ml-0.5 text-xs font-bold" aria-label="stamped">' + (isActive ? '✓' : '💮') + '</span>' : '') +
+              '</button>' +
+              lineClass +
+            '</div>'
+          );
+        }).join('');
+
+        nav.querySelectorAll('[data-step-chip]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            goToStop(Number(btn.getAttribute('data-step-chip')));
+          });
+        });
+      }
+
+      function renderFooterNav() {
+        const prevBtn = document.getElementById('prevStopBtn');
+        const nextBtn = document.getElementById('nextStopBtn');
+        const prevStop = STOPS.find(function (s) { return s.id === state.currentStop - 1; });
+        const nextStop = STOPS.find(function (s) { return s.id === state.currentStop + 1; });
+
+        prevBtn.disabled = !prevStop;
+        document.getElementById('prevStopLabel').textContent = prevStop ? prevStop.short : 'Start';
+        document.getElementById('footerProgressLabel').textContent = 'Stop ' + state.currentStop + ' of 7 · ' + stampCount() + '/7 Stamps';
+
+        if (nextStop) {
+          document.getElementById('nextStopLabel').textContent = 'Next: ' + nextStop.short;
+          nextBtn.dataset.action = 'next';
+        } else {
+          document.getElementById('nextStopLabel').textContent = 'Open Passport';
+          nextBtn.dataset.action = 'passport';
+        }
+      }
+
+      function renderStopHero(stop) {
+        const stamped = Boolean(state.stamps[stop.id]);
+        return (
+          '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+            '<div class="space-y-1.5 min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold font-mono">STOP 0' + stop.id + '</span>' +
+                '<span class="text-xs font-semibold text-[var(--muted-foreground)]">' + stop.kanji + ' · ' + escapeHtml(stop.stampTitle) + '</span>' +
+              '</div>' +
+              '<h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--foreground)] flex items-center gap-2">' +
+                '<span>' + stop.icon + '</span>' +
+                '<span>' + escapeHtml(stop.title) + '</span>' +
+              '</h1>' +
+              '<p class="text-sm text-[var(--muted-foreground)]">' + escapeHtml(stop.tagline) + '</p>' +
+            '</div>' +
+            '<div class="shrink-0 flex sm:flex-col items-center gap-2">' +
+              (stamped
+                ? '<div class="px-3.5 py-2 rounded-full border-2 border-[var(--success)] bg-[var(--content)] text-[var(--success)] text-xs font-bold flex items-center gap-1.5"><span>💮</span><span>Stamped: ' + escapeHtml(stop.stampTitle) + '</span></div>'
+                : '<div class="px-3.5 py-2 rounded-full border border-dashed border-[var(--border)] text-[var(--muted-foreground)] text-xs font-semibold flex items-center gap-1.5"><span>○</span><span>Complete challenge to stamp</span></div>') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------------- STOP 1: AIRPORT ARRIVAL ---------------- */
+      function renderStop1() {
+        const stop = STOPS[0];
+        const info = AIRPORT_DATA[state.airport];
+        const chosenOpt = ARRIVAL_SCENARIO.options.find(function (o) { return o.id === state.arrivalPick; });
+
+        return (
+          '<div class="space-y-4">' +
+            renderStopHero(stop) +
+
+            '<div class="grid grid-cols-1 lg:grid-cols-5 gap-4">' +
+              '<div class="lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4 shadow-sm">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div>' +
+                    '<h2 class="text-base font-bold text-[var(--foreground)]">Airport Train &amp; Bus Switcher</h2>' +
+                    '<p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(info.summary) + '</p>' +
+                  '</div>' +
+                  '<div class="inline-flex p-1 rounded-xl bg-[var(--content)] border border-[var(--border)] shrink-0">' +
+                    '<button type="button" data-airport="haneda" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ' + (state.airport === 'haneda' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]') + '">Haneda (HND)</button>' +
+                    '<button type="button" data-airport="narita" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ' + (state.airport === 'narita' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]') + '">Narita (NRT)</button>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="space-y-2.5">' +
+                  info.options.map(function (opt) {
+                    return (
+                      '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                        '<div class="space-y-0.5 min-w-0">' +
+                          '<p class="text-sm font-bold text-[var(--foreground)] flex items-center gap-2"><span>' + opt.icon + '</span><span>' + escapeHtml(opt.mode) + '</span></p>' +
+                          '<p class="text-xs font-medium text-[var(--foreground)]">' + escapeHtml(opt.route) + '</p>' +
+                          '<p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(opt.pro) + '</p>' +
+                        '</div>' +
+                        '<div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">' +
+                          '<span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-bold font-mono text-[var(--foreground)]">' + escapeHtml(opt.cost) + '</span>' +
+                          '<span class="text-xs font-semibold text-[var(--muted-foreground)] font-mono">' + escapeHtml(opt.time) + '</span>' +
+                        '</div>' +
+                      '</div>'
+                    );
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="lg:col-span-2 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3 shadow-sm">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">Landing Essentials Checklist</h2>' +
+                '<div class="space-y-2.5 text-xs">' +
+                  '<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">' +
+                    '<p class="font-bold text-[var(--foreground)] flex items-center gap-1.5"><span>📲</span> Visit Japan Web QR Codes</p>' +
+                    '<p class="text-[var(--muted-foreground)]">Register immigration &amp; customs before boarding and screenshot both QR codes in case airport Wi-Fi drops.</p>' +
+                  '</div>' +
+                  '<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">' +
+                    '<p class="font-bold text-[var(--foreground)] flex items-center gap-1.5"><span>💳</span> Suica / PASMO IC Card</p>' +
+                    '<p class="text-[var(--muted-foreground)]">iPhone users: add Suica/PASMO straight to Apple Wallet. Android/physical card users: grab a no-deposit Welcome Suica (valid 28 days) at the airport.</p>' +
+                  '</div>' +
+                  '<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">' +
+                    '<p class="font-bold text-[var(--foreground)] flex items-center gap-1.5"><span>🏧</span> 7-Bank ATM for Yen</p>' +
+                    '<p class="text-[var(--muted-foreground)]">Skip currency booths. Withdraw cash inside 7-Eleven or airport 7-Bank ATMs and always pick “Charge in JPY” for better rates.</p>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 sm:p-5 space-y-3 shadow-sm">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">🎯 Mini-Challenge: Your First Move at Haneda</h2>' +
+                (state.stamps[1] ? '<span class="text-xs font-bold text-[var(--success)]">✓ Complete</span>' : '<span class="text-xs font-semibold text-[var(--primary)]">Unlocks 到着 Stamp</span>') +
+              '</div>' +
+              '<p class="text-sm text-[var(--foreground)]">' + escapeHtml(ARRIVAL_SCENARIO.prompt) + '</p>' +
+              '<div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">' +
+                ARRIVAL_SCENARIO.options.map(function (opt) {
+                  const picked = state.arrivalPick === opt.id;
+                  let cls = 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]';
+                  if (picked && opt.correct) cls = 'bg-[var(--content)] border-2 border-[var(--success)]';
+                  if (picked && !opt.correct) cls = 'bg-[var(--content)] border-2 border-[var(--error)]';
+                  return (
+                    '<button type="button" data-arrival-opt="' + opt.id + '" class="p-3.5 rounded-xl border text-left text-xs font-medium text-[var(--foreground)] transition flex flex-col justify-between gap-2 ' + cls + '">' +
+                      '<span>' + escapeHtml(opt.label) + '</span>' +
+                      (picked ? '<span class="font-bold ' + (opt.correct ? 'text-[var(--success)]' : 'text-[var(--error)]') + '">' + (opt.correct ? '✓ Best move!' : '✕ Try again') + '</span>' : '') +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>' +
+              (chosenOpt
+                ? '<div class="p-3 rounded-xl border text-xs font-medium ' + (chosenOpt.correct ? 'border-[var(--success)] bg-[var(--content)] text-[var(--foreground)]' : 'border-[var(--warning)] bg-[var(--content)] text-[var(--foreground)]') + '">' + escapeHtml(chosenOpt.feedback) + '</div>'
+                : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------------- STOP 2: TRAIN STATION ---------------- */
+      function renderStop2() {
+        const stop = STOPS[1];
+        const isTokyo = state.escalatorCity === 'tokyo';
+        const correctCount = TRAIN_SCENARIOS.filter(function (sc) {
+          const pickedIdx = state.trainAnswers[sc.id];
+          return typeof pickedIdx === 'number' && sc.options[pickedIdx] && sc.options[pickedIdx].correct;
+        }).length;
+
+        const leftLane = isTokyo
+          ? { role: 'STAND', sub: 'Hold tight & relax', icon: '🧍', color: 'var(--success)', anim: '' }
+          : { role: 'PASS', sub: 'Walking lane', icon: '🚶', color: 'var(--primary)', anim: 'commuter-move' };
+
+        const rightLane = isTokyo
+          ? { role: 'PASS', sub: 'Walking lane', icon: '🚶', color: 'var(--primary)', anim: 'commuter-move' }
+          : { role: 'STAND', sub: 'Hold tight & relax', icon: '🧍', color: 'var(--success)', anim: '' };
+
+        return (
+          '<div class="space-y-4">' +
+            renderStopHero(stop) +
+
+            '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-3">' +
+                '<div>' +
+                  '<h2 class="text-base font-bold text-[var(--foreground)]">Escalator Side Flip: Tokyo vs. Osaka</h2>' +
+                  '<p class="text-xs text-[var(--muted-foreground)]">Toggle cities to see which side commuters stand on — it flips completely!</p>' +
+                '</div>' +
+                '<div class="inline-flex p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">' +
+                  '<button type="button" data-esc-city="tokyo" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ' + (isTokyo ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]') + '">🗼 Tokyo (Kanto)</button>' +
+                  '<button type="button" data-esc-city="osaka" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ' + (!isTokyo ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]') + '">🏯 Osaka (Kansai)</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">' +
+                '<div class="md:col-span-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4">' +
+                  '<div class="grid grid-cols-2 gap-3">' +
+                    '<div class="escalator-lane rounded-xl border-2 p-3 text-center space-y-2" style="border-color:' + leftLane.color + ';">' +
+                      '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold text-white" style="background:' + leftLane.color + ';">LEFT · ' + leftLane.role + '</span>' +
+                      '<div class="flex flex-col items-center gap-2 py-2">' +
+                        '<div class="text-3xl ' + leftLane.anim + '">' + leftLane.icon + '</div>' +
+                        '<div class="w-full h-1.5 rounded bg-[var(--border)]"></div>' +
+                        '<div class="text-3xl ' + (leftLane.anim ? 'commuter-move-slow' : '') + '">' + leftLane.icon + '</div>' +
+                        '<div class="w-full h-1.5 rounded bg-[var(--border)]"></div>' +
+                      '</div>' +
+                      '<p class="text-xs font-medium text-[var(--muted-foreground)]">' + leftLane.sub + '</p>' +
+                    '</div>' +
+
+                    '<div class="escalator-lane rounded-xl border-2 p-3 text-center space-y-2" style="border-color:' + rightLane.color + ';">' +
+                      '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold text-white" style="background:' + rightLane.color + ';">RIGHT · ' + rightLane.role + '</span>' +
+                      '<div class="flex flex-col items-center gap-2 py-2">' +
+                        '<div class="text-3xl ' + rightLane.anim + '">' + rightLane.icon + '</div>' +
+                        '<div class="w-full h-1.5 rounded bg-[var(--border)]"></div>' +
+                        '<div class="text-3xl ' + (rightLane.anim ? 'commuter-move-slow' : '') + '">' + rightLane.icon + '</div>' +
+                        '<div class="w-full h-1.5 rounded bg-[var(--border)]"></div>' +
+                      '</div>' +
+                      '<p class="text-xs font-medium text-[var(--muted-foreground)]">' + rightLane.sub + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="md:col-span-2 space-y-3">' +
+                  '<div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">' +
+                    '<p class="text-xs uppercase tracking-wide font-bold text-[var(--muted-foreground)]">Current Rule</p>' +
+                    '<p class="text-base font-extrabold text-[var(--foreground)] mt-0.5">' + (isTokyo ? 'Stand LEFT · Pass RIGHT' : 'Stand RIGHT · Pass LEFT') + '</p>' +
+                    '<p class="text-xs text-[var(--muted-foreground)] mt-1">' +
+                      (isTokyo
+                        ? 'In Tokyo & most of Japan, riders queue smoothly on the left side leaving the right lane clear for brisk walkers.'
+                        : 'In Osaka & Kansai, riders flip to the right — legend traces it back to Osaka merchant traditions and the 1970 Expo.') +
+                    '</p>' +
+                  '</div>' +
+                  '<div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)]">' +
+                    '<p class="text-xs font-bold text-[var(--foreground)]">🛟 Pro Safety Tip</p>' +
+                    '<p class="text-xs text-[var(--muted-foreground)] mt-0.5">Always glance at the person ahead. Many newer stations officially encourage standing on both sides for safety — follow local signage!</p>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 sm:p-5 space-y-4 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">🎯 Mini-Challenge: Quiet-Car Etiquette</h2>' +
+                '<div class="flex flex-wrap items-center gap-2 text-xs font-semibold">' +
+                  '<span class="px-2.5 py-1 rounded-full bg-[var(--content)] border ' + (state.flippedCityOnce ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)]') + '">' + (state.flippedCityOnce ? '✓' : '○') + ' Escalator flipped</span>' +
+                  '<span class="px-2.5 py-1 rounded-full bg-[var(--content)] border ' + (correctCount === 3 ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)]') + '">' + correctCount + '/3 Scenarios</span>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
+                TRAIN_SCENARIOS.map(function (sc) {
+                  const pickedIdx = state.trainAnswers[sc.id];
+                  const pickedOpt = typeof pickedIdx === 'number' ? sc.options[pickedIdx] : null;
+                  return (
+                    '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3.5 space-y-2.5 flex flex-col justify-between">' +
+                      '<div class="space-y-1">' +
+                        '<p class="text-sm font-bold text-[var(--foreground)]">' + sc.icon + ' ' + escapeHtml(sc.title) + '</p>' +
+                        '<p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(sc.situation) + '</p>' +
+                      '</div>' +
+                      '<div class="space-y-1.5">' +
+                        sc.options.map(function (opt, oIdx) {
+                          const isPicked = pickedIdx === oIdx;
+                          let cls = 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]';
+                          if (isPicked && opt.correct) cls = 'bg-[var(--card)] border-2 border-[var(--success)]';
+                          if (isPicked && !opt.correct) cls = 'bg-[var(--card)] border-2 border-[var(--error)]';
+                          return '<button type="button" data-train-q="' + sc.id + '" data-train-o="' + oIdx + '" class="w-full p-2.5 rounded-lg border text-left text-xs font-medium text-[var(--foreground)] transition ' + cls + '">' + escapeHtml(opt.label) + '</button>';
+                        }).join('') +
+                      '</div>' +
+                      (pickedOpt
+                        ? '<p class="text-xs font-medium pt-1 ' + (pickedOpt.correct ? 'text-[var(--success)]' : 'text-[var(--error)]') + '">' + (pickedOpt.correct ? '✓ ' : '✕ ') + escapeHtml(pickedOpt.msg) + '</p>'
+                        : '') +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------------- STOP 3: THE KONBINI ---------------- */
+      function renderStop3() {
+        const stop = STOPS[2];
+        const step = state.onigiriStep;
+        const statusText = step === 0
+          ? 'Tap Tab ① at the top center to split the plastic strip down & around!'
+          : step === 1
+            ? 'Nice! Now pull Tab ② on the right to slide off the right plastic sheet.'
+            : step === 2
+              ? 'Almost there! Pull Tab ③ on the left to reveal crisp, unbroken nori.'
+              : '🎉 Crisp perfection! Not a single torn piece of seaweed.';
+
+        return (
+          '<div class="space-y-4">' +
+            renderStopHero(stop) +
+
+            '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">' +
+              '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3 shadow-sm">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">3 Rapid-Fire Cashier Questions</h2>' +
+                '<p class="text-xs text-[var(--muted-foreground)]">Konbini clerks speak quickly — listen for one keyword and answer with a tiny nod.</p>' +
+                '<div class="space-y-2.5">' +
+                  KONBINI_PHRASES.map(function (p) {
+                    return (
+                      '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-2">' +
+                        '<div>' +
+                          '<p class="text-sm font-bold text-[var(--foreground)]">' + escapeHtml(p.jp) + '</p>' +
+                          '<p class="text-xs font-semibold text-[var(--primary)]">' + escapeHtml(p.romaji) + '</p>' +
+                          '<p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(p.ask) + '</p>' +
+                        '</div>' +
+                        '<div class="grid grid-cols-2 gap-2 text-xs">' +
+                          '<div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><span class="font-bold text-[var(--success)]">YES:</span> ' + escapeHtml(p.yes.romaji) + '<br><span class="text-[var(--muted-foreground)]">' + escapeHtml(p.yes.en) + '</span></div>' +
+                          '<div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><span class="font-bold text-[var(--warning)]">NO:</span> ' + escapeHtml(p.no.romaji) + '<br><span class="text-[var(--muted-foreground)]">' + escapeHtml(p.no.en) + '</span></div>' +
+                        '</div>' +
+                      '</div>'
+                    );
+                  }).join('') +
+                '</div>' +
+                '<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">' +
+                  '<p class="font-bold text-[var(--foreground)]">💴 Cash Tray &amp; IC Card Rule</p>' +
+                  '<p class="text-[var(--muted-foreground)] mt-0.5">Place bills/coins inside the counter tray (<em>karuton</em>). Paying by Suica? Tap the IC reader pad once the clerk activates it.</p>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 sm:p-5 space-y-4 shadow-sm flex flex-col justify-between">' +
+                '<div class="space-y-1">' +
+                  '<div class="flex items-center justify-between gap-2">' +
+                    '<h2 class="text-base font-bold text-[var(--foreground)]">🎯 1-2-3 Onigiri Wrapper Challenge</h2>' +
+                    (state.stamps[3] ? '<span class="text-xs font-bold text-[var(--success)]">✓ Complete</span>' : '<span class="text-xs font-semibold text-[var(--primary)]">Unlocks 便利 Stamp</span>') +
+                  '</div>' +
+                  '<p class="text-xs text-[var(--muted-foreground)]">Konbini triangles keep seaweed dry in plastic layers. Pull the numbered tabs strictly in order: ① → ② → ③!</p>' +
+                '</div>' +
+
+                '<div id="onigiriStage" class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 flex flex-col items-center justify-center relative overflow-hidden ' + (state.onigiriWarning ? 'shake-warn' : '') + '">' +
+                  '<svg viewBox="0 0 280 215" class="w-full max-w-[300px] h-auto" role="img" aria-label="Interactive Onigiri wrapper">' +
+                    '<!-- Base Rice Triangle -->' +
+                    '<path d="M140 28 Q154 28 228 168 Q236 186 212 186 L68 186 Q44 186 52 168 Q126 28 140 28 Z" fill="#f8fafc" stroke="var(--border)" stroke-width="3" />' +
+                    '<!-- Inner Crisp Nori Sheet revealed after peel -->' +
+                    '<path d="M98 106 L182 106 L212 184 L68 184 Z" fill="' + (step >= 3 ? '#1e293b' : '#2f3d36') + '" opacity="' + (step >= 3 ? '1' : '0.68') + '" />' +
+                    (step >= 3
+                      ? '<text x="140" y="156" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Crisp Nori! ✨</text>'
+                      : '') +
+                    '<!-- Left Plastic Film (Step 3 removes) -->' +
+                    '<g class="onigiri-film-left ' + (step >= 3 ? 'removed' : '') + '">' +
+                      '<path d="M140 26 Q130 26 50 170 Q42 188 68 188 L138 188 L138 26 Z" fill="rgba(148,163,184,0.34)" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3" />' +
+                      '<text x="95" y="152" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">LEFT</text>' +
+                    '</g>' +
+                    '<!-- Right Plastic Film (Step 2 removes) -->' +
+                    '<g class="onigiri-film-right ' + (step >= 2 ? 'removed' : '') + '">' +
+                      '<path d="M140 26 Q150 26 230 170 Q238 188 212 188 L142 188 L142 26 Z" fill="rgba(148,163,184,0.34)" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3" />' +
+                      '<text x="185" y="152" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">RIGHT</text>' +
+                    '</g>' +
+                    '<!-- Center Pull Strip (Step 1 removes) -->' +
+                    '<g class="onigiri-strip ' + (step >= 1 ? 'removed' : '') + '">' +
+                      '<rect x="131" y="20" width="18" height="170" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="2" />' +
+                      '<text x="140" y="108" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">↓</text>' +
+                    '</g>' +
+                  '</svg>' +
+
+                  '<div class="grid grid-cols-3 gap-2 w-full mt-3">' +
+                    '<button type="button" data-onigiri-pull="1" ' + (step >= 1 ? 'disabled' : '') + ' class="py-2.5 rounded-xl border-2 text-xs font-extrabold transition ' + (step >= 1 ? 'border-[var(--success)] bg-[var(--card)] text-[var(--success)] opacity-80' : 'border-[#dc2626] bg-[#dc2626] text-white hover:opacity-90') + '">① Center</button>' +
+                    '<button type="button" data-onigiri-pull="2" ' + (step >= 2 ? 'disabled' : '') + ' class="py-2.5 rounded-xl border-2 text-xs font-extrabold transition ' + (step >= 2 ? 'border-[var(--success)] bg-[var(--card)] text-[var(--success)] opacity-80' : step === 1 ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90' : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">② Right</button>' +
+                    '<button type="button" data-onigiri-pull="3" ' + (step >= 3 ? 'disabled' : '') + ' class="py-2.5 rounded-xl border-2 text-xs font-extrabold transition ' + (step >= 3 ? 'border-[var(--success)] bg-[var(--card)] text-[var(--success)] opacity-80' : step === 2 ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90' : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">③ Left</button>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="space-y-2">' +
+                  (state.onigiriWarning
+                    ? '<div class="p-3 rounded-xl border border-[var(--error)] bg-[var(--content)] text-xs font-bold text-[var(--error)]">⚠️ ' + escapeHtml(state.onigiriWarning) + '</div>'
+                    : '<div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-medium text-[var(--foreground)]">' + escapeHtml(statusText) + '</div>') +
+                  (step > 0
+                    ? '<button type="button" id="resetOnigiriBtn" class="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline">Re-wrap &amp; try again</button>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------------- STOP 4: RAMEN & DINING ---------------- */
+      function getTipReaction(pct) {
+        if (pct === 0) {
+          return { emoji: '😊', mood: 'Warm & Authentic', text: '“Arigatou gozaimasu!” The chef bows genuinely and wishes you a great day. Exact bill = highest respect.', tone: 'var(--success)' };
+        }
+        if (pct <= 10) {
+          return { emoji: '🤔', mood: 'Confused Coin Return', text: 'The cashier gently slides your extra yen right back across the tray assuming you miscounted.', tone: 'var(--warning)' };
+        }
+        if (pct <= 15) {
+          return { emoji: '🏃', mood: 'Street Chase!', text: 'A server sprints half a block waving your ¥' + Math.round(1200 * pct / 100) + ' yelling “Sumimasen! You forgot your change!”', tone: 'var(--error)' };
+        }
+        return { emoji: '😅', mood: 'Major Awkwardness', text: 'The whole counter goes quiet trying to figure out what went wrong — tipping implies extra money is needed to do a good job.', tone: 'var(--error)' };
+      }
+
+      function renderStop4() {
+        const stop = STOPS[3];
+        const baseBill = 1200;
+        const tipAmount = Math.round(baseBill * state.tipPct / 100);
+        const total = baseBill + tipAmount;
+        const reaction = getTipReaction(state.tipPct);
+
+        return (
+          '<div class="space-y-4">' +
+            renderStopHero(stop) +
+
+            '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">' +
+              '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4 shadow-sm">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">How to Conquer the Ticket Machine (Shokkenki)</h2>' +
+                '<ol class="space-y-2.5 text-xs">' +
+                  '<li class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex gap-3"><span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold flex items-center justify-center shrink-0">1</span><div><p class="font-bold text-[var(--foreground)]">Insert Cash First</p><p class="text-[var(--muted-foreground)]">Many classic machines still take ¥1,000 notes &amp; coins only — buttons light up once money goes in.</p></div></li>' +
+                  '<li class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex gap-3"><span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold flex items-center justify-center shrink-0">2</span><div><p class="font-bold text-[var(--foreground)]">Pick Bowl + Toppings</p><p class="text-[var(--muted-foreground)]">Big top-left button is almost always the house signature ramen. Add <em>ajitsuke tamago</em> (soft egg)!</p></div></li>' +
+                  '<li class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex gap-3"><span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold flex items-center justify-center shrink-0">3</span><div><p class="font-bold text-[var(--foreground)]">Grab Tickets &amp; Hand to Chef</p><p class="text-[var(--muted-foreground)]">Don’t forget your change, sit at the counter, and place the paper stub neatly in front of you.</p></div></li>' +
+                  '<li class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex gap-3"><span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold flex items-center justify-center shrink-0">4</span><div><p class="font-bold text-[var(--foreground)]">Slurp Loudly &amp; Say “Gochisousama!”</p><p class="text-[var(--muted-foreground)]">Slurping cools hot broth and tells the chef you love it. Say <em>Gochisousama deshita</em> when leaving.</p></div></li>' +
+                '</ol>' +
+                '<div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--warning)] text-xs space-y-1">' +
+                  '<p class="font-bold text-[var(--foreground)]">🥢 Two Chopstick Taboos</p>' +
+                  '<p class="text-[var(--muted-foreground)]">Never stick chopsticks upright in rice (funeral ritual), and never pass food chopstick-to-chopstick. Rest them horizontally on the holder.</p>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 sm:p-5 space-y-4 shadow-sm">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<h2 class="text-base font-bold text-[var(--foreground)]">🎯 Tipping Trap Tester (0%–20%)</h2>' +
+                  (state.stamps[4] ? '<span class="text-xs font-bold text-[var(--success)]">✓ Complete</span>' : '<span class="text-xs font-semibold text-[var(--primary)]">Unlocks 満腹 Stamp</span>') +
+                '</div>' +
+                '<p class="text-xs text-[var(--muted-foreground)]">Slide to test what happens if you leave a tip on a ¥1,200 Tonkotsu Ramen bowl — then hit <strong>Pay Bill</strong> at the culturally correct percentage.</p>' +
+
+                '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-4 space-y-3">' +
+                  '<div class="flex items-center justify-between text-xs font-semibold">' +
+                    '<span class="text-[var(--muted-foreground)]">Ramen Subtotal</span>' +
+                    '<span class="font-mono text-[var(--foreground)]">¥1,200</span>' +
+                  '</div>' +
+                  '<div class="flex items-center justify-between text-xs font-semibold">' +
+                    '<span class="text-[var(--muted-foreground)]">Tip (<span id="tipPctReadout" class="font-mono font-bold text-[var(--foreground)]">' + state.tipPct + '%</span>)</span>' +
+                    '<span id="tipYenReadout" class="font-mono text-[var(--foreground)]">¥' + tipAmount + '</span>' +
+                  '</div>' +
+                  '<div class="pt-2 border-t border-[var(--border)] flex items-center justify-between">' +
+                    '<span class="text-sm font-bold text-[var(--foreground)]">Total Left on Tray</span>' +
+                    '<span id="tipTotalReadout" class="text-lg font-extrabold font-mono text-[var(--foreground)]">¥' + total.toLocaleString() + '</span>' +
+                  '</div>' +
+
+                  '<div class="space-y-2 pt-1">' +
+                    '<input id="tipSlider" type="range" min="0" max="20" step="5" value="' + state.tipPct + '" class="w-full accent-[var(--primary)] cursor-pointer" aria-label="Tip percentage slider" />' +
+                    '<div class="grid grid-cols-5 gap-1.5">' +
+                      [0, 5, 10, 15, 20].map(function (pct) {
+                        return '<button type="button" data-tip-btn="' + pct + '" class="py-1.5 rounded-lg border text-xs font-mono font-bold transition ' + (state.tipPct === pct ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]') + '">' + pct + '%</button>';
+                      }).join('') +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div id="tipReactionBox" class="rounded-xl border-2 p-3.5 bg-[var(--content)] space-y-1" style="border-color:' + reaction.tone + ';">' +
+                  '<p class="text-sm font-extrabold text-[var(--foreground)] flex items-center gap-2"><span id="tipEmoji">' + reaction.emoji + '</span><span id="tipMood">' + escapeHtml(reaction.mood) + '</span></p>' +
+                  '<p id="tipText" class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(reaction.text) + '</p>' +
+                '</div>' +
+
+                '<div class="space-y-2">' +
+                  '<button type="button" id="payBillBtn" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-sm font-extrabold transition">Pay Bill (¥' + total.toLocaleString() + ')</button>' +
+                  (state.tipPaidMessage
+                    ? '<p class="text-xs font-semibold text-center text-[var(--foreground)]">' + escapeHtml(state.tipPaidMessage) + '</p>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------------- STOP 5: STREET RULES & TRASH ---------------- */
+      function renderStop5() {
+        const stop = STOPS[4];
+        const sortedCount = Object.keys(state.trashSorted).length;
+        const remaining = TRASH_ITEMS.filter(function (item) { return !state.trashSorted[item.id]; });
+        const currentItem = remaining[0] || null;
+
+        return (
+          '<div class="space-y-4">' +
+            renderStopHero(stop) +
+
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+              '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-2 shadow-sm">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">Why Are There Almost No Trash Cans?</h2>' +
+                '<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Public bins were largely removed after 1995 safety measures and stayed rare because of Japan’s <strong>mochikaeri</strong> (carry-it-home) culture. Bring a small zip pouch in your daypack for wrappers and tissues until you return to your hotel.</p>' +
+              '</div>' +
+              '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-2 shadow-sm">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">No Walking &amp; Eating (Aruki-tabi)</h2>' +
+                '<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Strolling down the sidewalk sipping coffee or munching skewers is frowned upon. Pause right beside the konbini or vending machine, finish your snack, toss the container inside, and then walk on.</p>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 sm:p-5 space-y-4 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">🎯 Mini-Challenge: Where Does This Trash Go?</h2>' +
+                '<span class="px-2.5 py-1 rounded-full bg-[var(--content)] border text-xs font-bold font-mono ' + (sortedCount === 4 ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)]') + '">' + sortedCount + '/4 Sorted</span>' +
+              '</div>' +
+
+              (currentItem
+                ? '<div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 text-center space-y-1.5">' +
+                    '<p class="text-xs uppercase font-bold tracking-wider text-[var(--muted-foreground)]">Tap the correct bin for:</p>' +
+                    '<p class="text-4xl py-1">' + currentItem.icon + '</p>' +
+                    '<p class="text-base font-extrabold text-[var(--foreground)]">' + escapeHtml(currentItem.name) + '</p>' +
+                    '<p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(currentItem.hint) + '</p>' +
+                  '</div>'
+                : '<div class="rounded-2xl bg-[var(--content)] border-2 border-[var(--success)] p-5 text-center space-y-2">' +
+                    '<p class="text-3xl">✨</p>' +
+                    '<p class="text-base font-extrabold text-[var(--success)]">All 4 items sorted like a local!</p>' +
+                    '<p class="text-xs text-[var(--muted-foreground)]">Your Clean Streets (清潔) stamp is locked into your Passport.</p>' +
+                    '<button type="button" id="replayTrashBtn" class="mt-1 px-4 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-bold hover:border-[var(--primary)]">Play Again</button>' +
+                  '</div>') +
+
+              '<div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">' +
+                TRASH_BINS.map(function (bin) {
+                  return (
+                    '<button type="button" data-trash-bin="' + bin.id + '" ' + (!currentItem ? 'disabled' : '') + ' class="p-3.5 rounded-xl bg-[var(--content)] border-2 border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-50 transition text-center space-y-1 flex flex-col items-center justify-center">' +
+                      '<span class="text-2xl">' + bin.icon + '</span>' +
+                      '<span class="text-xs font-extrabold text-[var(--foreground)]">' + escapeHtml(bin.label) + '</span>' +
+                      '<span class="text-xs font-bold text-[var(--primary)]">' + escapeHtml(bin.jp) + '</span>' +
+                      '<span class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(bin.desc) + '</span>' +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>' +
+
+              (state.trashFeedback
+                ? '<div class="p-3 rounded-xl border text-xs font-medium bg-[var(--content)] ' + (state.trashFeedback.ok ? 'border-[var(--success)] text-[var(--foreground)]' : 'border-[var(--error)] text-[var(--foreground)]') + '">' +
+                    (state.trashFeedback.ok ? '✓ ' : '✕ ') + escapeHtml(state.trashFeedback.text) +
+                  '</div>'
+                : '') +
+
+              (sortedCount > 0
+                ? '<div class="flex flex-wrap gap-2 pt-1">' +
+                    TRASH_ITEMS.filter(function (i) { return state.trashSorted[i.id]; }).map(function (i) {
+                      return '<span class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--success)] text-xs font-semibold text-[var(--foreground)]">✓ ' + i.icon + ' ' + escapeHtml(i.name) + '</span>';
+                    }).join('') +
+                  '</div>'
+                : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------------- STOP 6: SHOES OFF, ONSEN & WASHLET ---------------- */
+      function renderStop6() {
+        const stop = STOPS[5];
+        const pressed = state.washletPressed;
+        const hasStop = pressed.indexOf('stop') !== -1;
+        const hasFlush = pressed.indexOf('flushBig') !== -1 || pressed.indexOf('flushSmall') !== -1;
+        const decoded = state.washletLast ? WASHLET_BUTTONS[state.washletLast] : null;
+
+        return (
+          '<div class="space-y-4">' +
+            renderStopHero(stop) +
+
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
+              '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-2.5 shadow-sm">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">👟 Shoes Off &amp; Slipper Swap (Genkan)</h2>' +
+                '<ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4">' +
+                  '<li>Take outdoor shoes off at the sunken <strong>genkan</strong> entryway and point toes toward the door.</li>' +
+                  '<li>On woven <strong>tatami</strong> straw mats, go barefoot or socks only — never indoor slippers.</li>' +
+                  '<li>Watch for dedicated <strong>toilet slippers</strong> outside the restroom — swap back before exiting!</li>' +
+                '</ul>' +
+              '</div>' +
+
+              '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-2.5 shadow-sm">' +
+                '<h2 class="text-base font-bold text-[var(--foreground)]">♨️ Onsen Hot Spring Etiquette</h2>' +
+                '<ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4">' +
+                  '<li><strong>Scrub thoroughly BEFORE soaking</strong> using the low stools and handheld showerheads.</li>' +
+                  '<li>Keep your small modesty towel <strong>out of the bathwater</strong> (rest it on your head or tub edge).</li>' +
+                  '<li>Many traditional onsens restrict visible tattoos — look for tattoo-friendly spots or book a private <em>kashikiri</em> bath!</li>' +
+                '</ul>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 sm:p-5 space-y-4 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<h2 class="text-base font-bold text-[var(--foreground)]">🎯 Interactive Washlet Control Panel</h2>' +
+                  '<p class="text-xs text-[var(--muted-foreground)]">Tap buttons to decode every kanji before sitting down in real life!</p>' +
+                '</div>' +
+                '<div class="flex flex-wrap gap-1.5 text-xs font-semibold">' +
+                  '<span class="px-2.5 py-1 rounded-full bg-[var(--content)] border ' + (pressed.length >= 5 ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)]') + '">' + Math.min(pressed.length, 5) + '/5 Buttons</span>' +
+                  '<span class="px-2.5 py-1 rounded-full bg-[var(--content)] border ' + (hasStop ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)]') + '">' + (hasStop ? '✓' : '○') + ' 止 Stop</span>' +
+                  '<span class="px-2.5 py-1 rounded-full bg-[var(--content)] border ' + (hasFlush ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)]') + '">' + (hasFlush ? '✓' : '○') + ' Flush</span>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-stretch">' +
+                '<!-- Realistic Remote Panel -->' +
+                '<div class="lg:col-span-3 rounded-2xl bg-[var(--content)] border-2 border-[var(--border)] p-4 space-y-3">' +
+                  '<div class="flex items-center justify-between border-b border-[var(--border)] pb-2">' +
+                    '<span class="text-xs font-bold tracking-wider uppercase text-[var(--muted-foreground)]">WASHLET PRO</span>' +
+                    '<div class="flex items-center gap-2">' +
+                      '<span class="text-xs font-mono text-[var(--muted-foreground)]">水勢</span>' +
+                      '<div class="flex items-center gap-1" aria-label="Spray pressure level ' + state.washletPressure + ' of 5">' +
+                        [1, 2, 3, 4, 5].map(function (lvl) {
+                          return '<span class="w-2.5 h-2.5 rounded-full ' + (lvl <= state.washletPressure ? 'bg-[var(--primary)]' : 'bg-[var(--border)]') + '"></span>';
+                        }).join('') +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="grid grid-cols-3 sm:grid-cols-5 gap-2">' +
+                    '<button type="button" data-washlet="stop" class="p-2.5 rounded-xl bg-[#dc2626] text-white font-extrabold text-center shadow-sm hover:opacity-90 transition flex flex-col items-center justify-center gap-0.5">' +
+                      '<span class="text-lg leading-none">止</span><span class="text-xs">STOP</span>' +
+                    '</button>' +
+                    '<button type="button" data-washlet="rear" class="p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-0.5 ' + (state.washletActiveSpray === 'rear' ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' +
+                      '<span class="text-sm font-extrabold">おしり</span><span class="text-xs">Rear</span>' +
+                    '</button>' +
+                    '<button type="button" data-washlet="bidet" class="p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-0.5 ' + (state.washletActiveSpray === 'bidet' ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' +
+                      '<span class="text-sm font-extrabold">ビデ</span><span class="text-xs">Bidet</span>' +
+                    '</button>' +
+                    '<button type="button" data-washlet="otohime" class="p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-0.5 ' + (state.washletOtohimeOn ? 'border-[var(--success)] bg-[var(--success)] text-white' : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' +
+                      '<span class="text-sm font-extrabold">音姫</span><span class="text-xs">Sound</span>' +
+                    '</button>' +
+                    '<button type="button" data-washlet="dryer" class="p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-0.5 ' + (state.washletActiveSpray === 'dryer' ? 'border-[var(--warning)] bg-[var(--warning)] text-white' : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' +
+                      '<span class="text-sm font-extrabold">乾燥</span><span class="text-xs">Dryer</span>' +
+                    '</button>' +
+                  '</div>' +
+
+                  '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2">' +
+                    '<button type="button" data-washlet="pressureDown" class="py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)]">水勢 −</button>' +
+                    '<button type="button" data-washlet="pressureUp" class="py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)]">水勢 ＋</button>' +
+                    '<button type="button" data-washlet="flushBig" class="py-2 rounded-xl border-2 border-[var(--primary)] bg-[var(--card)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] text-xs font-extrabold text-[var(--foreground)] transition">大 Full</button>' +
+                    '<button type="button" data-washlet="flushSmall" class="py-2 rounded-xl border border-[var(--primary)] bg-[var(--card)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] text-xs font-extrabold text-[var(--foreground)] transition">小 Eco</button>' +
+                    '<button type="button" data-washlet="emergency" class="col-span-2 sm:col-span-1 py-2 rounded-xl border-2 border-[var(--warning)] bg-[var(--card)] hover:border-[var(--error)] text-xs font-extrabold text-[var(--error)] transition">呼出 SOS</button>' +
+                  '</div>' +
+
+                  (state.washletOtohimeOn
+                    ? '<div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--success)] flex items-center justify-between gap-2">' +
+                        '<span class="text-xs font-bold text-[var(--success)]">🎵 Otohime playing gentle brook audio…</span>' +
+                        '<div class="flex items-end gap-1 h-4" aria-hidden="true">' +
+                          '<span class="wave-bar w-1 h-4 bg-[var(--success)] rounded-full"></span>' +
+                          '<span class="wave-bar w-1 h-3 bg-[var(--success)] rounded-full"></span>' +
+                          '<span class="wave-bar w-1 h-4 bg-[var(--success)] rounded-full"></span>' +
+                          '<span class="wave-bar w-1 h-2 bg-[var(--success)] rounded-full"></span>' +
+                          '<span class="wave-bar w-1 h-3 bg-[var(--success)] rounded-full"></span>' +
+                        '</div>' +
+                      '</div>'
+                    : '') +
+                '</div>' +
+
+                '<!-- Live Decoder Display -->' +
+                '<div class="lg:col-span-2 rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 flex flex-col justify-between gap-3">' +
+                  (decoded
+                    ? '<div class="space-y-1.5">' +
+                        '<p class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Live Button Decoder</p>' +
+                        '<p class="text-xl font-extrabold text-[var(--foreground)] flex items-center gap-2"><span>' + decoded.icon + '</span><span>' + escapeHtml(decoded.kanji) + ' · ' + escapeHtml(decoded.label) + '</span></p>' +
+                        '<p class="text-xs font-semibold text-[var(--primary)]">' + escapeHtml(decoded.romaji) + '</p>' +
+                        '<p class="text-sm font-bold text-[var(--foreground)]">' + escapeHtml(decoded.en) + '</p>' +
+                        '<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">' + escapeHtml(decoded.tip) + '</p>' +
+                      '</div>'
+                    : '<div class="space-y-1.5 my-auto text-center py-4">' +
+                        '<p class="text-3xl">🚽</p>' +
+                        '<p class="text-sm font-bold text-[var(--foreground)]">Press any button to decode</p>' +
+                        '<p class="text-xs text-[var(--muted-foreground)]">Explore at least 5 buttons — including <strong>止 (STOP)</strong> and a Flush button — to earn your Zen Master stamp.</p>' +
+                      '</div>') +
+                  '<p class="text-xs font-mono text-[var(--muted-foreground)] border-t border-[var(--border)] pt-2">Pressure: ' + state.washletPressure + '/5 · Explored: ' + pressed.length + '/10</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------------- STOP 7: FINAL QUIZ ---------------- */
+      function renderStop7() {
+        const stop = STOPS[6];
+        const correctCount = QUIZ_QUESTIONS.filter(function (q) {
+          const idx = state.quizAnswers[q.id];
+          return typeof idx === 'number' && q.options[idx] && q.options[idx].correct;
+        }).length;
+        const allCorrect = correctCount === QUIZ_QUESTIONS.length;
+        const totalStamps = stampCount();
+
+        return (
+          '<div class="space-y-4">' +
+            renderStopHero(stop) +
+
+            '<div class="space-y-3">' +
+              QUIZ_QUESTIONS.map(function (q, qIdx) {
+                const pickedIdx = state.quizAnswers[q.id];
+                const pickedOpt = typeof pickedIdx === 'number' ? q.options[pickedIdx] : null;
+                return (
+                  '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3 shadow-sm">' +
+                    '<div class="flex items-start justify-between gap-3">' +
+                      '<p class="text-sm sm:text-base font-bold text-[var(--foreground)]">' + q.icon + ' Q' + (qIdx + 1) + '. ' + escapeHtml(q.question) + '</p>' +
+                      (pickedOpt && pickedOpt.correct ? '<span class="shrink-0 text-xs font-bold text-[var(--success)]">✓</span>' : '') +
+                    '</div>' +
+                    '<div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">' +
+                      q.options.map(function (opt, oIdx) {
+                        const isPicked = pickedIdx === oIdx;
+                        let cls = 'bg-[var(--content)] border-[var(--border)] hover:border-[var(--primary)]';
+                        if (isPicked && opt.correct) cls = 'bg-[var(--content)] border-2 border-[var(--success)]';
+                        if (isPicked && !opt.correct) cls = 'bg-[var(--content)] border-2 border-[var(--error)]';
+                        return '<button type="button" data-quiz-q="' + q.id + '" data-quiz-o="' + oIdx + '" class="p-3 rounded-xl border text-left text-xs font-medium text-[var(--foreground)] transition ' + cls + '">' + escapeHtml(opt.label) + '</button>';
+                      }).join('') +
+                    '</div>' +
+                    (pickedOpt
+                      ? '<p class="text-xs font-semibold ' + (pickedOpt.correct ? 'text-[var(--success)]' : 'text-[var(--error)]') + '">' + (pickedOpt.correct ? '✓ ' : '✕ ') + escapeHtml(pickedOpt.msg) + '</p>'
+                      : '') +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+
+            (allCorrect
+              ? '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--success)] p-6 text-center space-y-3 shadow-sm animate-pop">' +
+                  '<div class="inline-flex items-center justify-center w-20 h-20 rounded-full eki-stamp-ring stamp-ink text-lg font-black" style="--stamp-rot:-6deg; border-color:#be123c; color:#be123c;">' +
+                    '<span>達人</span>' +
+                  '</div>' +
+                  '<h2 class="text-xl font-extrabold text-[var(--foreground)]">You Are Officially Local Ready!</h2>' +
+                  '<p class="text-sm text-[var(--muted-foreground)] max-w-lg mx-auto">' +
+                    (totalStamps === 7
+                      ? 'Incredible — all 7/7 Eki Stamps collected! You’re ready to step off the plane with total confidence.'
+                      : 'You nailed all 3 final checks and unlocked the 達人 Local Ready stamp! You have ' + totalStamps + '/7 stamps so far — open your Passport to grab any remaining stops.') +
+                  '</p>' +
+                  '<div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">' +
+                    '<button type="button" id="quizOpenPassportBtn" class="px-5 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90">🎫 Open Stamp Passport (' + totalStamps + '/7)</button>' +
+                    '<button type="button" id="quizOpenCheatBtn" class="px-5 py-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-sm font-bold hover:border-[var(--primary)]">🆘 Save Cheat Sheet</button>' +
+                  '</div>' +
+                '</div>'
+              : '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3.5 text-center text-xs font-semibold text-[var(--muted-foreground)]">Score: ' + correctCount + '/3 correct — answer all 3 right to unlock the 達人 Local Ready stamp!</div>') +
+          '</div>'
+        );
+      }
+
+      function renderStop() {
+        const container = document.getElementById('stopContainer');
+        let html = '';
+        if (state.currentStop === 1) html = renderStop1();
+        else if (state.currentStop === 2) html = renderStop2();
+        else if (state.currentStop === 3) html = renderStop3();
+        else if (state.currentStop === 4) html = renderStop4();
+        else if (state.currentStop === 5) html = renderStop5();
+        else if (state.currentStop === 6) html = renderStop6();
+        else html = renderStop7();
+
+        container.innerHTML = html;
+        bindStopEvents();
+      }
+
+      function bindStopEvents() {
+        // Stop 1
+        document.querySelectorAll('[data-airport]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.airport = btn.getAttribute('data-airport');
+            saveState();
+            renderStop();
+          });
+        });
+
+        document.querySelectorAll('[data-arrival-opt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-arrival-opt');
+            state.arrivalPick = id;
+            const opt = ARRIVAL_SCENARIO.options.find(function (o) { return o.id === id; });
+            saveState();
+            if (opt && opt.correct) unlockStamp(1);
+            renderStop();
+          });
+        });
+
+        // Stop 2
+        document.querySelectorAll('[data-esc-city]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const next = btn.getAttribute('data-esc-city');
+            if (next !== state.escalatorCity) {
+              state.escalatorCity = next;
+              state.flippedCityOnce = true;
+              saveState();
+              checkStop2Stamp();
+              renderStop();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-train-q]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const qId = btn.getAttribute('data-train-q');
+            const oIdx = Number(btn.getAttribute('data-train-o'));
+            state.trainAnswers[qId] = oIdx;
+            saveState();
+            checkStop2Stamp();
+            renderStop();
+          });
+        });
+
+        // Stop 3
+        document.querySelectorAll('[data-onigiri-pull]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const pulled = Number(btn.getAttribute('data-onigiri-pull'));
+            const expected = state.onigiriStep + 1;
+            if (pulled === expected) {
+              state.onigiriStep = pulled;
+              state.onigiriWarning = '';
+              saveState();
+              if (pulled === 3) unlockStamp(3);
+              renderStop();
+            } else {
+              state.onigiriWarning = 'Tore the nori! Pull tab ' + (expected === 1 ? '① Center' : expected === 2 ? '② Right' : '③ Left') + ' first.';
+              renderStop();
+            }
+          });
+        });
+
+        const resetOnigiriBtn = document.getElementById('resetOnigiriBtn');
+        if (resetOnigiriBtn) {
+          resetOnigiriBtn.addEventListener('click', function () {
+            state.onigiriStep = 0;
+            state.onigiriWarning = '';
+            saveState();
+            renderStop();
+          });
+        }
+
+        // Stop 4
+        function updateTipLiveUI(pct) {
+          state.tipPct = pct;
+          if (pct > 0) state.tipTestedNonZero = true;
+          state.tipPaidMessage = '';
+          saveState();
+          const tipAmt = Math.round(1200 * pct / 100);
+          const tot = 1200 + tipAmt;
+          const react = getTipReaction(pct);
+          document.getElementById('tipPctReadout').textContent = pct + '%';
+          document.getElementById('tipYenReadout').textContent = '¥' + tipAmt;
+          document.getElementById('tipTotalReadout').textContent = '¥' + tot.toLocaleString();
+          document.getElementById('tipEmoji').textContent = react.emoji;
+          document.getElementById('tipMood').textContent = react.mood;
+          document.getElementById('tipText').textContent = react.text;
+          document.getElementById('tipReactionBox').style.borderColor = react.tone;
+          document.getElementById('payBillBtn').textContent = 'Pay Bill (¥' + tot.toLocaleString() + ')';
+          const slider = document.getElementById('tipSlider');
+          if (slider && Number(slider.value) !== pct) slider.value = String(pct);
+          document.querySelectorAll('[data-tip-btn]').forEach(function (b) {
+            const val = Number(b.getAttribute('data-tip-btn'));
+            b.className = 'py-1.5 rounded-lg border text-xs font-mono font-bold transition ' + (val === pct ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]');
+          });
+        }
+
+        const tipSlider = document.getElementById('tipSlider');
+        if (tipSlider) {
+          tipSlider.addEventListener('input', function () {
+            updateTipLiveUI(Number(tipSlider.value));
+          });
+        }
+
+        document.querySelectorAll('[data-tip-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            updateTipLiveUI(Number(btn.getAttribute('data-tip-btn')));
+          });
+        });
+
+        const payBillBtn = document.getElementById('payBillBtn');
+        if (payBillBtn) {
+          payBillBtn.addEventListener('click', function () {
+            if (state.tipPct > 0) {
+              state.tipTestedNonZero = true;
+              state.tipPaidMessage = '🏃 Oh no! The waiter ran after you with your ¥' + Math.round(1200 * state.tipPct / 100) + ' change. Slide back to 0% and try again!';
+              saveState();
+              renderStop();
+            } else if (!state.tipTestedNonZero) {
+              state.tipPaidMessage = '✨ Exact payment (¥1,200) earns a stamp! Try sliding to 15% once just to see the reaction, or hit Pay Bill again to lock in 0%.';
+              state.tipTestedNonZero = true;
+              saveState();
+              renderStop();
+            } else {
+              state.tipPaidMessage = '✓ Arigatou gozaimasu! ¥1,200 paid cleanly on the tray — Ramen Master stamp unlocked!';
+              unlockStamp(4);
+              renderStop();
+            }
+          });
+        }
+
+        // Stop 5
+        document.querySelectorAll('[data-trash-bin]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const binId = btn.getAttribute('data-trash-bin');
+            const remaining = TRASH_ITEMS.filter(function (i) { return !state.trashSorted[i.id]; });
+            const item = remaining[0];
+            if (!item) return;
+            if (item.correctBin === binId) {
+              state.trashSorted[item.id] = true;
+              state.trashFeedback = { ok: true, text: item.name + ' → ' + item.explanation };
+              saveState();
+              if (Object.keys(state.trashSorted).length === TRASH_ITEMS.length) {
+                unlockStamp(5);
+              }
+            } else {
+              state.trashFeedback = { ok: false, text: 'Not quite! Hint: ' + item.hint + '.' };
+            }
+            renderStop();
+          });
+        });
+
+        const replayTrashBtn = document.getElementById('replayTrashBtn');
+        if (replayTrashBtn) {
+          replayTrashBtn.addEventListener('click', function () {
+            state.trashSorted = {};
+            state.trashFeedback = null;
+            saveState();
+            renderStop();
+          });
+        }
+
+        // Stop 6
+        document.querySelectorAll('[data-washlet]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-washlet');
+            if (state.washletPressed.indexOf(key) === -1) {
+              state.washletPressed.push(key);
+            }
+            state.washletLast = key;
+
+            if (key === 'stop') {
+              state.washletActiveSpray = null;
+              state.washletOtohimeOn = false;
+            } else if (key === 'rear' || key === 'bidet' || key === 'dryer') {
+              state.washletActiveSpray = state.washletActiveSpray === key ? null : key;
+            } else if (key === 'otohime') {
+              state.washletOtohimeOn = !state.washletOtohimeOn;
+            } else if (key === 'pressureDown') {
+              state.washletPressure = Math.max(1, state.washletPressure - 1);
+            } else if (key === 'pressureUp') {
+              state.washletPressure = Math.min(5, state.washletPressure + 1);
+            }
+
+            saveState();
+            const hasStop = state.washletPressed.indexOf('stop') !== -1;
+            const hasFlush = state.washletPressed.indexOf('flushBig') !== -1 || state.washletPressed.indexOf('flushSmall') !== -1;
+            if (state.washletPressed.length >= 5 && hasStop && hasFlush) {
+              unlockStamp(6);
+            }
+            renderStop();
+          });
+        });
+
+        // Stop 7
+        document.querySelectorAll('[data-quiz-q]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const qId = btn.getAttribute('data-quiz-q');
+            const oIdx = Number(btn.getAttribute('data-quiz-o'));
+            state.quizAnswers[qId] = oIdx;
+            saveState();
+            const allRight = QUIZ_QUESTIONS.every(function (q) {
+              const idx = state.quizAnswers[q.id];
+              return typeof idx === 'number' && q.options[idx] && q.options[idx].correct;
+            });
+            if (allRight) unlockStamp(7);
+            renderStop();
+          });
+        });
+
+        const quizPassportBtn = document.getElementById('quizOpenPassportBtn');
+        if (quizPassportBtn) quizPassportBtn.addEventListener('click', openPassport);
+        const quizCheatBtn = document.getElementById('quizOpenCheatBtn');
+        if (quizCheatBtn) quizCheatBtn.addEventListener('click', openCheat);
+      }
+
+      function checkStop2Stamp() {
+        const allRight = TRAIN_SCENARIOS.every(function (sc) {
+          const pickedIdx = state.trainAnswers[sc.id];
+          return typeof pickedIdx === 'number' && sc.options[pickedIdx] && sc.options[pickedIdx].correct;
+        });
+        if (allRight && state.flippedCityOnce) {
+          unlockStamp(2);
+        }
+      }
+
+      /* ---------------- PASSPORT MODAL ---------------- */
+      function renderPassportModal() {
+        const count = stampCount();
+        const body = document.getElementById('passportModalBody');
+
+        const banner = count === 7
+          ? '<div class="p-4 rounded-2xl border-2 border-[var(--success)] bg-[var(--content)] text-center space-y-1">' +
+              '<p class="text-base font-extrabold text-[var(--success)]">🏆 Complete Journey! 7 / 7 Stamps Collected</p>' +
+              '<p class="text-xs text-[var(--muted-foreground)]">Have an unforgettable trip — safe travels and enjoy every bowl of ramen!</p>' +
+            '</div>'
+          : '<div class="p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-2">' +
+              '<div class="flex items-center justify-between text-xs font-bold">' +
+                '<span class="text-[var(--foreground)]">Collection Progress</span>' +
+                '<span class="font-mono text-[var(--primary)]">' + count + ' / 7 Stamps</span>' +
+              '</div>' +
+              '<div class="w-full h-2.5 rounded-full bg-[var(--border)] overflow-hidden">' +
+                '<div class="h-full rounded-full bg-[var(--primary)] transition-all" style="width:' + Math.round((count / 7) * 100) + '%;"></div>' +
+              '</div>' +
+            '</div>';
+
+        const grid = STOPS.map(function (s) {
+          const earned = Boolean(state.stamps[s.id]);
+          return (
+            '<button type="button" data-passport-jump="' + s.id + '" class="p-3.5 rounded-2xl bg-[var(--content)] border ' + (earned ? 'border-[var(--card-border)]' : 'border-dashed border-[var(--border)]') + ' hover:border-[var(--primary)] transition flex flex-col items-center justify-center gap-2 text-center">' +
+              (earned
+                ? '<div class="w-20 h-20 rounded-full eki-stamp-ring stamp-ink flex flex-col items-center justify-center" style="--stamp-rot:' + s.rot + '; border-color:' + s.stampColor + '; color:' + s.stampColor + ';">' +
+                    '<span class="text-lg font-black leading-none">' + s.kanji + '</span>' +
+                    '<span class="text-xs font-bold leading-tight mt-0.5">0' + s.id + '</span>' +
+                  '</div>'
+                : '<div class="w-20 h-20 rounded-full border-2 border-dashed border-[var(--border)] flex flex-col items-center justify-center text-[var(--muted-foreground)]">' +
+                    '<span class="text-xl opacity-50">' + s.icon + '</span>' +
+                    '<span class="text-xs font-mono">0' + s.id + '</span>' +
+                  '</div>') +
+              '<div>' +
+                '<p class="text-xs font-extrabold text-[var(--foreground)]">' + escapeHtml(s.stampTitle) + '</p>' +
+                '<p class="text-xs text-[var(--muted-foreground)]">' + (earned ? 'Stamped!' : 'Tap to visit →') + '</p>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        const resetBlock = state.resetConfirmPending
+          ? '<div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">' +
+              '<span class="font-semibold text-[var(--error)]">Clear all collected stamps &amp; challenge progress?</span>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" id="cancelResetBtn" class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] font-semibold">Cancel</button>' +
+                '<button type="button" id="confirmResetBtn" class="px-3 py-1.5 rounded-lg bg-[var(--error)] text-white font-bold">Yes, Reset</button>' +
+              '</div>' +
+            '</div>'
+          : '<div class="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">' +
+              '<span>Progress saves automatically in this browser.</span>' +
+              '<button type="button" id="askResetBtn" class="font-semibold underline hover:text-[var(--error)]">Reset Progress</button>' +
+            '</div>';
+
+        body.innerHTML = banner + '<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">' + grid + '</div>' + resetBlock;
+
+        body.querySelectorAll('[data-passport-jump]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = Number(btn.getAttribute('data-passport-jump'));
+            closePassport();
+            goToStop(id);
+          });
+        });
+
+        const askResetBtn = document.getElementById('askResetBtn');
+        if (askResetBtn) {
+          askResetBtn.addEventListener('click', function () {
+            state.resetConfirmPending = true;
+            renderPassportModal();
+          });
+        }
+        const cancelResetBtn = document.getElementById('cancelResetBtn');
+        if (cancelResetBtn) {
+          cancelResetBtn.addEventListener('click', function () {
+            state.resetConfirmPending = false;
+            renderPassportModal();
+          });
+        }
+        const confirmResetBtn = document.getElementById('confirmResetBtn');
+        if (confirmResetBtn) {
+          confirmResetBtn.addEventListener('click', function () {
+            state = defaultState();
+            saveState();
+            updateHeaderCounts();
+            renderStepper();
+            renderStop();
+            renderFooterNav();
+            renderPassportModal();
+          });
+        }
+      }
+
+      /* ---------------- CHEAT SHEET MODAL ---------------- */
+      function renderCheatModal() {
+        const body = document.getElementById('cheatModalBody');
+
+        const rulesHtml = GOLDEN_RULES.map(function (r) {
+          return (
+            '<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex gap-3 items-start">' +
+              '<span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold flex items-center justify-center shrink-0">' + r.num + '</span>' +
+              '<div><p class="text-xs font-bold text-[var(--foreground)]">' + escapeHtml(r.title) + '</p><p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(r.desc) + '</p></div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const phrasesHtml = PHRASES.map(function (p, idx) {
+          return (
+            '<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<p class="text-sm font-bold text-[var(--foreground)]">' + escapeHtml(p.jp) + '</p>' +
+                '<p class="text-xs font-semibold text-[var(--primary)]">' + escapeHtml(p.romaji) + '</p>' +
+                '<p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(p.en) + '</p>' +
+              '</div>' +
+              '<button type="button" data-show-phrase="' + idx + '" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold">Show</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        const emergencyHtml = EMERGENCY_NUMBERS.map(function (e) {
+          return (
+            '<div class="p-3 rounded-xl bg-[var(--content)] border-2 flex items-center justify-between gap-2" style="border-color:' + e.color + ';">' +
+              '<div class="min-w-0">' +
+                '<p class="text-xs font-bold text-[var(--foreground)]">' + escapeHtml(e.label) + '</p>' +
+                '<p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(e.desc) + '</p>' +
+              '</div>' +
+              '<span class="shrink-0 text-sm sm:text-base font-black font-mono text-[var(--foreground)]">' + escapeHtml(e.code) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        body.innerHTML =
+          '<section class="space-y-2.5">' +
+            '<h3 class="text-sm font-extrabold text-[var(--foreground)]">⭐ The 5 Golden Rules</h3>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + rulesHtml + '</div>' +
+          '</section>' +
+          '<section class="space-y-2.5">' +
+            '<h3 class="text-sm font-extrabold text-[var(--foreground)]">🗣️ Phonetic Survival Phrases</h3>' +
+            '<p class="text-xs text-[var(--muted-foreground)]">Tap <strong>Show</strong> to enlarge a phrase so you can hand or angle your phone politely.</p>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + phrasesHtml + '</div>' +
+          '</section>' +
+          '<section class="space-y-2.5">' +
+            '<h3 class="text-sm font-extrabold text-[var(--foreground)]">🚨 Emergency &amp; Help Numbers</h3>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + emergencyHtml + '</div>' +
+          '</section>';
+
+        body.querySelectorAll('[data-show-phrase]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = PHRASES[Number(btn.getAttribute('data-show-phrase'))];
+            if (!p) return;
+            document.getElementById('showLocalJp').textContent = p.jp;
+            document.getElementById('showLocalRomaji').textContent = p.romaji;
+            document.getElementById('showLocalEn').textContent = p.en;
+            document.getElementById('showLocalModal').classList.remove('hidden');
+          });
+        });
+      }
+
+      function openPassport() {
+        state.resetConfirmPending = false;
+        renderPassportModal();
+        document.getElementById('passportModal').classList.remove('hidden');
+      }
+      function closePassport() {
+        document.getElementById('passportModal').classList.add('hidden');
+      }
+      function openCheat() {
+        renderCheatModal();
+        document.getElementById('cheatModal').classList.remove('hidden');
+      }
+      function closeCheat() {
+        document.getElementById('cheatModal').classList.add('hidden');
+      }
+
+      /* ---------------- GLOBAL WIRING ---------------- */
+      document.getElementById('brandHomeBtn').addEventListener('click', function () { goToStop(1); });
+      document.getElementById('openPassportBtn').addEventListener('click', openPassport);
+      document.getElementById('closePassportBtn').addEventListener('click', closePassport);
+      document.getElementById('openCheatBtn').addEventListener('click', openCheat);
+      document.getElementById('closeCheatBtn').addEventListener('click', closeCheat);
+      document.getElementById('closeShowLocalBtn').addEventListener('click', function () {
+        document.getElementById('showLocalModal').classList.add('hidden');
+      });
+      document.getElementById('toastViewPassportBtn').addEventListener('click', function () {
+        document.getElementById('toastBanner').classList.add('hidden');
+        openPassport();
+      });
+
+      document.getElementById('prevStopBtn').addEventListener('click', function () {
+        if (state.currentStop > 1) goToStop(state.currentStop - 1);
+      });
+      document.getElementById('nextStopBtn').addEventListener('click', function () {
+        if (state.currentStop < 7) goToStop(state.currentStop + 1);
+        else openPassport();
+      });
+
+      ['passportModal', 'cheatModal', 'showLocalModal'].forEach(function (id) {
+        const el = document.getElementById(id);
+        el.addEventListener('click', function (ev) {
+          if (ev.target === el) el.classList.add('hidden');
+        });
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          document.getElementById('showLocalModal').classList.add('hidden');
+          closePassport();
+          closeCheat();
+        }
+      });
+
+      // Boot
+      updateHeaderCounts();
+      renderStepper();
+      renderStop();
+      renderFooterNav();
+    })();
+  </script>
+</body>
+</html>
