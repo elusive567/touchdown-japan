@@ -1380,12 +1380,12 @@
       ];
 
       const VIRAL_SPOTS = [
-        { icon: '🌆', name: 'Tokyo Metro Gov Bldg (45F)', tag: 'FREE VIEW', desc: 'Shinjuku West Exit: free skyline observation deck (Mt. Fuji on clear winter mornings) + nightly projection mapping light show!' },
-        { icon: '🏮', name: 'Asakusa Culture Center (8F)', tag: 'FREE VIEW', desc: 'Right across from Kaminarimon Gate — free open-air terrace overlooking all of Senso-ji & Tokyo Skytree.' },
-        { icon: '🦊', name: 'Fushimi Inari at Dusk', tag: 'NO CROWDS', desc: 'Late afternoon/dusk lights up the red torii with lanterns — almost empty compared to 11 AM. Bring a light jacket higher up!' },
-        { icon: '🐱', name: 'Shinjuku East 3D Calico Cat', tag: 'ICONIC', desc: 'Cross Shinjuku Station East Exit to watch the giant Cross Shinjuku Vision 3D cat greet passersby on the hour.' },
-        { icon: '💜', name: 'Ashikaga Flower Park Lights', tag: 'OCT – FEB', desc: '2h from Tokyo (own station!). Millions of LEDs mimic glowing purple wisteria reflected over a calm pond — go right at dusk.' },
-        { icon: '🌅', name: 'Oarai Torii & Atami Plums', tag: 'JAN – MAR', desc: 'Winter sunrise behind Oarai’s ocean-rock torii (Ibaraki), or Japan’s earliest plum blossoms at Atami (45m Shinkansen from Tokyo).' }
+        { icon: '🌆', name: 'Tokyo Metro Gov Bldg (45F)', tag: 'FREE VIEW', image: 'images/photo_metro_gov.jpg', desc: 'Shinjuku West Exit: free skyline observation deck (Mt. Fuji on clear winter mornings) + nightly projection mapping light show!' },
+        { icon: '🏮', name: 'Asakusa Culture Center (8F)', tag: 'FREE VIEW', image: 'images/photo_asakusa_view.jpg', desc: 'Right across from Kaminarimon Gate — free open-air terrace overlooking all of Senso-ji & Tokyo Skytree.' },
+        { icon: '🦊', name: 'Fushimi Inari at Dusk', tag: 'NO CROWDS', image: 'images/photo_fushimi_dusk.jpg', desc: 'Late afternoon/dusk lights up the red torii with lanterns — almost empty compared to 11 AM. Bring a light jacket higher up!' },
+        { icon: '🐱', name: 'Shinjuku East 3D Calico Cat', tag: 'ICONIC', image: 'images/photo_shinjuku_cat.jpg', desc: 'Cross Shinjuku Station East Exit to watch the giant Cross Shinjuku Vision 3D cat greet passersby on the hour.' },
+        { icon: '💜', name: 'Ashikaga Flower Park Lights', tag: 'OCT – FEB', image: 'images/photo_ashikaga_lights.jpg', desc: '2h from Tokyo (own station!). Millions of LEDs mimic glowing purple wisteria reflected over a calm pond — go right at dusk.' },
+        { icon: '🌅', name: 'Oarai Torii & Atami Plums', tag: 'JAN – MAR', image: 'images/photo_oarai_torii.jpg', desc: 'Winter sunrise behind Oarai’s ocean-rock torii (Ibaraki), or Japan’s earliest plum blossoms at Atami (45m Shinkansen from Tokyo).' }
       ];
 
       const SAFETY_2027 = [
@@ -2378,13 +2378,16 @@
                 '<h2 class="font-serif-ed text-xl font-bold">Free Views &amp; Viral Photo Timing</h2>' +
                 '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' +
                   VIRAL_SPOTS.map(function (s) {
-                    return '<div class="surface-soft rounded-2xl p-3.5 space-y-1.5">' +
-                      '<div class="flex items-center justify-between gap-2">' +
-                        '<span class="text-lg">' + s.icon + '</span>' +
-                        '<span class="font-mono-ed text-[9px] font-bold px-2 py-0.5 rounded-full" style="background: var(--matcha-soft); color: var(--matcha);">' + escapeHtml(s.tag) + '</span>' +
+                    return '<div class="surface-soft rounded-2xl overflow-hidden flex flex-col group">' +
+                      '<div class="relative aspect-[16/10] w-full overflow-hidden" style="background: var(--bg-soft);">' +
+                        '<img src="' + s.image + '" alt="' + escapeHtml(s.name) + '" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />' +
+                        '<div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"></div>' +
+                        '<span class="absolute top-2.5 right-2.5 font-mono-ed text-[9px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-md" style="background: rgba(18, 22, 32, 0.78); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.18);">' + escapeHtml(s.tag) + '</span>' +
                       '</div>' +
-                      '<p class="text-sm font-bold leading-snug">' + escapeHtml(s.name) + '</p>' +
-                      '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(s.desc) + '</p>' +
+                      '<div class="p-3.5 space-y-1.5 flex-1">' +
+                        '<p class="text-sm font-bold leading-snug">' + s.icon + ' ' + escapeHtml(s.name) + '</p>' +
+                        '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(s.desc) + '</p>' +
+                      '</div>' +
                     '</div>';
                   }).join('') +
                 '</div>' +
