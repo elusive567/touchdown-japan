@@ -75,7 +75,7 @@
 
     body {
       min-height: 100vh;
-      padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       background-image:
         radial-gradient(circle at 12% 8%, var(--vermilion-soft), transparent 36%),
         radial-gradient(circle at 88% 12%, var(--indigo-soft), transparent 34%),
@@ -118,39 +118,19 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 54px;
       background: var(--header-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
 
-    .bottom-dock {
-      position: fixed;
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      background: var(--dock-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-dock);
-      border-radius: 999px;
-      padding: 5px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      max-width: calc(100vw - 24px);
-    }
-
-    .dock-btn {
+    .top-nav-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      height: 44px;
-      padding: 0 14px;
+      gap: 5px;
+      height: 36px;
+      padding: 0 13px;
       border-radius: 999px;
       border: none;
       background: transparent;
@@ -159,28 +139,37 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .dock-btn:hover { color: var(--ink); }
-
-    .dock-btn.active {
+    .top-nav-btn:hover { color: var(--ink); background: var(--surface-soft); }
+    .top-nav-btn.active {
       background: var(--vermilion-soft);
       color: var(--vermilion-pill-fg);
     }
 
-    @media (max-width: 480px) {
-      .bottom-dock { padding: 4px; gap: 2px; }
-      .dock-btn {
-        flex-direction: column;
-        gap: 1px;
-        height: 48px;
-        min-width: 60px;
-        padding: 4px 8px;
-        font-size: 10px;
-        line-height: 1.1;
-      }
-      .dock-btn span:first-child { font-size: 15px; }
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: 48px;
+      padding: 4px 2px;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+    .mobile-nav-btn span:first-child { font-size: 14px; }
+    .mobile-nav-btn.active {
+      color: var(--vermilion-pill-fg);
+      border-bottom-color: var(--vermilion);
     }
 
     .no-scrollbar {
@@ -312,7 +301,7 @@
     /* Toast */
     #toastBanner {
       position: fixed;
-      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(14px);
       z-index: 110;
@@ -402,16 +391,24 @@
   </style>
 </head>
 <body class="theme-light">
-  <!-- Minimal 54px Top Header -->
+  <!-- Sticky Top Header + Integrated Navigation -->
   <header class="top-header">
-    <div class="max-w-5xl mx-auto h-full px-4 flex items-center justify-between gap-2">
-      <button type="button" id="brandBtn" class="flex items-center gap-2 border-0 bg-transparent cursor-pointer p-0 text-left">
+    <div class="max-w-5xl mx-auto h-[54px] px-4 flex items-center justify-between gap-3">
+      <button type="button" id="brandBtn" class="flex items-center gap-2 border-0 bg-transparent cursor-pointer p-0 text-left shrink-0">
         <span class="w-8 h-8 rounded-full flex items-center justify-center text-base" style="background: var(--vermilion-soft); color: var(--vermilion);">⛩️</span>
-        <span class="font-serif-ed font-bold text-base sm:text-lg tracking-tight" style="color: var(--ink);">Touchdown Japan</span>
-        <span class="hidden sm:inline-block font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line);">2026–28</span>
+        <span class="font-serif-ed font-bold text-base sm:text-lg tracking-tight whitespace-nowrap" style="color: var(--ink);">Touchdown Japan</span>
+        <span class="hidden lg:inline-block font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line);">2026–28</span>
       </button>
 
-      <div class="flex items-center gap-2">
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        <button type="button" class="top-nav-btn" data-nav="explore"><span>🧭</span><span>Explore</span></button>
+        <button type="button" class="top-nav-btn" data-nav="sights"><span>🗾</span><span>Sights</span></button>
+        <button type="button" class="top-nav-btn" data-nav="tools"><span>🧰</span><span>Tools</span></button>
+        <button type="button" class="top-nav-btn" data-nav="passport"><span>🎫</span><span>Passport</span></button>
+        <button type="button" class="top-nav-btn" data-nav="sos"><span>🆘</span><span>SOS</span></button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
         <button type="button" id="themeToggleBtn" aria-label="Toggle dark mode" class="h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-bold cursor-pointer transition" style="background: var(--surface); border: 1px solid var(--line); color: var(--ink);">
           <span id="themeIcon">🌙</span>
           <span id="themeLabel" class="hidden sm:inline">Dark</span>
@@ -422,6 +419,14 @@
         </button>
       </div>
     </div>
+
+    <nav class="grid grid-cols-5 md:hidden" aria-label="Mobile navigation" style="border-top: 1px solid var(--line);">
+      <button type="button" class="mobile-nav-btn" data-nav="explore"><span>🧭</span><span>Explore</span></button>
+      <button type="button" class="mobile-nav-btn" data-nav="sights"><span>🗾</span><span>Sights</span></button>
+      <button type="button" class="mobile-nav-btn" data-nav="tools"><span>🧰</span><span>Tools</span></button>
+      <button type="button" class="mobile-nav-btn" data-nav="passport"><span>🎫</span><span>Passport</span></button>
+      <button type="button" class="mobile-nav-btn" data-nav="sos"><span>🆘</span><span>SOS</span></button>
+    </nav>
   </header>
 
   <!-- Toast Banner -->
@@ -440,15 +445,6 @@
 
   <!-- Main Screen Mount -->
   <main id="appRoot" class="relative z-10 max-w-5xl mx-auto px-4 pt-4 sm:pt-6"></main>
-
-  <!-- Floating Frosted-Glass Bottom Nav Dock -->
-  <nav class="bottom-dock" aria-label="Primary navigation">
-    <button type="button" class="dock-btn" data-nav="explore"><span>🧭</span><span>Explore</span></button>
-    <button type="button" class="dock-btn" data-nav="sights"><span>🗾</span><span>Sights</span></button>
-    <button type="button" class="dock-btn" data-nav="tools"><span>🧰</span><span>Tools</span></button>
-    <button type="button" class="dock-btn" data-nav="passport"><span>🎫</span><span>Passport</span></button>
-    <button type="button" class="dock-btn" data-nav="sos"><span>🆘</span><span>SOS</span></button>
-  </nav>
 
   <!-- Full-Screen Flashcard Modal -->
   <div id="flashModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="flashModalTitle">
@@ -1574,7 +1570,7 @@
       function updateHeader() {
         const el = document.getElementById('headerStampCount');
         if (el) el.textContent = stampCount() + '/8';
-        document.querySelectorAll('.dock-btn').forEach(function (btn) {
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
           const nav = btn.getAttribute('data-nav');
           const active = (nav === state.screen) || (nav === 'explore' && state.screen === 'chapter');
           btn.classList.toggle('active', active);
@@ -1666,9 +1662,8 @@
                   : '<span class="absolute top-2.5 right-2.5 text-sm drop-shadow">' + s.icon + '</span>') +
                 '<p class="absolute bottom-2 left-2.5 right-2.5 font-serif-ed text-base sm:text-lg font-bold text-white leading-tight drop-shadow">' + escapeHtml(s.short) + '</p>' +
               '</div>' +
-              '<div class="p-3 flex-1 flex flex-col justify-between gap-1.5">' +
+              '<div class="p-3 flex-1 flex items-start">' +
                 '<p class="text-xs font-medium leading-snug" style="color: var(--muted);">' + escapeHtml(s.teaser) + '</p>' +
-                '<span class="text-[11px] font-extrabold" style="color: var(--vermilion);">' + (done ? 'Revisit stories →' : 'Open stories →') + '</span>' +
               '</div>' +
             '</button>'
           );
@@ -1687,8 +1682,8 @@
                 '<h1 class="font-serif-ed text-3xl sm:text-5xl font-extrabold text-white leading-[1.06] tracking-tight max-w-xl">Touchdown Japan</h1>' +
                 '<p class="text-sm sm:text-base text-white/90 mt-2 max-w-lg leading-relaxed">A visual 35mm pocket guide to Japan’s unspoken rules, 2027–28 law changes, and hands-free travel hacks.</p>' +
                 '<div class="flex flex-wrap items-center gap-2.5 mt-5">' +
-                  '<button type="button" id="heroStartBtn" class="h-11 px-5 rounded-full text-sm font-extrabold text-white border-0 cursor-pointer transition hover:opacity-95" style="background: var(--vermilion);">Start Photo Guide →</button>' +
-                  '<button type="button" id="heroToolsBtn" class="h-11 px-5 rounded-full text-sm font-bold text-white border border-white/40 cursor-pointer transition" style="background: rgba(255,255,255,0.16); backdrop-filter: blur(10px);">🧰 Open Travel Tools</button>' +
+                  '<button type="button" id="heroStartBtn" class="h-11 px-5 rounded-full text-sm font-extrabold text-white border-0 cursor-pointer transition hover:opacity-95" style="background: var(--vermilion);">Start Guide →</button>' +
+                  '<button type="button" id="heroToolsBtn" class="h-11 px-5 rounded-full text-sm font-bold text-white border border-white/40 cursor-pointer transition" style="background: rgba(255,255,255,0.16); backdrop-filter: blur(10px);">🧰 Travel Tools</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -1696,7 +1691,7 @@
             /* Instagram-style Circular Hot Drops Row */
             '<div class="space-y-2.5">' +
               '<div class="flex items-center justify-between px-0.5">' +
-                '<h2 class="font-serif-ed text-lg font-bold">2027–28 Hot Drops</h2>' +
+                '<h2 class="font-serif-ed text-lg font-bold">2027–28 Key Alerts</h2>' +
                 '<span class="font-mono-ed text-[11px] font-bold" style="color: var(--muted);">Tap to jump →</span>' +
               '</div>' +
               '<div class="relative">' +
@@ -1708,7 +1703,7 @@
             /* 8-Chapter Visual Grid */
             '<div class="space-y-3">' +
               '<div class="flex items-center justify-between px-0.5">' +
-                '<h2 class="font-serif-ed text-xl font-bold">8 Visual Chapters</h2>' +
+                '<h2 class="font-serif-ed text-xl font-bold">Explore by Topic</h2>' +
                 '<button type="button" data-jump-passport class="text-xs font-bold border-0 bg-transparent cursor-pointer" style="color: var(--vermilion);">Passport ' + earned + '/8 →</button>' +
               '</div>' +
               '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' + chaptersHtml + '</div>' +
@@ -1819,12 +1814,12 @@
                   '<div class="flex items-center justify-between gap-3 pt-2.5" style="border-top: 1px solid var(--line);">' +
                     '<button type="button" data-story-prev class="h-10 px-4 rounded-full text-xs sm:text-sm font-bold cursor-pointer transition ' + (state.storyIndex === 0 ? 'opacity-40' : '') + '" style="background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line);">‹ Prev</button>' +
                     (state.storyIndex < slides.length - 1
-                      ? '<button type="button" data-story-next class="h-10 px-5 rounded-full text-xs sm:text-sm font-extrabold text-white border-0 cursor-pointer transition" style="background: var(--vermilion);">Next Story ›</button>'
-                      : '<button type="button" data-chapter-mode="play" class="h-10 px-5 rounded-full text-xs sm:text-sm font-extrabold text-white border-0 cursor-pointer transition" style="background: var(--matcha);">🎮 Play &amp; Stamp →</button>') +
+                      ? '<button type="button" data-story-next class="h-10 px-5 rounded-full text-xs sm:text-sm font-extrabold text-white border-0 cursor-pointer transition" style="background: var(--vermilion);">Next Tip ›</button>'
+                      : '<button type="button" data-chapter-mode="play" class="h-10 px-5 rounded-full text-xs sm:text-sm font-extrabold text-white border-0 cursor-pointer transition" style="background: var(--matcha);">🎮 Practice &amp; Stamp →</button>') +
                   '</div>' +
                 '</div>' +
               '</div>' +
-              '<p class="text-center text-[11px]" style="color: var(--muted);">Tip: Swipe left/right on the photo or use ← / → arrow keys.</p>' +
+
             '</div>'
           );
         } else {
@@ -1846,8 +1841,8 @@
                 '<h1 class="font-serif-ed text-2xl sm:text-3xl font-extrabold leading-tight">' + stop.icon + ' ' + escapeHtml(stop.title) + '</h1>' +
               '</div>' +
               '<div class="inline-flex p-1 rounded-full shrink-0 self-start sm:self-auto" style="background: var(--surface-soft); border: 1px solid var(--line);">' +
-                '<button type="button" data-chapter-mode="stories" class="h-9 px-4 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (state.chapterMode === 'stories' ? 'var(--surface)' : 'transparent') + '; color:' + (state.chapterMode === 'stories' ? 'var(--ink)' : 'var(--muted)') + '; box-shadow:' + (state.chapterMode === 'stories' ? '0 2px 8px rgba(0,0,0,0.08)' : 'none') + ';">📸 Photo Stories</button>' +
-                '<button type="button" data-chapter-mode="play" class="h-9 px-4 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (state.chapterMode === 'play' ? 'var(--surface)' : 'transparent') + '; color:' + (state.chapterMode === 'play' ? 'var(--vermilion-pill-fg)' : 'var(--ink)') + '; opacity:' + (state.chapterMode === 'play' ? '1' : '0.82') + '; box-shadow:' + (state.chapterMode === 'play' ? '0 2px 8px rgba(0,0,0,0.12)' : 'none') + ';">🎮 Play ' + (done ? '✓' : '& Stamp') + '</button>' +
+                '<button type="button" data-chapter-mode="stories" class="h-9 px-4 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (state.chapterMode === 'stories' ? 'var(--surface)' : 'transparent') + '; color:' + (state.chapterMode === 'stories' ? 'var(--ink)' : 'var(--muted)') + '; box-shadow:' + (state.chapterMode === 'stories' ? '0 2px 8px rgba(0,0,0,0.08)' : 'none') + ';">📖 Visual Guide</button>' +
+                '<button type="button" data-chapter-mode="play" class="h-9 px-4 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (state.chapterMode === 'play' ? 'var(--surface)' : 'transparent') + '; color:' + (state.chapterMode === 'play' ? 'var(--vermilion-pill-fg)' : 'var(--ink)') + '; opacity:' + (state.chapterMode === 'play' ? '1' : '0.82') + '; box-shadow:' + (state.chapterMode === 'play' ? '0 2px 8px rgba(0,0,0,0.12)' : 'none') + ';">🎮 Practice' + (done ? ' ✓' : '') + '</button>' +
               '</div>' +
             '</div>' +
 
@@ -2201,7 +2196,7 @@
                 [['tokyo', '🗼 Tokyo'], ['kyoto', '⛩️ Kyoto'], ['osaka', '🐙 Osaka']].map(function (c) {
                   const active = state.sightsCity === c[0];
                   return '<button type="button" data-sights-city="' + c[0] + '" class="flex-1 h-10 rounded-full text-xs font-extrabold cursor-pointer transition" ' +
-                    'style="background:' + (active ? 'var(--vermilion)' : 'var(--surface)') + '; color:' + (active ? '#fff' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--vermilion)' : 'var(--line)') + ';">' + c[1] + '</button>';
+                    'style="background:' + (active ? 'var(--ink)' : 'var(--surface)') + '; color:' + (active ? 'var(--bg)' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--ink)' : 'var(--line)') + ';">' + c[1] + '</button>';
                 }).join('') +
               '</div>' +
 
@@ -3265,7 +3260,7 @@
         saveState();
         applyTheme();
       });
-      document.querySelectorAll('.dock-btn').forEach(function (btn) {
+      document.querySelectorAll('[data-nav]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const target = btn.getAttribute('data-nav');
           navigate(target, target === 'tools' ? { toolId: null } : {});
