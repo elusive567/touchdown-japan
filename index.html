@@ -1290,19 +1290,107 @@
         }
       };
 
+      const MEGA_STATION_HACKS = [
+        { icon: '🧭', title: 'Shinjuku East vs. West', desc: 'East Exit = Kabukicho, Golden Gai & 3D Cat. West Exit = Tokyo Metro Gov Bldg & Odakyu Romancecar to Hakone.' },
+        { icon: '🚪', title: 'Operator Transfers', desc: 'Switching between JR, Tokyo Metro, Toei, Odakyu, or Keio? Exit one paid gate & enter another — budget 10–15 min.' },
+        { icon: '📱', title: 'Google Maps Pro Move', desc: 'Tap Details for exact platform, best car number & Exit name (Marunouchi vs Yaesu). Missed a train? Wait 5m on the same platform!' },
+        { icon: '🎟️', title: 'Two-Ticket Express Trap', desc: 'Limited Express trains (Romancecar, Fuji Excursion, Spacia X) need Base Fare / IC Card + a separate reserved seat ticket.' }
+      ];
+
       const DAY_TRIPS = [
-        { region: 'tokyo', icon: '🌊', name: 'Kamakura & Enoshima', time: '~60m', bestFor: 'Temples + Coast', tip: 'IC card on JR Yokosuka Line. Hit the Great Buddha, Hasedera views & Enoden coastal tram.' },
-        { region: 'tokyo', icon: '♨️', name: 'Hakone Loop', time: '~85m', bestFor: 'Onsen + Fuji', tip: 'Hakone Freepass is ¥7,100/2d from Shinjuku (Romancecar limited express needs separate ticket). Black eggs at Owakudani!' },
-        { region: 'tokyo', icon: '🗻', name: 'Lake Kawaguchiko', time: '~2h', bestFor: 'Fuji Up Close', tip: 'Direct bus from Shinjuku or Fuji Excursion train. Check clear-sky forecast the night before going.' },
-        { region: 'tokyo', icon: '⛩️', name: 'Nikko', time: '~2h', bestFor: 'Forest Shrines', tip: 'Toshogu Shrine (¥1,600) + Kegon Falls. Prioritize those two — don’t overpack one day!' },
-        { region: 'tokyo', icon: '🏮', name: 'Yokohama / Kawagoe', time: '~30–45m', bestFor: 'Easy Half-Day', tip: 'Yokohama bay & Chinatown (or Cup Noodles Museum), OR Kawagoe’s Edo-era kurazukuri warehouse street.' },
-        { region: 'kansai', icon: '🦌', name: 'Nara', time: '~45m', bestFor: 'Bowing Deer', tip: 'Todai-ji Great Buddha + Kasuga Taisha bronze lanterns + Nara Park. Go early before tour buses.' },
-        { region: 'kansai', icon: '🍵', name: 'Uji', time: '~17m', bestFor: 'Matcha Capital', tip: 'Short hop south of Kyoto. Visit Byodoin Temple (on the ¥10 coin!) & stone-ground matcha cafés.' },
-        { region: 'kansai', icon: '🏯', name: 'Himeji Castle', time: '~45m', bestFor: 'Real Castle', tip: 'Authentic original wooden keep (¥2,500 non-resident) + Koko-en Garden right next door. Pair en route to Hiroshima!' },
-        { region: 'kansai', icon: '🕊️', name: 'Hiroshima & Miyajima', time: 'Full / 1N', bestFor: 'History + Island', tip: 'Peace Memorial Museum + ferry to Itsukushima floating torii + Hiroshima-style okonomiyaki at Okonomimura.' },
-        { region: 'beyond', icon: '🎨', name: 'Kanazawa', time: '2N', bestFor: 'Gardens & Geisha', tip: 'Kenroku-en (top 3 garden in Japan), Nagamachi samurai district & Omicho seafood market via Hokuriku Shinkansen.' },
-        { region: 'beyond', icon: '🏡', name: 'Shirakawa-go & Takayama', time: '1–2N', bestFor: 'Alpine Villages', tip: 'UNESCO thatched-roof farmhouses (reserve highway bus ahead!) paired with Takayama’s wooden old town.' },
-        { region: 'beyond', icon: '🌺', name: 'Okinawa (Shuri Castle)', time: 'Flight', bestFor: 'Beaches + Reopen', tip: 'Shuri Castle main hall reopened Fall 2026 after its 7-year rebuild! Note Feb 1, 2027 2% Okinawa hotel tax (cap ¥2k).' }
+        {
+          region: 'tokyo', icon: '🌊', name: 'Kamakura & Enoshima', time: '~60m', bestFor: 'Temples + Coast',
+          depart: 'Tokyo / Shinjuku → JR Yokosuka or Shonan-Shinjuku Line',
+          ticket: 'Tap Suica/PASMO (~¥950 each way) — no reservation needed',
+          arrival: 'Local hack: exit 1 stop early at Kita-Kamakura → walk quiet temples down to Tsurugaoka, then Enoden coastal tram to Hase (Great Buddha) & Enoshima.'
+        },
+        {
+          region: 'tokyo', icon: '♨️', name: 'Hakone Loop', time: '~85m', bestFor: 'Onsen + Fuji',
+          depart: 'Shinjuku (Odakyu West/South Gate) → Limited Express Romancecar',
+          ticket: 'Hakone Freepass ¥7,100/2d (round-trip + loop) + separate Romancecar seat',
+          arrival: 'Arrive Hakone-Yumoto → run the loop counter-clockwise: Mountain Train → Cable Car → Ropeway (Owakudani black eggs!) → Pirate Ship → Bus.'
+        },
+        {
+          region: 'tokyo', icon: '🗻', name: 'Lake Kawaguchiko', time: '~2h', bestFor: 'Fuji Up Close',
+          depart: 'Shinjuku → JR Fuji Excursion OR Busta Shinjuku Highway Bus (1h45)',
+          ticket: 'Fuji Excursion ~¥4,130 (book 1 mo ahead!) · Highway bus ~¥2,200',
+          arrival: 'Outside Kawaguchiko Station, hop the Red Line Sightseeing Bus. Check clear-sky Fuji forecast the night before going!'
+        },
+        {
+          region: 'tokyo', icon: '⛩️', name: 'Nikko', time: '~2h', bestFor: 'Forest Shrines',
+          depart: 'Asakusa → Tobu Limited Express / Spacia X (to Tobu-Nikko)',
+          ticket: 'Tobu Nikko Pass covers round-trip + local buses (vs JR Shinkansen via Utsunomiya)',
+          arrival: 'Board World Heritage Meguri Loop Bus right outside Tobu-Nikko → numbered stops, hop off at Omotesando for Toshogu (¥1,600) + Kegon Falls.'
+        },
+        {
+          region: 'tokyo', icon: '🏮', name: 'Yokohama / Kawagoe', time: '~30–45m', bestFor: 'Easy Half-Day',
+          depart: 'Shibuya → Tokyu Toyoko Line (Yokohama) OR Ikebukuro → Tobu Tojo (Kawagoe)',
+          ticket: 'Tap Suica/PASMO (~¥300–¥500 each way)',
+          arrival: 'Yokohama: Minatomirai bay, Cup Noodles Museum & Chinatown. Kawagoe: loop bus to Edo-era kurazukuri warehouse street.'
+        },
+        {
+          region: 'kansai', icon: '🦌', name: 'Nara', time: '~36–45m', bestFor: 'Bowing Deer',
+          depart: 'Osaka-Namba → Kintetsu Rapid Express (36m) OR Kyoto → Kintetsu/JR',
+          ticket: 'Kintetsu ¥680 (best!) · JR Nara covered by JR Pass',
+          arrival: 'Trap! Kintetsu-Nara is a 5-min walk to deer & Todai-ji. JR Nara sits 20 mins away (take ¥230 loop bus or walk).'
+        },
+        {
+          region: 'kansai', icon: '🍵', name: 'Uji', time: '~17–30m', bestFor: 'Matcha Capital',
+          depart: 'Kyoto Station → JR Nara Line Rapid (20m) OR Gion → Keihan via Chushojima',
+          ticket: 'Tap IC card (JR ¥240 · Keihan ~¥400)',
+          arrival: 'Walk 10 min down matcha café street to Byodoin Temple (featured on the ¥10 coin!) & Uji River bridges.'
+        },
+        {
+          region: 'kansai', icon: '🏯', name: 'Himeji Castle', time: '~30–45m', bestFor: 'Real Castle',
+          depart: 'Kyoto (45m) or Shin-Osaka (30m) → Sanyo/Tokaido Shinkansen',
+          ticket: 'SmartEX ticket (or JR Kansai-Hiroshima Pass); castle entry ¥2,500 non-resident',
+          arrival: 'Drop bags in station lockers → take the North (Castle) Exit; the white keep sits straight down the avenue (15-min walk + Koko-en Garden).'
+        },
+        {
+          region: 'kansai', icon: '🕊️', name: 'Hiroshima & Miyajima', time: 'Full / 1N', bestFor: 'History + Island',
+          depart: 'Shin-Osaka → Shinkansen to Hiroshima (85m) → JR Sanyo Line to Miyajimaguchi',
+          ticket: 'JR Kansai-Hiroshima Area Pass pays off fast (covers JR Ferry too!)',
+          arrival: 'Sanyo Line takes 28m (¥410) to Miyajimaguchi → 3-min walk to JR Miyajima Ferry (10m ride past the floating torii!).'
+        },
+        {
+          region: 'beyond', icon: '🎨', name: 'Kanazawa', time: '2N', bestFor: 'Gardens & Geisha',
+          depart: 'Tokyo → Hokuriku Shinkansen (2.5h) OR Kyoto → Thunderbird + Shinkansen',
+          ticket: 'Reserved Hokuriku ticket (Kagayaki is all-reserved)',
+          arrival: 'Take East Exit (Tsuzumi Drum Gate) → loop bus straight to Kenroku-en garden, Omicho market & Higashi Chaya tea lanes.'
+        },
+        {
+          region: 'beyond', icon: '🏡', name: 'Shirakawa-go & Takayama', time: '1–2N', bestFor: 'Alpine Villages',
+          depart: 'Kanazawa or Takayama → Nohi Highway Bus (direct)',
+          ticket: 'MUST reserve highway bus online weeks ahead (sells out in fall/winter!)',
+          arrival: 'Use Shirakawa-go bus terminal lockers before walking the thatched-roof UNESCO village & Shiroyama viewpoint.'
+        },
+        {
+          region: 'beyond', icon: '🌺', name: 'Okinawa (Shuri Castle)', time: 'Flight', bestFor: 'Beaches + Reopen',
+          depart: 'HND/NRT/KIX → Naha Airport (OKA) → Yui Rail Monorail',
+          ticket: 'Yui Rail takes Suica/IC card (Shuri Station is end of line)',
+          arrival: 'Shuri Castle main hall reopened Fall 2026 after 7 years! Remember Okinawa’s 2% hotel tax (Feb 1, 2027, cap ¥2k/night).'
+        }
+      ];
+
+      const VIRAL_SHOPPING = [
+        { icon: '👓', name: '30-Min Glasses (JINS / Zoff / Owndays)', badge: 'Save ~50%', desc: 'Free eye test (or bring your Rx). Lightweight frames + UV/sunglasses lenses run ~¥8k–¥15k (~$55–$100), ready in 30–60 mins!' },
+        { icon: '🐧', name: 'Don Quijote (MEGA Donki 24/7)', badge: 'Mega Haul', desc: 'Shibuya & Ginza flagships: viral hair oils, frizz-smoothing metal combs, matcha sweets, J-beauty & Sanrio stickers. Bring physical passport for airport tax-free refund!' },
+        { icon: '🧥', name: 'Uniqlo Ginza (12F) & Onitsuka / ReFa', badge: 'Tax-Free', desc: 'Japan prices are sharply lower than overseas. Hit Uniqlo Ginza for custom embroidery, plus flagship Onitsuka Tiger & ReFa beauty counters.' },
+        { icon: '✏️', name: 'Stationery & Vintage Thrift', badge: 'Saved Most', desc: 'Itoya (Ginza), Loft & Hands for fountain pens/stickers. Thrift hunters: hit BookOff Super Bazaar, Shimokitazawa & Koenji!' }
+      ];
+
+      const VIRAL_SPOTS = [
+        { icon: '🌆', name: 'Tokyo Metro Gov Bldg (45F)', tag: 'FREE VIEW', desc: 'Shinjuku West Exit: free skyline observation deck (Mt. Fuji on clear winter mornings) + nightly projection mapping light show!' },
+        { icon: '🏮', name: 'Asakusa Culture Center (8F)', tag: 'FREE VIEW', desc: 'Right across from Kaminarimon Gate — free open-air terrace overlooking all of Senso-ji & Tokyo Skytree.' },
+        { icon: '🦊', name: 'Fushimi Inari at Dusk', tag: 'NO CROWDS', desc: 'Late afternoon/dusk lights up the red torii with lanterns — almost empty compared to 11 AM. Bring a light jacket higher up!' },
+        { icon: '🐱', name: 'Shinjuku East 3D Calico Cat', tag: 'ICONIC', desc: 'Cross Shinjuku Station East Exit to watch the giant Cross Shinjuku Vision 3D cat greet passersby on the hour.' },
+        { icon: '💜', name: 'Ashikaga Flower Park Lights', tag: 'OCT – FEB', desc: '2h from Tokyo (own station!). Millions of LEDs mimic glowing purple wisteria reflected over a calm pond — go right at dusk.' },
+        { icon: '🌅', name: 'Oarai Torii & Atami Plums', tag: 'JAN – MAR', desc: 'Winter sunrise behind Oarai’s ocean-rock torii (Ibaraki), or Japan’s earliest plum blossoms at Atami (45m Shinkansen from Tokyo).' }
+      ];
+
+      const SAFETY_2027 = [
+        { icon: '🩺', title: 'Winter Flu & English Clinics', desc: 'Peak Nov–Dec flu runs earlier now. Save an English-speaking clinic near your hotel before flying & pack travel medical insurance!' },
+        { icon: '🐻', title: 'Rural Hiking Bear Awareness', desc: 'Sightings rose in 2025–26 across Hokkaido, Tohoku & the Alps. Stick strictly to marked trails and clip a bear bell to your pack.' }
       ];
 
       const CROWD_SWAPS = [
@@ -2177,6 +2265,7 @@
         const tabs = [
           ['cities', '🏙️ Cities'],
           ['daytrips', '🚆 Day Trips'],
+          ['viral', '🛍️ Viral & Shopping'],
           ['crowds', '⏰ Crowds & Parks'],
           ['routes', '🗓️ Routes & Seasons']
         ];
@@ -2230,6 +2319,22 @@
           const list = flt === 'all' ? DAY_TRIPS : DAY_TRIPS.filter(function (d) { return d.region === flt; });
           content = (
             '<div class="space-y-4">' +
+              /* Mega-Station Survival Card */
+              '<div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<h2 class="font-serif-ed text-lg sm:text-xl font-bold">Mega-Station Survival Guide</h2>' +
+                  '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--indigo-soft); color: var(--indigo);">Shinjuku · Tokyo · Kyoto · Osaka</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+                  MEGA_STATION_HACKS.map(function (h) {
+                    return '<div class="surface-soft rounded-2xl p-3 text-xs space-y-0.5">' +
+                      '<p class="font-bold">' + h.icon + ' ' + escapeHtml(h.title) + '</p>' +
+                      '<p class="leading-relaxed" style="color: var(--muted);">' + escapeHtml(h.desc) + '</p>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
               '<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">' +
                 [['all', 'All Trips'], ['tokyo', 'From Tokyo'], ['kansai', 'From Kyoto / Osaka'], ['beyond', 'Beyond Golden Route']].map(function (f) {
                   const active = flt === f[0];
@@ -2237,15 +2342,69 @@
                     'style="background:' + (active ? 'var(--vermilion)' : 'var(--surface)') + '; color:' + (active ? '#fff' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--vermilion)' : 'var(--line)') + ';">' + f[1] + '</button>';
                 }).join('') +
               '</div>' +
-              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">' +
                 list.map(function (d) {
-                  return '<div class="surface-card rounded-2xl p-4 space-y-2">' +
+                  return '<div class="surface-card rounded-2xl p-4 space-y-2.5">' +
                     '<div class="flex items-start justify-between gap-2">' +
                       '<p class="font-serif-ed text-base font-bold leading-snug">' + d.icon + ' ' + escapeHtml(d.name) + '</p>' +
                       '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap" style="background: var(--indigo-soft); color: var(--indigo);">' + escapeHtml(d.time) + '</span>' +
                     '</div>' +
                     '<span class="inline-block font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--matcha-soft); color: var(--matcha);">Best for: ' + escapeHtml(d.bestFor) + '</span>' +
-                    '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(d.tip) + '</p>' +
+                    '<div class="surface-soft rounded-xl p-3 space-y-1.5 text-xs leading-relaxed">' +
+                      '<p><strong style="color: var(--ink);">🚉 Depart:</strong> <span style="color: var(--muted);">' + escapeHtml(d.depart) + '</span></p>' +
+                      '<p><strong style="color: var(--ink);">🎟️ Ticket:</strong> <span style="color: var(--muted);">' + escapeHtml(d.ticket) + '</span></p>' +
+                      '<p><strong style="color: var(--ink);">👣 On Arrival:</strong> <span style="color: var(--muted);">' + escapeHtml(d.arrival) + '</span></p>' +
+                    '</div>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        } else if (tab === 'viral') {
+          content = (
+            '<div class="space-y-4">' +
+              /* Viral Shopping & Hauls */
+              '<div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<h2 class="font-serif-ed text-xl font-bold">Viral Shopping &amp; Hauls</h2>' +
+                  '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">Most Saved on IG / TikTok</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                  VIRAL_SHOPPING.map(function (v) {
+                    return '<div class="surface-soft rounded-2xl p-4 space-y-1.5">' +
+                      '<div class="flex items-start justify-between gap-2">' +
+                        '<p class="text-sm font-extrabold leading-snug">' + v.icon + ' ' + escapeHtml(v.name) + '</p>' +
+                        '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0" style="background: var(--surface); color: var(--vermilion-pill-fg); border: 1px solid var(--line);">' + escapeHtml(v.badge) + '</span>' +
+                      '</div>' +
+                      '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(v.desc) + '</p>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              /* Free Skyline Views & Viral Photo Spots */
+              '<div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3">' +
+                '<h2 class="font-serif-ed text-xl font-bold">Free Views &amp; Viral Photo Timing</h2>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' +
+                  VIRAL_SPOTS.map(function (s) {
+                    return '<div class="surface-soft rounded-2xl p-3.5 space-y-1.5">' +
+                      '<div class="flex items-center justify-between gap-2">' +
+                        '<span class="text-lg">' + s.icon + '</span>' +
+                        '<span class="font-mono-ed text-[9px] font-bold px-2 py-0.5 rounded-full" style="background: var(--matcha-soft); color: var(--matcha);">' + escapeHtml(s.tag) + '</span>' +
+                      '</div>' +
+                      '<p class="text-sm font-bold leading-snug">' + escapeHtml(s.name) + '</p>' +
+                      '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(s.desc) + '</p>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              /* 2026–27 Travel-Ready Safety Notes */
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+                SAFETY_2027.map(function (sf) {
+                  return '<div class="surface-card rounded-2xl p-4 space-y-1" style="border-left: 4px solid var(--amber);">' +
+                    '<p class="text-sm font-extrabold">' + sf.icon + ' ' + escapeHtml(sf.title) + '</p>' +
+                    '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(sf.desc) + '</p>' +
                   '</div>';
                 }).join('') +
               '</div>' +
@@ -2348,7 +2507,7 @@
             '<div>' +
               '<p class="font-mono-ed text-[11px] font-bold uppercase tracking-wider" style="color: var(--vermilion-pill-fg);">What To See &amp; Do · 2026–2027</p>' +
               '<h1 class="font-serif-ed text-3xl font-extrabold leading-tight">Sightseeing Guide</h1>' +
-              '<p class="text-sm mt-1" style="color: var(--muted);">Neighborhood playbooks, day trips, crowd-beating hours, teamLab &amp; 7–14 day route plans.</p>' +
+              '<p class="text-sm mt-1" style="color: var(--muted);">Neighborhood playbooks, station-to-sight day trips, viral shopping, free views &amp; 7–14 day routes.</p>' +
             '</div>' +
             '<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">' + tabBar + '</div>' +
             content +
