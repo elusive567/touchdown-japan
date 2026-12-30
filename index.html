@@ -268,16 +268,11 @@
         </span>
         <span class="min-w-0">
           <span class="block text-sm sm:text-base font-extrabold tracking-tight text-[var(--foreground)] truncate leading-tight">Touchdown Japan</span>
-          <span class="hidden sm:block text-xs text-[var(--muted-foreground)] truncate leading-tight">Visual 7-Stop Guide</span>
+          <span class="hidden sm:block text-xs text-[var(--muted-foreground)] truncate leading-tight">Pick Any Japan Guide</span>
         </span>
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button type="button" id="headerMapBtn" aria-label="Open visual journey map" class="hidden flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] transition">
-          <span aria-hidden="true">🗺️</span>
-          <span class="hidden sm:inline">Map</span>
-        </button>
-
         <button type="button" id="openIntelBtn" aria-label="Open 2026 travel updates and sources" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] transition shadow-sm">
           <span aria-hidden="true">📚</span>
           <span class="hidden md:inline">2026 Intel</span>
@@ -296,10 +291,10 @@
       </div>
     </div>
 
-    <!-- Stepper Bar (Shown Only Inside Stop Views) -->
-    <nav id="stepperWrapper" aria-label="Journey stops" class="hidden border-t border-[var(--border)] bg-[var(--content)]/95 relative">
-      <div class="max-w-5xl mx-auto px-2 sm:px-5 relative">
-        <div id="transitStepper" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 px-2 stepper-fade"></div>
+    <!-- Always-Visible 8-Tab Explorer Bar (4x2 Grid on Mobile, Single Row on Desktop) -->
+    <nav id="topicTabBarWrap" aria-label="Japan guides" class="border-t border-[var(--border)] bg-[var(--content)]/95">
+      <div class="max-w-5xl mx-auto px-2 sm:px-5 py-1.5 sm:py-2">
+        <div id="topicTabBar" class="grid grid-cols-4 sm:flex sm:flex-wrap sm:justify-center gap-1.5"></div>
       </div>
       <div class="w-full h-1 bg-[var(--border)]">
         <div id="journeyProgressBar" class="h-full bg-[var(--primary)] transition-all duration-500" style="width:0%;"></div>
@@ -311,23 +306,8 @@
   <main class="max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-5 pb-16 relative z-10">
     <section id="appContainer" class="animate-scene"></section>
 
-    <!-- Prev / Next Footer (Shown Only Inside Stop Views) -->
-    <footer id="stopFooterNav" class="hidden mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-      <button type="button" id="prevStopBtn" class="px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] text-sm font-semibold text-[var(--foreground)] transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shadow-sm">
-        <span>←</span>
-        <span id="prevStopLabel">Previous</span>
-      </button>
-
-      <div class="flex flex-col items-center gap-1 order-last sm:order-none w-full sm:w-auto">
-        <div id="footerDotTrack" class="flex items-center gap-1.5" aria-hidden="true"></div>
-        <div class="text-xs text-[var(--muted-foreground)] font-semibold" id="footerProgressLabel">Stop 1 of 7 · 0/7 Stamps</div>
-      </div>
-
-      <button type="button" id="nextStopBtn" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-sm font-bold transition flex items-center gap-2 shadow-sm">
-        <span id="nextStopLabel">Next Stop</span>
-        <span>→</span>
-      </button>
-    </footer>
+    <!-- Non-Linear "Explore Another Guide" Jump Dock (Shown Inside Any Topic View) -->
+    <footer id="exploreDock" class="hidden mt-6 pt-5 border-t border-[var(--border)] space-y-3"></footer>
   </main>
 
   <!-- Eki Stamp Passport Modal -->
@@ -395,8 +375,8 @@
         { id: 2, short: 'Trains', title: 'Trains & Luggage', icon: '🚆', kanji: '乗車', stampTitle: 'Rail Rider', stampColor: '#1d4ed8', rot: '5deg', image: 'images/stop2.jpg', hook: 'Fuji seat E, bags & flips', tagline: 'Escalator flip, SmartEX, lockers & luggage rules.' },
         { id: 3, short: 'Konbini', title: 'The Konbini', icon: '🏪', kanji: '便利', stampTitle: 'Konbini Pro', stampColor: '#059669', rot: '-4deg', image: 'images/stop3.jpg', hook: 'Big 3, onigiri & coffee', tagline: '7-Eleven vs FamiMa vs Lawson, smoothies & crisp nori.' },
         { id: 4, short: 'Ramen', title: 'Ramen & Dining', icon: '🍜', kanji: '満腹', stampTitle: 'Ramen Master', stampColor: '#d97706', rot: '6deg', image: 'images/stop4.jpg', hook: 'Tabelog 3.5+ & ¥0 tip', tagline: 'Decode ratings, lunch sets, dashi & tipping traps.' },
-        { id: 5, short: 'Streets', title: 'Streets & Shrines', icon: '⛩️', kanji: '清潔', stampTitle: 'Clean Streets', stampColor: '#0f766e', rot: '-6deg', image: 'images/stop5.jpg', hook: 'Shrine vs temple & bins', tagline: 'Bowing rules, Gion fines & where every wrapper goes.' },
-        { id: 6, short: 'Washlet', title: 'Ryokan, Onsen & WC', icon: '♨️', kanji: '極楽', stampTitle: 'Zen Master', stampColor: '#7c3aed', rot: '4deg', image: 'images/stop6.jpg', hook: 'Yukata rule & Washlet panel', tagline: 'Shoes off, hot springs & every sci-fi toilet button.' },
+        { id: 5, short: 'Shrines', title: 'Streets & Shrines', icon: '⛩️', kanji: '清潔', stampTitle: 'Clean Streets', stampColor: '#0f766e', rot: '-6deg', image: 'images/stop5.jpg', hook: 'Shrine vs temple & bins', tagline: 'Bowing rules, Gion fines & where every wrapper goes.' },
+        { id: 6, short: 'Onsen', title: 'Ryokan, Onsen & WC', icon: '♨️', kanji: '極楽', stampTitle: 'Zen Master', stampColor: '#7c3aed', rot: '4deg', image: 'images/stop6.jpg', hook: 'Yukata rule & Washlet panel', tagline: 'Shoes off, hot springs & every sci-fi toilet button.' },
         { id: 7, short: 'Quiz', title: 'Last Day & Quiz', icon: '🏆', kanji: '達人', stampTitle: 'Local Ready', stampColor: '#be123c', rot: '-5deg', image: 'images/stop7.jpg', hook: 'Tax-free refund & 4 checks', tagline: 'Ace the departure checklist & earn your final stamp!' }
       ];
 
@@ -787,8 +767,8 @@
         state.stamps[stopId] = true;
         saveState();
         updateHeaderCounts();
-        renderStepper();
-        renderFooterNav();
+        renderTopicTabs();
+        renderExploreDock();
         spawnSakuraBurst();
         const stop = STOPS.find(function (s) { return s.id === stopId; });
         if (stop) showToast(stop.icon + ' ' + stop.stampTitle + ' Stamp!', stop.kanji + ' · ' + stampCount() + '/7 collected');
@@ -826,69 +806,90 @@
         state.currentStop = clamped;
         saveState();
         renderChrome();
-        renderStepper();
-        renderFooterNav();
         renderApp();
-        const activeChip = document.querySelector('[data-step-chip="' + clamped + '"]');
-        if (activeChip && typeof activeChip.scrollIntoView === 'function') {
-          activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function renderChrome() {
-        const isStop = state.view === 'stop';
-        document.getElementById('headerMapBtn').classList.toggle('hidden', !isStop);
-        document.getElementById('stepperWrapper').classList.toggle('hidden', !isStop);
-        document.getElementById('stopFooterNav').classList.toggle('hidden', !isStop);
-        if (isStop) {
-          renderStepper();
-          renderFooterNav();
+        renderTopicTabs();
+        const dock = document.getElementById('exploreDock');
+        if (state.view === 'stop') {
+          dock.classList.remove('hidden');
+          renderExploreDock();
+        } else {
+          dock.classList.add('hidden');
         }
       }
 
-      function renderStepper() {
-        const nav = document.getElementById('transitStepper');
-        nav.innerHTML = STOPS.map(function (stop, idx) {
-          const isActive = stop.id === state.currentStop;
+      function renderTopicTabs() {
+        const bar = document.getElementById('topicTabBar');
+        const allActive = state.view === 'home';
+        const allCls = allActive
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm'
+          : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
+
+        const allTab =
+          '<button type="button" data-nav-all="1" aria-current="' + (allActive ? 'page' : 'false') + '" class="flex items-center justify-center gap-1 px-2 py-1.5 sm:px-3 rounded-xl sm:rounded-full border text-xs font-bold transition whitespace-nowrap ' + allCls + '">' +
+            '<span aria-hidden="true">🗺️</span><span>All</span>' +
+          '</button>';
+
+        const topicTabs = STOPS.map(function (stop) {
+          const isActive = state.view === 'stop' && stop.id === state.currentStop;
           const isDone = Boolean(state.stamps[stop.id]);
-          const line = idx < STOPS.length - 1 ? '<span class="w-3 sm:w-5 h-0.5 shrink-0 ' + (isDone ? 'bg-[var(--success)]' : 'bg-[var(--border)]') + '"></span>' : '';
           const cls = isActive
             ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm'
             : isDone
-              ? 'bg-[var(--card)] text-[var(--foreground)] border-[var(--success)]'
-              : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)]';
+              ? 'bg-[var(--card)] text-[var(--foreground)] border-[var(--success)] hover:border-[var(--primary)]'
+              : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--foreground)]';
           return (
-            '<div class="flex items-center shrink-0">' +
-              '<button type="button" data-step-chip="' + stop.id + '" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-bold transition whitespace-nowrap ' + cls + '">' +
-                '<span class="font-mono">' + stop.id + '</span>' +
-                '<span aria-hidden="true">' + stop.icon + '</span>' +
-                '<span>' + escapeHtml(stop.short) + '</span>' +
-                (isDone ? '<span aria-label="stamped">' + (isActive ? '✓' : '💮') + '</span>' : '') +
-              '</button>' + line +
-            '</div>'
+            '<button type="button" data-nav-tab="' + stop.id + '" aria-current="' + (isActive ? 'page' : 'false') + '" class="flex items-center justify-center gap-1 px-1.5 py-1.5 sm:px-3 rounded-xl sm:rounded-full border text-xs font-bold transition whitespace-nowrap ' + cls + '">' +
+              '<span aria-hidden="true">' + stop.icon + '</span>' +
+              '<span>' + escapeHtml(stop.short) + '</span>' +
+              (isDone ? '<span class="hidden sm:inline" aria-label="stamped">' + (isActive ? '✓' : '💮') + '</span>' : '') +
+            '</button>'
           );
         }).join('');
+
+        bar.innerHTML = allTab + topicTabs;
         document.getElementById('journeyProgressBar').style.width = Math.round((stampCount() / 7) * 100) + '%';
-        nav.querySelectorAll('[data-step-chip]').forEach(function (btn) {
-          btn.addEventListener('click', function () { goToStop(Number(btn.getAttribute('data-step-chip'))); });
+
+        bar.querySelectorAll('[data-nav-all]').forEach(function (btn) {
+          btn.addEventListener('click', goHome);
+        });
+        bar.querySelectorAll('[data-nav-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () { goToStop(Number(btn.getAttribute('data-nav-tab'))); });
         });
       }
 
-      function renderFooterNav() {
-        const prevBtn = document.getElementById('prevStopBtn');
-        const prevStop = STOPS.find(function (s) { return s.id === state.currentStop - 1; });
-        const nextStop = STOPS.find(function (s) { return s.id === state.currentStop + 1; });
-        prevBtn.disabled = !prevStop;
-        document.getElementById('prevStopLabel').textContent = prevStop ? prevStop.short : 'Start';
-        document.getElementById('nextStopLabel').textContent = nextStop ? 'Next: ' + nextStop.short : 'Open Passport';
-        document.getElementById('footerProgressLabel').textContent = 'Stop ' + state.currentStop + ' of 7 · ' + stampCount() + '/7 Stamps';
-        document.getElementById('footerDotTrack').innerHTML = STOPS.map(function (s) {
-          const isCur = s.id === state.currentStop;
-          const isDone = Boolean(state.stamps[s.id]);
-          const bg = isCur ? 'bg-[var(--primary)] w-5' : isDone ? 'bg-[var(--success)] w-2' : 'bg-[var(--border)] w-2';
-          return '<span class="h-2 rounded-full transition-all ' + bg + '"></span>';
-        }).join('');
+      function renderExploreDock() {
+        const dock = document.getElementById('exploreDock');
+        if (state.view !== 'stop') return;
+        const others = STOPS.filter(function (s) { return s.id !== state.currentStop; });
+        dock.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<h3 class="text-sm font-extrabold text-[var(--foreground)]">Explore Another Guide</h3>' +
+            '<button type="button" data-dock-all="1" class="px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] transition">🗺️ All Guides · ' + stampCount() + '/7 Stamps</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">' +
+            others.map(function (s) {
+              const done = Boolean(state.stamps[s.id]);
+              return (
+                '<button type="button" data-dock-stop="' + s.id + '" class="group rounded-xl overflow-hidden bg-[var(--card)] border ' + (done ? 'border-[var(--success)]' : 'border-[var(--card-border)] hover:border-[var(--primary)]') + ' transition text-left shadow-sm flex flex-col">' +
+                  '<div class="relative aspect-[16/9] w-full overflow-hidden bg-[#1e293b]">' +
+                    '<img src="' + s.image + '" alt="' + escapeHtml(s.title) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />' +
+                    (done ? '<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded-full bg-[#15803d] text-white text-xs font-bold leading-none">✓</span>' : '') +
+                  '</div>' +
+                  '<span class="px-2 py-1.5 text-xs font-extrabold text-[var(--foreground)] truncate">' + s.icon + ' ' + escapeHtml(s.short) + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>';
+
+        const allBtn = dock.querySelector('[data-dock-all]');
+        if (allBtn) allBtn.addEventListener('click', goHome);
+        dock.querySelectorAll('[data-dock-stop]').forEach(function (btn) {
+          btn.addEventListener('click', function () { goToStop(Number(btn.getAttribute('data-dock-stop'))); });
+        });
       }
 
       function renderFlipCards(cards) {
@@ -955,10 +956,10 @@
             '<img src="' + stop.image + '" alt="' + escapeHtml(stop.title) + ' illustration" class="w-full h-full object-cover ken-burns" />' +
             '<div class="absolute inset-0 hero-scrim"></div>' +
             '<div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">' +
-              '<span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur text-white text-xs font-bold font-mono">STOP 0' + stop.id + ' · ' + stop.kanji + '</span>' +
+              '<span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur text-white text-xs font-bold">' + stop.kanji + ' · ' + escapeHtml(stop.title) + '</span>' +
               (stamped
                 ? '<span class="px-3 py-1 rounded-full bg-[#15803d] text-white text-xs font-extrabold shadow-sm">💮 ' + escapeHtml(stop.stampTitle) + '</span>'
-                : '<span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur text-white/95 text-xs font-semibold">Challenge below ↓</span>') +
+                : '<span class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur text-white/95 text-xs font-semibold">Tap &amp; explore</span>') +
             '</div>' +
             '<div class="absolute bottom-3.5 left-4 right-4 text-white space-y-0.5">' +
               '<h1 class="text-xl sm:text-3xl font-black tracking-tight drop-shadow">' + stop.icon + ' ' + escapeHtml(stop.title) + '</h1>' +
@@ -968,10 +969,9 @@
         );
       }
 
-      /* ---------------- HOME MAP ---------------- */
+      /* ---------------- HOME EXPLORER ---------------- */
       function renderHome() {
         const earnedCount = stampCount();
-        const nextUn = STOPS.find(function (s) { return !state.stamps[s.id]; }) || STOPS[0];
 
         const cards = STOPS.map(function (s) {
           const done = Boolean(state.stamps[s.id]);
@@ -980,15 +980,14 @@
               '<div class="relative aspect-[16/10] w-full overflow-hidden bg-[#1e293b]">' +
                 '<img src="' + s.image + '" alt="' + escapeHtml(s.title) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />' +
                 '<div class="absolute inset-0 card-scrim"></div>' +
-                '<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur text-white text-xs font-bold font-mono">0' + s.id + '</span>' +
                 (done
                   ? '<span class="absolute top-2 right-2 w-10 h-10 rounded-full eki-stamp-ring bg-white/95 flex items-center justify-center text-xs font-black shadow" style="border-color:' + s.stampColor + '; color:' + s.stampColor + '; transform:rotate(' + s.rot + ');">' + s.kanji + '</span>'
-                  : '<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/50 backdrop-blur text-white text-xs font-semibold">' + s.kanji + '</span>') +
+                  : '<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur text-white text-xs font-bold">' + s.kanji + '</span>') +
                 '<p class="absolute bottom-2 left-3 right-3 text-white font-black text-base drop-shadow leading-tight">' + s.icon + ' ' + escapeHtml(s.title) + '</p>' +
               '</div>' +
               '<div class="p-3 flex items-center justify-between gap-2">' +
                 '<span class="text-xs font-semibold text-[var(--muted-foreground)] truncate">' + escapeHtml(s.hook) + '</span>' +
-                '<span class="text-xs font-bold ' + (done ? 'text-[var(--success)]' : 'text-[var(--primary)]') + ' shrink-0">' + (done ? 'Done ✓' : 'Go →') + '</span>' +
+                '<span class="text-xs font-bold ' + (done ? 'text-[var(--success)]' : 'text-[var(--primary)]') + ' shrink-0">' + (done ? 'Done ✓' : 'Open →') + '</span>' +
               '</div>' +
             '</button>'
           );
@@ -1003,21 +1002,21 @@
                 '<span class="px-3 py-1 rounded-full bg-[#c8372d] text-white text-xs font-extrabold shadow">ようこそ · 2026–27</span>' +
                 '<span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur text-white text-xs font-bold font-mono">' + earnedCount + '/7 Stamps</span>' +
               '</div>' +
-              '<div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 text-white space-y-2.5 max-w-xl">' +
+              '<div class="absolute bottom-4 left-4 right-4 sm:bottom-7 sm:left-7 text-white space-y-2 max-w-xl">' +
                 '<h1 class="text-2xl sm:text-4xl font-black tracking-tight drop-shadow leading-tight">Touchdown Japan</h1>' +
-                '<p class="text-xs sm:text-base text-white/90 font-medium drop-shadow">7 visual stops to master trains, konbinis, ramen, shrines &amp; Washlets before you land.</p>' +
-                '<div class="pt-1">' +
-                  '<button type="button" id="homeStartBtn" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#c8372d] hover:bg-[#b91c1c] text-white text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">' +
-                    '<span>' + (earnedCount === 0 ? 'Start Journey: Airport' : earnedCount === 7 ? 'Revisit Journey' : 'Continue: ' + escapeHtml(nextUn.short)) + '</span><span>→</span>' +
-                  '</button>' +
+                '<p class="text-xs sm:text-base text-white/90 font-medium drop-shadow">Jump into any guide below — trains, konbinis, ramen, shrines, onsen &amp; 2026 rules, in any order.</p>' +
+                '<div class="flex flex-wrap gap-2 pt-1">' +
+                  '<button type="button" data-home-stop="3" class="px-3.5 py-2 rounded-full bg-[#c8372d] hover:bg-[#b91c1c] text-white text-xs sm:text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5">🏪 Konbini</button>' +
+                  '<button type="button" data-home-stop="2" class="px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5">🚆 Trains</button>' +
+                  '<button type="button" data-home-stop="4" class="px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5">🍜 Ramen</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
 
             '<div class="space-y-3">' +
               '<div class="flex items-center justify-between gap-2 px-1">' +
-                '<h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)]">Choose Your Stop</h2>' +
-                '<span class="text-xs font-semibold text-[var(--muted-foreground)]">Tap any card to jump in</span>' +
+                '<h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)]">All Guides</h2>' +
+                '<span class="text-xs font-semibold text-[var(--muted-foreground)]">Click any guide in any order</span>' +
               '</div>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">' + cards + '</div>' +
             '</div>' +
@@ -1636,11 +1635,6 @@
       }
 
       function bindDynamicEvents() {
-        const homeStartBtn = document.getElementById('homeStartBtn');
-        if (homeStartBtn) homeStartBtn.addEventListener('click', function () {
-          const nextUn = STOPS.find(function (s) { return !state.stamps[s.id]; }) || STOPS[0];
-          goToStop(nextUn.id);
-        });
         document.querySelectorAll('[data-home-stop]').forEach(function (btn) {
           btn.addEventListener('click', function () { goToStop(Number(btn.getAttribute('data-home-stop'))); });
         });
@@ -1904,7 +1898,6 @@
       function closeIntel() { document.getElementById('intelModal').classList.add('hidden'); }
 
       document.getElementById('brandHomeBtn').addEventListener('click', goHome);
-      document.getElementById('headerMapBtn').addEventListener('click', goHome);
       document.getElementById('openPassportBtn').addEventListener('click', openPassport);
       document.getElementById('closePassportBtn').addEventListener('click', closePassport);
       document.getElementById('openCheatBtn').addEventListener('click', openCheat);
@@ -1913,9 +1906,6 @@
       document.getElementById('closeIntelBtn').addEventListener('click', closeIntel);
       document.getElementById('closeShowLocalBtn').addEventListener('click', function () { document.getElementById('showLocalModal').classList.add('hidden'); });
       document.getElementById('toastViewPassportBtn').addEventListener('click', function () { document.getElementById('toastBanner').classList.add('hidden'); openPassport(); });
-
-      document.getElementById('prevStopBtn').addEventListener('click', function () { if (state.currentStop > 1) goToStop(state.currentStop - 1); });
-      document.getElementById('nextStopBtn').addEventListener('click', function () { if (state.currentStop < 7) goToStop(state.currentStop + 1); else openPassport(); });
 
       ['passportModal', 'cheatModal', 'intelModal', 'showLocalModal'].forEach(function (id) {
         const el = document.getElementById(id);
