@@ -281,7 +281,7 @@
         <button type="button" id="openPassportBtn" aria-label="Open Eki Stamp Passport" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] transition shadow-sm">
           <span aria-hidden="true">🎫</span>
           <span class="hidden md:inline">Passport</span>
-          <span id="headerStampCount" class="px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono tabular-nums text-xs leading-none">0/7</span>
+          <span id="headerStampCount" class="px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono tabular-nums text-xs leading-none">0/8</span>
         </button>
 
         <button type="button" id="openCheatBtn" aria-label="Open Pocket Cheat Sheet" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-bold transition shadow-sm">
@@ -291,10 +291,10 @@
       </div>
     </div>
 
-    <!-- Always-Visible 8-Tab Explorer Bar (4x2 Grid on Mobile, Single Row on Desktop) -->
+    <!-- Always-Visible 9-Tab Explorer Bar (3x3 Grid on Mobile, Single Row on Desktop) -->
     <nav id="topicTabBarWrap" aria-label="Japan guides" class="border-t border-[var(--border)] bg-[var(--content)]/95">
       <div class="max-w-5xl mx-auto px-2 sm:px-5 py-1.5 sm:py-2">
-        <div id="topicTabBar" class="grid grid-cols-4 sm:flex sm:flex-wrap sm:justify-center gap-1.5"></div>
+        <div id="topicTabBar" class="grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center gap-1.5"></div>
       </div>
       <div class="w-full h-1 bg-[var(--border)]">
         <div id="journeyProgressBar" class="h-full bg-[var(--primary)] transition-all duration-500" style="width:0%;"></div>
@@ -316,7 +316,7 @@
       <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3 bg-[var(--content)]">
         <div class="min-w-0">
           <h2 id="passportModalTitle" class="text-lg font-extrabold text-[var(--foreground)] flex items-center gap-2"><span>🎫</span> Eki Stamp Passport · 駅スタンプ</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Tap any stop to collect all 7 ink stamps.</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Tap any stop to collect all 8 ink stamps.</p>
         </div>
         <button type="button" id="closePassportBtn" aria-label="Close passport" class="w-8 h-8 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] flex items-center justify-center text-sm font-bold">✕</button>
       </div>
@@ -330,7 +330,7 @@
       <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3 bg-[var(--content)]">
         <div class="min-w-0">
           <h2 id="cheatModalTitle" class="text-lg font-extrabold text-[var(--foreground)] flex items-center gap-2"><span>🆘</span> Pocket Cheat Sheet</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Quick phrases, golden rules, apps &amp; emergency lines.</p>
+          <p class="text-xs text-[var(--muted-foreground)]">Dietary cards, phrases, 2026 apps, golden rules &amp; emergency lines.</p>
         </div>
         <button type="button" id="closeCheatBtn" aria-label="Close cheat sheet" class="w-8 h-8 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] flex items-center justify-center text-sm font-bold">✕</button>
       </div>
@@ -353,13 +353,15 @@
   </div>
 
   <!-- Show Local Modal -->
-  <div id="showLocalModal" role="dialog" aria-modal="true" aria-label="Show phrase to local" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/65 modal-backdrop">
-    <div class="bg-[var(--card)] border-2 border-[var(--primary)] w-full max-w-md rounded-3xl p-6 text-center space-y-4 shadow-2xl animate-pop">
-      <p class="text-xs uppercase tracking-wider font-bold text-[var(--muted-foreground)]">Show this screen</p>
-      <p id="showLocalJp" class="text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] leading-snug break-words"></p>
-      <p id="showLocalRomaji" class="text-base font-semibold text-[var(--primary)]"></p>
-      <p id="showLocalEn" class="text-sm text-[var(--muted-foreground)]"></p>
-      <button type="button" id="closeShowLocalBtn" class="mt-2 px-6 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90">Done</button>
+  <div id="showLocalModal" role="dialog" aria-modal="true" aria-label="Show phrase or dietary card to staff" class="hidden fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/70 modal-backdrop">
+    <div id="showLocalCard" class="bg-[var(--card)] border-4 border-[var(--primary)] w-full max-w-lg rounded-3xl p-6 sm:p-7 text-center space-y-4 shadow-2xl animate-pop">
+      <div class="flex justify-center">
+        <span id="showLocalBadge" class="px-3 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold uppercase tracking-wider">🗣️ Show Staff</span>
+      </div>
+      <p id="showLocalJp" class="text-3xl sm:text-4xl font-black text-[var(--foreground)] leading-snug break-words"></p>
+      <p id="showLocalRomaji" class="text-base font-bold text-[var(--primary)]"></p>
+      <p id="showLocalEn" class="text-sm font-semibold text-[var(--muted-foreground)]"></p>
+      <button type="button" id="closeShowLocalBtn" class="mt-2 px-7 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-extrabold hover:opacity-90">Done</button>
     </div>
   </div>
 
@@ -367,17 +369,82 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'touchdown_japan_state_v4';
+      const STORAGE_KEY = 'touchdown_japan_state_v5';
       const HERO_IMAGE = 'images/hero.jpg';
 
       const STOPS = [
+        { id: 0, short: 'Pre-Trip', title: 'Before You Fly', icon: '🧳', kanji: '準備', stampTitle: 'Flight Ready', stampColor: '#0284c7', rot: '-5deg', image: 'images/stop0.jpg', hook: 'Bookings, meds & apps', tagline: 'Lock down sell-out tickets, banned meds & must-have apps.' },
         { id: 1, short: 'Airport', title: 'Airport Arrival', icon: '✈️', kanji: '到着', stampTitle: 'Touchdown', stampColor: '#c8372d', rot: '-7deg', image: 'images/stop1.jpg', hook: 'VJW QR, IC cards & cash', tagline: 'Clear customs fast and ride downtown like a pro.' },
-        { id: 2, short: 'Trains', title: 'Trains & Luggage', icon: '🚆', kanji: '乗車', stampTitle: 'Rail Rider', stampColor: '#1d4ed8', rot: '5deg', image: 'images/stop2.jpg', hook: 'Fuji seat E, bags & flips', tagline: 'Escalator flip, SmartEX, lockers & luggage rules.' },
-        { id: 3, short: 'Konbini', title: 'The Konbini', icon: '🏪', kanji: '便利', stampTitle: 'Konbini Pro', stampColor: '#059669', rot: '-4deg', image: 'images/stop3.jpg', hook: 'Big 3, onigiri & coffee', tagline: '7-Eleven vs FamiMa vs Lawson, smoothies & crisp nori.' },
-        { id: 4, short: 'Ramen', title: 'Ramen & Dining', icon: '🍜', kanji: '満腹', stampTitle: 'Ramen Master', stampColor: '#d97706', rot: '6deg', image: 'images/stop4.jpg', hook: 'Tabelog 3.5+ & ¥0 tip', tagline: 'Decode ratings, lunch sets, dashi & tipping traps.' },
-        { id: 5, short: 'Shrines', title: 'Streets & Shrines', icon: '⛩️', kanji: '清潔', stampTitle: 'Clean Streets', stampColor: '#0f766e', rot: '-6deg', image: 'images/stop5.jpg', hook: 'Shrine vs temple & bins', tagline: 'Bowing rules, Gion fines & where every wrapper goes.' },
+        { id: 2, short: 'Trains', title: 'Trains & Luggage', icon: '🚆', kanji: '乗車', stampTitle: 'Rail Rider', stampColor: '#1d4ed8', rot: '5deg', image: 'images/stop2.jpg', hook: 'Fuji seat E, bags & taxis', tagline: 'Escalator flip, SmartEX, bag checker & taxi rules.' },
+        { id: 3, short: 'Konbini', title: 'The Konbini', icon: '🏪', kanji: '便利', stampTitle: 'Konbini Pro', stampColor: '#059669', rot: '-4deg', image: 'images/stop3.jpg', hook: 'Big 3, onigiri & coins', tagline: '7-Eleven vs FamiMa vs Lawson, coins & crisp nori.' },
+        { id: 4, short: 'Ramen', title: 'Ramen & Dining', icon: '🍜', kanji: '満腹', stampTitle: 'Ramen Master', stampColor: '#d97706', rot: '6deg', image: 'images/stop4.jpg', hook: 'Tabelog 3.5+ & ¥0 tip', tagline: 'Decode ratings, allergy cards, dashi & tipping traps.' },
+        { id: 5, short: 'Shrines', title: 'Streets & Shrines', icon: '⛩️', kanji: '清潔', stampTitle: 'Clean Streets', stampColor: '#0f766e', rot: '-6deg', image: 'images/stop5.jpg', hook: 'Shrine vs temple & safety', tagline: 'Bowing rules, omikuji, Gion fines & trash bins.' },
         { id: 6, short: 'Onsen', title: 'Ryokan, Onsen & WC', icon: '♨️', kanji: '極楽', stampTitle: 'Zen Master', stampColor: '#7c3aed', rot: '4deg', image: 'images/stop6.jpg', hook: 'Yukata rule & Washlet panel', tagline: 'Shoes off, hot springs & every sci-fi toilet button.' },
         { id: 7, short: 'Quiz', title: 'Last Day & Quiz', icon: '🏆', kanji: '達人', stampTitle: 'Local Ready', stampColor: '#be123c', rot: '-5deg', image: 'images/stop7.jpg', hook: 'Tax-free refund & 4 checks', tagline: 'Ace the departure checklist & earn your final stamp!' }
+      ];
+
+      /* Guide 0: Before You Fly Data */
+      const BOOKING_DROPS = [
+        { window: '2–3 Mo', bucket: '2-3m', icon: '🎮', item: 'Nintendo Museum (Kyoto)', rule: '3-month advance lottery', tip: 'Apply early — zero walk-up tickets.' },
+        { window: '2–3 Mo', bucket: '2-3m', icon: '🏨', item: 'Peak Hotels (Sakura / Fall)', rule: 'Book 2–4 mo ahead', tip: 'Kyoto & Shinjuku spike fast.' },
+        { window: '2 Mo', bucket: '2-3m', icon: '🏰', item: 'Tokyo Disney Resort', rule: 'Daily at 2:00 PM JST', tip: 'Fantasy Springs & weekends go first.' },
+        { window: '2 Mo', bucket: '2-3m', icon: '🌳', item: 'Ghibli Park (Nagoya)', rule: '10th of month, 2:00 PM JST', tip: 'Premium pass sells out rapidly.' },
+        { window: '2 Mo', bucket: '2-3m', icon: '✨', item: 'teamLab Borderless', rule: '~1st of month, 2 mo ahead', tip: 'Dynamic pricing — mornings quieter.' },
+        { window: '1 Mo', bucket: '1m', icon: '🎬', item: 'Ghibli Museum (Mitaka)', rule: '10th of month, 10:00 AM JST', tip: 'Gone in minutes! Backup: JTB tour.' },
+        { window: '1 Mo', bucket: '1m', icon: '⚡', item: 'Pokémon Café (Tokyo/Osaka)', rule: '1st of month, 6:00 PM JST', tip: 'No resale or walk-ins (shop is open).' },
+        { window: '1 Mo', bucket: '1m', icon: '🥋', item: 'Grand Sumo Tournaments', rule: 'Set Saturday ~1 mo out', tip: 'Jan, May & Sep in Tokyo sell out fast.' },
+        { window: '1 Mo', bucket: '1m', icon: '🚄', item: 'Peak Shinkansen + Big Bags', rule: '1 mo before departure', tip: 'SmartEX: Golden Week & New Year.' },
+        { window: '2 Wk', bucket: '2w', icon: '🌇', item: 'Shibuya Sky (Sunset Slot)', rule: 'Rolling 14 days ahead', tip: 'Book right when midnight JST drops.' },
+        { window: '2 Wk', bucket: '2w', icon: '🌊', item: 'teamLab Planets / Biovortex', rule: '1–3 wk ahead (weekends)', tip: 'Kyoto Biovortex opened Autumn 2025.' },
+        { window: '2 Wk', bucket: '2w', icon: '🎢', item: 'USJ Express Passes', rule: 'Book ASAP once dates set', tip: 'Guarantees Super Nintendo World entry.' }
+      ];
+
+      const MED_CHECKS = [
+        { id: 'adderall', label: 'Adderall', badge: '🚫 STRICTLY BANNED', tone: 'var(--error)', headline: 'Zero permit exists — DO NOT bring.', detail: 'Contains amphetamine, illegal in Japan even with a valid prescription. Risk of border arrest & detention — ask your doctor for legal alternatives well ahead.' },
+        { id: 'vyvanse', label: 'Vyvanse', badge: '⚠️ ADVANCE PERMIT', tone: 'var(--warning)', headline: 'Requires prior government approval.', detail: 'Apply weeks before flying via Japan’s Narcotics Control Department (MHLW). Never pack without written approval and original prescription bottle.' },
+        { id: 'sudafed', label: 'Sudafed', badge: '🚫 BANNED (>10%)', tone: 'var(--error)', headline: 'Pseudoephedrine cold meds restricted.', detail: 'Sudafed & Vicks inhalers with >10% pseudoephedrine or stimulant decongestants are illegal in Japan and can be seized at customs.' },
+        { id: 'codeine', label: 'Codeine', badge: '⚠️ NARCOTIC PERMIT', tone: 'var(--warning)', headline: 'Controlled even if OTC at home.', detail: 'Painkillers & cough syrups containing codeine require advance narcotic import permission. Swap to plain acetaminophen/ibuprofen instead.' },
+        { id: 'otc', label: 'Tylenol / Advil', badge: '✅ OK (≤2 Months)', tone: 'var(--success)', headline: 'Safe for personal travel supply.', detail: 'Standard OTC Tylenol, Advil, Benadryl, and Pepto-Bismol are allowed up to a 2-month supply. Keep everything in original labeled packaging.' },
+        { id: 'rx', label: '>1-Mo Rx', badge: '📋 YAKKAN SHOUMEI', tone: 'var(--accent)', headline: 'Free online import certificate.', detail: 'Bringing more than a 30-day supply of regular non-controlled prescription meds requires a free Yakkan Shoumei confirmation before arrival.' }
+      ];
+
+      const PREFLIGHT_ITEMS = [
+        { id: 'vjw', icon: '📲', title: 'Visit Japan Web', note: 'Free web QR — screenshot it offline' },
+        { id: 'nerv', icon: '🚨', title: 'NERV App', note: 'Real-time English earthquake alerts' },
+        { id: 'ecbo', icon: '🧳', title: 'Ecbo Cloak', note: 'Book café/shop bag storage vs full lockers' },
+        { id: 'go', icon: '🚕', title: 'GO Taxi App', note: 'Verify SMS / passport BEFORE landing' },
+        { id: 'lens', icon: '🌐', title: 'Google Lens & DeepL', note: 'Instant camera menu & kanji translation' },
+        { id: 'suica', icon: '💳', title: 'Apple Wallet Suica + PIN', note: 'Know your card PIN for ¥10k+ taps' }
+      ];
+
+      /* Visual Japanese Coin & Bill Decoder (Stop 3) */
+      const COIN_GUIDE = [
+        { id: '1', label: '¥1', kind: 'coin', fill: '#e2e8f0', ring: '#94a3b8', text: '#334155', hole: false, name: '1 Yen · Aluminum', tip: 'Feather-light silver — practically floats on water! Good for exact tax totals.' },
+        { id: '5', label: '¥5', kind: 'coin', fill: '#eab308', ring: '#a16207', text: '#713f12', hole: true, name: '5 Yen · Brass (Hole)', tip: 'Has a center hole & kanji only (五円 = "go-en" / good luck). Classic shrine offering coin!' },
+        { id: '10', label: '¥10', kind: 'coin', fill: '#b45309', ring: '#78350f', text: '#fff7ed', hole: false, name: '10 Yen · Bronze', tip: 'Coppery brown — easiest coin to spot quickly. Features Byodoin Temple.' },
+        { id: '50', label: '¥50', kind: 'coin', fill: '#cbd5e1', ring: '#64748b', text: '#0f172a', hole: true, name: '50 Yen · Silver (Hole)', tip: 'Small silver coin with a center hole. Watch out — smaller than ¥100!' },
+        { id: '100', label: '¥100', kind: 'coin', fill: '#f1f5f9', ring: '#64748b', text: '#0f172a', hole: false, name: '100 Yen · Silver', tip: 'Workhorse coin! Coin lockers, gachapon & vending machines love these.' },
+        { id: '500', label: '¥500', kind: 'coin', fill: '#fde047', ring: '#ca8a04', text: '#713f12', hole: false, name: '500 Yen · Bicolor', tip: 'Heavy gold/silver coin (~$3.20!). Don’t confuse it with spare small change.' },
+        { id: '1k', label: '¥1k', kind: 'bill', fill: '#dbeafe', ring: '#2563eb', text: '#1e3a8a', hole: false, name: '1,000 Yen · Blue Note', tip: 'Best bill for ramen ticket machines & taxis (many machines reject ¥5k/¥10k!).' },
+        { id: '5k', label: '¥5k', kind: 'bill', fill: '#f3e8ff', ring: '#7e22ce', text: '#581c87', hole: false, name: '5,000 Yen · Purple Note', tip: 'New 2024 redesign features Umeko Tsuda. Break at konbinis for smaller notes.' },
+        { id: '10k', label: '¥10k', kind: 'bill', fill: '#fef3c7', ring: '#b45309', text: '#78350f', hole: false, name: '10,000 Yen · Gold/Brown', tip: 'Largest note (~$64). Pay at konbini or card-tap (know your PIN for ¥10k+!).' }
+      ];
+
+      /* High-Contrast Dietary & Allergy Show-Staff Cards */
+      const DIETARY_CARDS = [
+        { id: 'veg', icon: '🌱', title: 'Vegetarian (No Dashi)', jp: '私はベジタリアンです。肉・魚・だし（魚介スープ）は食べられません。', romaji: 'Watashi wa bejitarian desu. Niku, sakana, dashi wa taberaremasen.', en: 'I am vegetarian. I cannot eat meat, fish, or fish broth (dashi).' },
+        { id: 'pork', icon: '🐷', title: 'No Pork', jp: '豚肉と豚エキスは食べられません。', romaji: 'Butaniku to buta-ekisu wa taberaremasen.', en: 'I cannot eat pork or pork extract/broth.' },
+        { id: 'nut', icon: '🥜', title: 'Nut Allergy', jp: 'ナッツアレルギーがあります。入っていますか？', romaji: 'Nattsu arerugī ga arimasu. Haitte imasu ka?', en: 'I have a nut allergy. Does this contain nuts?' },
+        { id: 'gf', icon: '🌾', title: 'Gluten-Free', jp: '小麦（グルテン）アレルギーがあります。', romaji: 'Komugi (guruten) arerugī ga arimasu.', en: 'I have a wheat (gluten) allergy.' }
+      ];
+
+      const MUST_HAVE_APPS = [
+        { icon: '📲', name: 'Visit Japan Web', desc: 'Free arrival + tax-free QR', ok: true },
+        { icon: '🚨', name: 'NERV', desc: 'English quake alerts', ok: true },
+        { icon: '🧳', name: 'Ecbo Cloak', desc: 'Reserve café bag storage', ok: true },
+        { icon: '🚕', name: 'GO Taxi', desc: 'Verify SMS pre-flight', ok: true },
+        { icon: '🌐', name: 'Google Lens', desc: 'Live kanji menu scan', ok: true },
+        { icon: '🚫', name: 'Skip PayPay', desc: 'JP phone/bank only', ok: false }
       ];
 
       const AIRPORT_DATA = {
@@ -495,14 +562,15 @@
 
       const FLIP_CARDS = {
         stop1: [
-          { id: 's1-vjw', icon: '📲', front: 'VJW: Free, No App!', back: 'Visit Japan Web is a FREE website (paid sites are scams). One QR covers immigration + customs — screenshot on your phone!' },
-          { id: 's1-ic', icon: '📱', front: 'iPhone vs. Android IC', back: 'iPhones add Suica/PASMO straight in Apple Wallet. Foreign Androids grab 28-day Welcome Suica or TOURIST PASMO at the airport.' },
-          { id: 's1-atm', icon: '🏧', front: 'ATMs + Mastercard', back: 'Use 7-Bank (7-Eleven) or Japan Post ATMs and pick JPY. Pack a Mastercard backup — some Japanese sites reject foreign Visa.' }
+          { id: 's1-vjw', icon: '📲', front: 'VJW: Free, No App!', back: 'Visit Japan Web is a FREE website (paid sites are scams). One QR covers immigration + customs — screenshot it offline!' },
+          { id: 's1-ic', icon: '📱', front: 'Suica & Tap-to-Ride', back: 'iPhone Welcome Suica Mobile lasts 180 days (Galaxy H1 2027). Mar 2026: credit tap works on 11 Tokyo lines — NOT JR East (Yamanote/N’EX)!' },
+          { id: 's1-atm', icon: '🏧', front: 'ATMs, Cashless & PIN', back: '43%+ cashless now! Still pull ¥10k at 7-Bank/JP Post (pick JPY). Know your card PIN for ¥10k+ taps & pack Mastercard backup.' },
+          { id: 's1-pow', icon: '🔋', front: 'Apr 2026 Power Banks', back: 'MLIT rule: max 2 power banks (≤160Wh) carry-on ONLY. NO in-flight charging or use — keep in sight under your seat.' }
         ],
         stop2: [
           { id: 's2-tak', icon: '🐈‍⬛', front: 'Takkyubin Forwarding', back: 'Ship suitcases hotel-to-hotel overnight (~¥2k–¥3k). Send airport bags 2 days before flying!' },
           { id: 's2-pil', icon: '🧭', front: 'Pillar Pause + Yellow Tiles', back: 'Overwhelmed in Shinjuku? Step beside a pillar to check Google Maps. Never stand on yellow tactile paving blocks.' },
-          { id: 's2-gate', icon: '🟠', front: 'Orange Gates & Lockers', back: 'Tap IC at orange gates when switching rail companies. Carry ¥100 coins or IC balance for station coin lockers.' },
+          { id: 's2-gate', icon: '🟠', front: 'Orange Gates & Ecbo', back: 'Tap IC at orange gates when switching rail companies. Coin lockers full? Reserve café/shop storage via Ecbo Cloak (¥500–¥800).' },
           { id: 's2-hol', icon: '🗓️', front: 'Peak Holidays & GO Taxi', back: 'Nozomi goes all-reserved during Golden Week & New Year (Dec 25–Jan 5). Use GO Taxi for awkward Kyoto cross-town hops.' }
         ],
         stop3: [
@@ -513,9 +581,9 @@
         ],
         stop4: [
           { id: 's4-tkt', icon: '🎟️', front: 'Ticket Machine & Call Btn', back: 'Cash in first (¥1k notes/coins), top-left = signature bowl. Sit-down booths use table call buttons (呼び出し) + free water!' },
-          { id: 's4-lunch', icon: '🍱', front: 'Lunch Sets & Depachika', back: 'Top sushi/tempura spots cost ~1/3 of dinner at lunch (¥1k–¥2.5k). Basement food halls slash bentos 30–50% before close.' },
+          { id: 's4-lunch', icon: '🍱', front: 'Lunch Sets & TableCheck', back: 'Top sushi/tempura costs ~1/3 of dinner at lunch (¥1k–¥2.5k). Reserve popular spots in English on TableCheck!' },
           { id: 's4-oto', icon: '🥢', front: 'Otoshi & Chopsticks', back: 'Izakaya seat appetizer (~¥300–¥500) is normal! Never stick chopsticks upright in rice or pass food tip-to-tip.' },
-          { id: 's4-veg', icon: '🥗', front: 'Allergy & Dashi Alert', back: 'Clear broths & sauces often hide fish stock (dashi). Show a Japanese allergy/veg card and check HappyCow!' }
+          { id: 's4-veg', icon: '🥗', front: 'Allergy & Dashi Alert', back: 'Clear broths & sauces often hide fish stock (dashi). Tap “Show Allergy / Veg Cards” below to flash clear Japanese!' }
         ],
         stop5: [
           { id: 's5-gion', icon: '📸', front: 'Gion ¥10k Fine', back: 'Main Hanamikoji St is open — private side alleys & unconsented geiko photos carry a ¥10,000 fine.' },
@@ -601,7 +669,8 @@
         { name: 'JNTO Official', domain: 'japan.travel', badge: 'Jul 2026', takeaways: ['Nov 1, 2026: Tax-Free shifted to airport refund.', 'No sealed consumable bags required anymore.', 'Scan passport BEFORE checking bags (Green/Red).'] },
         { name: 'Never Ending Voyage', domain: 'neverendingvoyage.com', badge: 'Dec 2026', takeaways: ['Pre-register Visit Japan Web (JESTA ~2028+).', 'Pack a Mastercard backup alongside Visa.', 'Activate an eSIM & buy medical insurance.'] },
         { name: 'The Japan Pro', domain: 'thejapanpro.com', badge: 'Nov 2026', takeaways: ['Regular Suica/PASMO + TOURIST PASMO (May 2026).', 'JR Pass ¥50k vs Tokyo–Osaka Nozomi RT ¥29,440.', '¥3k departure tax; Kyoto hotel tax ¥200–¥10k.'] },
-        { name: 'Migaku + Konbini Guides', domain: 'migaku.com · watabi.org', badge: '2026', takeaways: ['Gion ¥10k fine, Mt. Fuji permits & Tabelog 3.5+ elite rule.', 'Big 3 konbini hacks: smoothies, Famichiki & 9 PM stickers.', 'Shrine vs. temple bowing, yukata left-over-right & Last Day flow.'] }
+        { name: 'Migaku + Konbini Guides', domain: 'migaku.com · watabi.org', badge: '2026', takeaways: ['Gion ¥10k fine, Mt. Fuji permits & Tabelog 3.5+ elite rule.', 'Big 3 konbini hacks: smoothies, Famichiki & 9 PM stickers.', 'Shrine vs. temple bowing, yukata left-over-right & Last Day flow.'] },
+        { name: 'Aviation, Meds & Dual Pricing', domain: 'japan.travel · selfguidejapan.com · my-senpai.com', badge: '2026', takeaways: ['Apr 24, 2026: Max 2 power banks (≤160Wh), NO in-flight use.', 'Adderall strictly banned; Sudafed/Vyvanse/codeine restricted.', 'Himeji dual pricing ¥2.5k, Tap-to-Ride (11 lines) & skip PayPay.'] }
       ];
 
       const FIXED_COSTS_2026 = [
@@ -609,9 +678,13 @@
         { item: 'Kyoto Hotel Tax', cost: '¥200–¥10,000 / night', note: 'Mar 2026' },
         { item: '7-Day JR Pass', cost: '¥50,000 online', note: 'Nozomi extra' },
         { item: 'Tokyo–Osaka Nozomi RT', cost: '¥29,440 reserved', note: 'Beats JR Pass' },
-        { item: 'Welcome Suica / T-PASMO', cost: '¥1k–¥10k (28 days)', note: 'No deposit' },
-        { item: 'Oversized Bag (>160cm)', cost: '¥0 res · ¥1,000 fine', note: 'Shinkansen' },
-        { item: 'Japan Post ATM', cost: 'Up to ¥220', note: 'Choose JPY' },
+        { item: 'Welcome Suica / T-PASMO', cost: '¥1k–¥10k (28d / 180d iOS)', note: 'Galaxy H1 2027' },
+        { item: 'Tokyo Tap-to-Ride', cost: '11 lines (No JR East)', note: 'Mar 25, 2026' },
+        { item: 'Oversized Bag (>160cm)', cost: '¥0 res · ¥1,000 fine', note: 'Deck ≤160cm free' },
+        { item: 'Ecbo Cloak Storage', cost: '¥500–¥800 / day', note: 'Locker backup' },
+        { item: 'Power Banks (Flights)', cost: 'Max 2 (≤160Wh) · No use', note: 'Apr 24, 2026 MLIT' },
+        { item: 'Dual Pricing (Himeji)', cost: '¥2,500 (vs ¥1k local)', note: '2026 non-resident' },
+        { item: 'Japan Post ATM', cost: 'Up to ¥220', note: 'Choose JPY · PIN' },
         { item: 'Tipping', cost: '¥0', note: 'Never tip' }
       ];
 
@@ -644,18 +717,23 @@
       function defaultState() {
         return {
           view: 'home',
-          currentStop: 1,
+          currentStop: 0,
           stamps: {},
           flipped: {},
+          bookingFilter: 'all',
+          medPick: 'adderall',
+          preflightChecks: {},
           airport: 'haneda',
           jrRoute: 'classic',
           arrivalPick: null,
           escalatorCity: 'tokyo',
           fujiDir: 'toKyoto',
+          bagSizeCm: 155,
           flippedCityOnce: false,
           trainAnswers: {},
           konbiniChain: 'seven',
           onigiriFilling: 'tuna',
+          selectedCoin: '5',
           vendMode: 'hot',
           onigiriStep: 0,
           onigiriWarning: '',
@@ -675,25 +753,35 @@
         };
       }
 
+      function validStopId(val) {
+        const n = Number(val);
+        return STOPS.some(function (s) { return s.id === n; }) ? n : 0;
+      }
+
       function loadState() {
         const base = defaultState();
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('touchdown_japan_state_v3') || localStorage.getItem('touchdown_japan_state_v2');
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('touchdown_japan_state_v4') || localStorage.getItem('touchdown_japan_state_v3') || localStorage.getItem('touchdown_japan_state_v2');
           if (!raw) return base;
           const saved = JSON.parse(raw);
           return Object.assign(base, {
             view: saved.view === 'stop' ? 'stop' : 'home',
-            currentStop: Number(saved.currentStop) >= 1 && Number(saved.currentStop) <= 7 ? Number(saved.currentStop) : 1,
+            currentStop: saved.currentStop !== undefined ? validStopId(saved.currentStop) : 0,
             stamps: saved.stamps && typeof saved.stamps === 'object' ? saved.stamps : {},
+            bookingFilter: ['all', '2-3m', '1m', '2w'].indexOf(saved.bookingFilter) !== -1 ? saved.bookingFilter : 'all',
+            medPick: MED_CHECKS.some(function (m) { return m.id === saved.medPick; }) ? saved.medPick : 'adderall',
+            preflightChecks: saved.preflightChecks && typeof saved.preflightChecks === 'object' ? saved.preflightChecks : {},
             airport: saved.airport === 'narita' ? 'narita' : 'haneda',
             jrRoute: saved.jrRoute === 'grand' ? 'grand' : 'classic',
             arrivalPick: saved.arrivalPick || null,
             escalatorCity: saved.escalatorCity === 'osaka' ? 'osaka' : 'tokyo',
             fujiDir: saved.fujiDir === 'toTokyo' ? 'toTokyo' : 'toKyoto',
+            bagSizeCm: Number(saved.bagSizeCm) >= 90 && Number(saved.bagSizeCm) <= 270 ? Number(saved.bagSizeCm) : 155,
             flippedCityOnce: Boolean(saved.flippedCityOnce),
             trainAnswers: saved.trainAnswers && typeof saved.trainAnswers === 'object' ? saved.trainAnswers : {},
             konbiniChain: KONBINI_CHAINS[saved.konbiniChain] ? saved.konbiniChain : 'seven',
             onigiriFilling: ONIGIRI_FILLINGS.some(function (f) { return f.id === saved.onigiriFilling; }) ? saved.onigiriFilling : 'tuna',
+            selectedCoin: COIN_GUIDE.some(function (c) { return c.id === saved.selectedCoin; }) ? saved.selectedCoin : '5',
             onigiriStep: Number(saved.onigiriStep) || 0,
             tipPct: Number(saved.tipPct) || 0,
             tipTestedNonZero: Boolean(saved.tipTestedNonZero),
@@ -717,15 +805,20 @@
             view: state.view,
             currentStop: state.currentStop,
             stamps: state.stamps,
+            bookingFilter: state.bookingFilter,
+            medPick: state.medPick,
+            preflightChecks: state.preflightChecks,
             airport: state.airport,
             jrRoute: state.jrRoute,
             arrivalPick: state.arrivalPick,
             escalatorCity: state.escalatorCity,
             fujiDir: state.fujiDir,
+            bagSizeCm: state.bagSizeCm,
             flippedCityOnce: state.flippedCityOnce,
             trainAnswers: state.trainAnswers,
             konbiniChain: state.konbiniChain,
             onigiriFilling: state.onigiriFilling,
+            selectedCoin: state.selectedCoin,
             onigiriStep: state.onigiriStep,
             tipPct: state.tipPct,
             tipTestedNonZero: state.tipTestedNonZero,
@@ -771,7 +864,7 @@
         renderExploreDock();
         spawnSakuraBurst();
         const stop = STOPS.find(function (s) { return s.id === stopId; });
-        if (stop) showToast(stop.icon + ' ' + stop.stampTitle + ' Stamp!', stop.kanji + ' · ' + stampCount() + '/7 collected');
+        if (stop) showToast(stop.icon + ' ' + stop.stampTitle + ' Stamp!', stop.kanji + ' · ' + stampCount() + '/' + STOPS.length + ' collected');
         return true;
       }
 
@@ -789,7 +882,7 @@
       }
 
       function updateHeaderCounts() {
-        document.getElementById('headerStampCount').textContent = stampCount() + '/7';
+        document.getElementById('headerStampCount').textContent = stampCount() + '/' + STOPS.length;
       }
 
       function goHome() {
@@ -801,9 +894,9 @@
       }
 
       function goToStop(id) {
-        const clamped = Math.max(1, Math.min(7, Number(id) || 1));
+        const nextId = validStopId(id);
         state.view = 'stop';
-        state.currentStop = clamped;
+        state.currentStop = nextId;
         saveState();
         renderChrome();
         renderApp();
@@ -842,7 +935,7 @@
               ? 'bg-[var(--card)] text-[var(--foreground)] border-[var(--success)] hover:border-[var(--primary)]'
               : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--foreground)]';
           return (
-            '<button type="button" data-nav-tab="' + stop.id + '" aria-current="' + (isActive ? 'page' : 'false') + '" class="flex items-center justify-center gap-1 px-1.5 py-1.5 sm:px-3 rounded-xl sm:rounded-full border text-xs font-bold transition whitespace-nowrap ' + cls + '">' +
+            '<button type="button" data-nav-tab="' + stop.id + '" aria-current="' + (isActive ? 'page' : 'false') + '" class="flex items-center justify-center gap-1 px-1.5 py-1.5 sm:px-2.5 rounded-xl sm:rounded-full border text-xs font-bold transition whitespace-nowrap ' + cls + '">' +
               '<span aria-hidden="true">' + stop.icon + '</span>' +
               '<span>' + escapeHtml(stop.short) + '</span>' +
               (isDone ? '<span class="hidden sm:inline" aria-label="stamped">' + (isActive ? '✓' : '💮') + '</span>' : '') +
@@ -851,7 +944,7 @@
         }).join('');
 
         bar.innerHTML = allTab + topicTabs;
-        document.getElementById('journeyProgressBar').style.width = Math.round((stampCount() / 7) * 100) + '%';
+        document.getElementById('journeyProgressBar').style.width = Math.round((stampCount() / STOPS.length) * 100) + '%';
 
         bar.querySelectorAll('[data-nav-all]').forEach(function (btn) {
           btn.addEventListener('click', goHome);
@@ -868,9 +961,9 @@
         dock.innerHTML =
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
             '<h3 class="text-sm font-extrabold text-[var(--foreground)]">Explore Another Guide</h3>' +
-            '<button type="button" data-dock-all="1" class="px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] transition">🗺️ All Guides · ' + stampCount() + '/7 Stamps</button>' +
+            '<button type="button" data-dock-all="1" class="px-3 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] transition">🗺️ All Guides · ' + stampCount() + '/' + STOPS.length + ' Stamps</button>' +
           '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">' +
+          '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">' +
             others.map(function (s) {
               const done = Boolean(state.stamps[s.id]);
               return (
@@ -1000,13 +1093,14 @@
               '<div class="absolute inset-0 hero-scrim"></div>' +
               '<div class="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2">' +
                 '<span class="px-3 py-1 rounded-full bg-[#c8372d] text-white text-xs font-extrabold shadow">ようこそ · 2026–27</span>' +
-                '<span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur text-white text-xs font-bold font-mono">' + earnedCount + '/7 Stamps</span>' +
+                '<span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur text-white text-xs font-bold font-mono">' + earnedCount + '/' + STOPS.length + ' Stamps</span>' +
               '</div>' +
               '<div class="absolute bottom-4 left-4 right-4 sm:bottom-7 sm:left-7 text-white space-y-2 max-w-xl">' +
                 '<h1 class="text-2xl sm:text-4xl font-black tracking-tight drop-shadow leading-tight">Touchdown Japan</h1>' +
-                '<p class="text-xs sm:text-base text-white/90 font-medium drop-shadow">Jump into any guide below — trains, konbinis, ramen, shrines, onsen &amp; 2026 rules, in any order.</p>' +
+                '<p class="text-xs sm:text-base text-white/90 font-medium drop-shadow">Jump into any guide — pre-trip prep, trains, konbinis, ramen, shrines, onsen &amp; 2026 rules.</p>' +
                 '<div class="flex flex-wrap gap-2 pt-1">' +
-                  '<button type="button" data-home-stop="3" class="px-3.5 py-2 rounded-full bg-[#c8372d] hover:bg-[#b91c1c] text-white text-xs sm:text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5">🏪 Konbini</button>' +
+                  '<button type="button" data-home-stop="0" class="px-3.5 py-2 rounded-full bg-[#c8372d] hover:bg-[#b91c1c] text-white text-xs sm:text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5">🧳 Pre-Trip</button>' +
+                  '<button type="button" data-home-stop="3" class="px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5">🏪 Konbini</button>' +
                   '<button type="button" data-home-stop="2" class="px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5">🚆 Trains</button>' +
                   '<button type="button" data-home-stop="4" class="px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg transition transform hover:-translate-y-0.5">🍜 Ramen</button>' +
                 '</div>' +
@@ -1015,10 +1109,114 @@
 
             '<div class="space-y-3">' +
               '<div class="flex items-center justify-between gap-2 px-1">' +
-                '<h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)]">All Guides</h2>' +
+                '<h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)]">All 8 Guides</h2>' +
                 '<span class="text-xs font-semibold text-[var(--muted-foreground)]">Click any guide in any order</span>' +
               '</div>' +
-              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">' + cards + '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">' + cards + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ---------------- STOP 0: BEFORE YOU FLY ---------------- */
+      function renderStop0() {
+        const stop = STOPS[0];
+        const filter = state.bookingFilter || 'all';
+        const filteredDrops = filter === 'all' ? BOOKING_DROPS : BOOKING_DROPS.filter(function (d) { return d.bucket === filter; });
+        const activeMed = MED_CHECKS.find(function (m) { return m.id === state.medPick; }) || MED_CHECKS[0];
+        const checkedCount = PREFLIGHT_ITEMS.filter(function (i) { return Boolean(state.preflightChecks[i.id]); }).length;
+
+        return (
+          '<div class="space-y-4">' +
+            renderStopBanner(stop) +
+            renderStatPills([
+              { icon: '🚫', text: 'Adderall = Banned' },
+              { icon: '🔋', text: 'Max 2 Power Banks (≤160Wh)' },
+              { icon: '⏰', text: 'Ticket Drops = JST Time' },
+              { icon: '❌', text: 'Skip PayPay (JP Bank Only)' }
+            ]) +
+
+            '<!-- Interactive Booking Drop Timeline -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-3 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">📅 Sell-Out Booking Timeline</h2>' +
+                  '<p class="text-xs text-[var(--muted-foreground)]">Convert release times to your home time zone before alarms go off (JST = UTC+9).</p>' +
+                '</div>' +
+                '<div class="inline-flex flex-wrap p-1 rounded-xl bg-[var(--content)] border border-[var(--border)] gap-0.5">' +
+                  [['all', 'All'], ['2-3m', '2–3 Mo'], ['1m', '1 Mo'], ['2w', '2 Wk']].map(function (f) {
+                    const active = filter === f[0];
+                    return '<button type="button" data-book-filter="' + f[0] + '" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ' + (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]') + '">' + f[1] + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">' +
+                filteredDrops.map(function (d) {
+                  return (
+                    '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 flex items-start gap-2.5">' +
+                      '<span class="text-xl shrink-0 leading-none mt-0.5">' + d.icon + '</span>' +
+                      '<div class="min-w-0 space-y-0.5">' +
+                        '<div class="flex flex-wrap items-center gap-1.5">' +
+                          '<span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-mono font-extrabold leading-none">' + escapeHtml(d.window) + '</span>' +
+                          '<p class="text-xs font-extrabold text-[var(--foreground)]">' + escapeHtml(d.item) + '</p>' +
+                        '</div>' +
+                        '<p class="text-xs font-bold text-[var(--primary)]">' + escapeHtml(d.rule) + '</p>' +
+                        '<p class="text-xs text-[var(--muted-foreground)] leading-snug">' + escapeHtml(d.tip) + '</p>' +
+                      '</div>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Interactive Banned Meds Quick-Check -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-3 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">💊 Medication Import Quick-Check</h2>' +
+                '<span class="text-xs font-bold text-[var(--error)]">Check before packing!</span>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-2">' +
+                MED_CHECKS.map(function (m) {
+                  const active = m.id === activeMed.id;
+                  return '<button type="button" data-med-pick="' + m.id + '" class="px-3 py-1.5 rounded-full border-2 text-xs font-extrabold transition ' + (active ? 'text-white shadow-sm' : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]') + '" ' + (active ? 'style="background:' + m.tone + '; border-color:' + m.tone + ';"' : '') + '>' + escapeHtml(m.label) + '</button>';
+                }).join('') +
+              '</div>' +
+              '<div class="rounded-2xl bg-[var(--content)] border-l-4 p-3.5 space-y-1 transition-all" style="border-color:' + activeMed.tone + ';">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<span class="px-2 py-0.5 rounded-full text-xs font-extrabold text-white" style="background:' + activeMed.tone + ';">' + escapeHtml(activeMed.badge) + '</span>' +
+                  '<p class="text-sm font-extrabold text-[var(--foreground)]">' + escapeHtml(activeMed.headline) + '</p>' +
+                '</div>' +
+                '<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">' + escapeHtml(activeMed.detail) + '</p>' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Interactive Pre-Flight App & Gear Checklist (Unlocks Stamp 0) -->' +
+            '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-3 shadow-sm">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<h3 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🎯 Pre-Flight App Checklist</h3>' +
+                  '<p class="text-xs text-[var(--muted-foreground)]">Check off at least 4 essentials before your flight to unlock your stamp.</p>' +
+                '</div>' +
+                '<span class="px-2.5 py-0.5 rounded-full bg-[var(--content)] border text-xs font-bold font-mono ' + (checkedCount >= 4 ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--primary)]') + '">' + checkedCount + '/6 · ' + (state.stamps[0] ? '✓ Stamped' : 'Need 4') + '</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">' +
+                PREFLIGHT_ITEMS.map(function (item) {
+                  const done = Boolean(state.preflightChecks[item.id]);
+                  return (
+                    '<button type="button" data-preflight="' + item.id + '" aria-pressed="' + (done ? 'true' : 'false') + '" class="p-3 rounded-xl border-2 text-left flex items-start gap-2.5 transition ' + (done ? 'border-[var(--success)] bg-[var(--content)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]') + '">' +
+                      '<span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ' + (done ? 'bg-[var(--success)] text-white' : 'border-2 border-[var(--border)] text-transparent') + '">✓</span>' +
+                      '<span class="min-w-0">' +
+                        '<span class="block text-xs font-extrabold text-[var(--foreground)]">' + item.icon + ' ' + escapeHtml(item.title) + '</span>' +
+                        '<span class="block text-xs text-[var(--muted-foreground)]">' + escapeHtml(item.note) + '</span>' +
+                      '</span>' +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>' +
+              '<div class="rounded-xl bg-[var(--content)] border border-[var(--error)]/50 px-3 py-2 text-xs font-bold text-[var(--foreground)] flex items-center gap-2">' +
+                '<span class="text-base shrink-0">🚫</span>' +
+                '<span>Skip <strong>PayPay</strong> — requires a Japanese phone number &amp; local bank account (tourists cannot register).</span>' +
+              '</div>' +
             '</div>' +
           '</div>'
         );
@@ -1026,7 +1224,7 @@
 
       /* ---------------- STOP 1: AIRPORT ---------------- */
       function renderStop1() {
-        const stop = STOPS[0];
+        const stop = STOPS[1];
         const info = AIRPORT_DATA[state.airport];
         const jr = JR_ROUTES[state.jrRoute];
         const chosenOpt = ARRIVAL_SCENARIO.options.find(function (o) { return o.id === state.arrivalPick; });
@@ -1107,10 +1305,37 @@
       }
 
       /* ---------------- STOP 2: TRAINS & LUGGAGE ---------------- */
+      function getBagVerdict(cm) {
+        if (cm <= 160) {
+          return {
+            badge: '✅ FREE — No Res',
+            tone: 'var(--success)',
+            title: 'Free Overhead & Deck Racks',
+            detail: 'Jul 2025 trial: Tokaido/Sanyo cars 3, 5, 7, 9, 13 & 15 offer no-res deck storage for ≤160 cm!'
+          };
+        }
+        if (cm <= 250) {
+          return {
+            badge: '⚠️ RESERVE (¥0)',
+            tone: 'var(--warning)',
+            title: 'Reserve Back-Row Oversized Seat',
+            detail: 'Costs ¥0 extra on SmartEX (normal fare). Boarding unreserved triggers a ¥1,000 fine!'
+          };
+        }
+        return {
+          badge: '🚫 SHIP AHEAD',
+          tone: 'var(--error)',
+          title: 'Too Large for Shinkansen',
+          detail: 'Over 250 cm is not allowed onboard — ship overnight via Yamato Takkyubin (~¥2k–¥3k).'
+        };
+      }
+
       function renderStop2() {
-        const stop = STOPS[1];
+        const stop = STOPS[2];
         const isTokyo = state.escalatorCity === 'tokyo';
         const toKyoto = state.fujiDir === 'toKyoto';
+        const bagCm = Number(state.bagSizeCm) || 155;
+        const bagInfo = getBagVerdict(bagCm);
         const correctCount = TRAIN_SCENARIOS.filter(function (sc) {
           const i = state.trainAnswers[sc.id];
           return typeof i === 'number' && sc.options[i] && sc.options[i].correct;
@@ -1180,13 +1405,39 @@
                   '<p class="text-xs font-semibold text-[var(--muted-foreground)]">' + (toKyoto ? 'Tokyo → Kyoto: <strong>Seat E</strong> (right window side).' : 'Kyoto → Tokyo: <strong>Seat E</strong> (left window side).') + ' SmartEX links directly to Suica!</p>' +
                 '</div>' +
 
-                '<!-- 3-Tier Shinkansen Bag Gauge -->' +
-                '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5 shadow-sm text-xs">' +
-                  '<p class="font-extrabold text-[var(--foreground)]">🧳 Bag Size (L+W+H)</p>' +
-                  '<div class="p-2 rounded-lg bg-[var(--content)] border-l-4 border-[var(--success)] flex justify-between"><span class="font-bold">≤ 160 cm</span><span class="font-bold text-[var(--success)]">Free Overhead</span></div>' +
-                  '<div class="p-2 rounded-lg bg-[var(--content)] border-l-4 border-[var(--warning)] flex justify-between"><span class="font-bold">161–250 cm</span><span class="font-bold text-[var(--warning)]">Reserve (¥0)</span></div>' +
-                  '<div class="p-2 rounded-lg bg-[var(--content)] border-l-4 border-[var(--error)] flex justify-between"><span class="font-bold">&gt; 250 cm</span><span class="font-bold text-[var(--error)]">Ship Ahead</span></div>' +
+                '<!-- Interactive Suitcase Size Checker (L+W+H) -->' +
+                '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-2.5 shadow-sm text-xs">' +
+                  '<div class="flex items-center justify-between gap-2">' +
+                    '<p class="font-extrabold text-[var(--foreground)]">🧳 Suitcase Size Checker</p>' +
+                    '<span id="bagCmReadout" class="font-mono font-black text-sm text-[var(--primary)]">' + bagCm + ' cm</span>' +
+                  '</div>' +
+                  '<div class="grid grid-cols-4 gap-1">' +
+                    [[115, 'Carry-On'], [155, 'Medium'], [175, 'Large'], [260, 'Oversize']].map(function (p) {
+                      const active = bagCm === p[0];
+                      return '<button type="button" data-bag-preset="' + p[0] + '" class="py-1 px-1 rounded-lg border text-xs font-bold transition ' + (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' + p[1] + '</button>';
+                    }).join('') +
+                  '</div>' +
+                  '<input id="bagSlider" type="range" min="90" max="270" step="5" value="' + bagCm + '" class="w-full accent-[var(--primary)] cursor-pointer" aria-label="Suitcase total dimensions L plus W plus H in centimeters" />' +
+                  '<div id="bagVerdictBox" class="p-2.5 rounded-xl bg-[var(--content)] border-l-4 space-y-0.5 transition-all" style="border-color:' + bagInfo.tone + ';">' +
+                    '<div class="flex flex-wrap items-center justify-between gap-1">' +
+                      '<span id="bagVerdictTitle" class="font-extrabold text-[var(--foreground)]">' + escapeHtml(bagInfo.title) + '</span>' +
+                      '<span id="bagVerdictBadge" class="px-1.5 py-0.5 rounded text-white text-xs font-extrabold" style="background:' + bagInfo.tone + ';">' + escapeHtml(bagInfo.badge) + '</span>' +
+                    '</div>' +
+                    '<p id="bagVerdictDetail" class="text-[var(--muted-foreground)] leading-snug">' + escapeHtml(bagInfo.detail) + '</p>' +
+                  '</div>' +
                 '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Visual Taxi Quick-Rules Strip -->' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">' +
+              '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 flex items-center gap-3 shadow-sm">' +
+                '<span class="text-3xl shrink-0">🚪</span>' +
+                '<div><p class="font-extrabold text-[var(--foreground)]">Automatic Rear Taxi Door</p><p class="text-[var(--muted-foreground)]">Don’t pull or slam the rear left door — the driver opens &amp; closes it remotely!</p></div>' +
+              '</div>' +
+              '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--error)]/40 p-3.5 flex items-center gap-3 shadow-sm">' +
+                '<span class="px-2 py-1 rounded-lg bg-[#dc2626] text-white font-black text-sm shrink-0">空車</span>' +
+                '<div><p class="font-extrabold text-[var(--foreground)]">RED Sign = Vacant Taxi</p><p class="text-[var(--muted-foreground)]">Opposite of Western instinct! Green = occupied. Skip unlicensed white-plate rides.</p></div>' +
               '</div>' +
             '</div>' +
 
@@ -1226,7 +1477,7 @@
 
       /* ---------------- STOP 3: KONBINI (MAJOR UPGRADE!) ---------------- */
       function renderStop3() {
-        const stop = STOPS[2];
+        const stop = STOPS[3];
         const step = state.onigiriStep;
         const isHot = state.vendMode === 'hot';
         const chain = KONBINI_CHAINS[state.konbiniChain] || KONBINI_CHAINS.seven;
@@ -1310,9 +1561,38 @@
                       '<circle cx="46" cy="32" r="10" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>' +
                       '<text x="46" y="36" text-anchor="middle" fill="#78350f" font-size="12" font-weight="900">¥</text>' +
                     '</svg>' +
-                    '<p class="text-xs font-medium text-[var(--foreground)]">Place bills &amp; coins flat inside the blue tray — never straight into the clerk’s hand. Tap IC cards on the glowing reader!</p>' +
+                    '<p class="text-xs font-medium text-[var(--foreground)]">Place bills &amp; coins flat inside the blue tray — never straight into the clerk’s hand. Card tap works at chains (know PIN for ¥10k+)!</p>' +
                   '</div>' +
                 '</div>' +
+
+                '<!-- Interactive Visual Coin & Bill Decoder -->' +
+                (function () {
+                  const selCoin = COIN_GUIDE.find(function (c) { return c.id === state.selectedCoin; }) || COIN_GUIDE[1];
+                  return (
+                    '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-2.5 shadow-sm">' +
+                      '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                        '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">🪙 Yen Coin &amp; Bill Decoder</h2>' +
+                        '<span class="text-xs font-bold text-[var(--muted-foreground)]">Tap any coin/bill</span>' +
+                      '</div>' +
+                      '<div class="flex flex-wrap items-center gap-1.5">' +
+                        COIN_GUIDE.map(function (c) {
+                          const active = c.id === selCoin.id;
+                          const shape = c.kind === 'coin' ? 'w-10 h-10 rounded-full' : 'px-2.5 h-9 rounded-lg';
+                          return (
+                            '<button type="button" data-coin-pick="' + c.id + '" aria-pressed="' + (active ? 'true' : 'false') + '" class="relative flex items-center justify-center font-mono text-xs font-black border-2 transition ' + shape + ' ' + (active ? 'ring-2 ring-[var(--primary)] scale-105' : 'hover:scale-105 opacity-90 hover:opacity-100') + '" style="background:' + c.fill + '; border-color:' + c.ring + '; color:' + c.text + ';">' +
+                              (c.hole ? '<span class="absolute w-2.5 h-2.5 rounded-full border" style="background:var(--card); border-color:' + c.ring + '; top:3px; right:3px;" aria-hidden="true"></span>' : '') +
+                              '<span>' + escapeHtml(c.label) + '</span>' +
+                            '</button>'
+                          );
+                        }).join('') +
+                      '</div>' +
+                      '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5 text-xs">' +
+                        '<p class="font-extrabold text-[var(--foreground)]">' + escapeHtml(selCoin.name) + '</p>' +
+                        '<p class="text-[var(--muted-foreground)] leading-snug">' + escapeHtml(selCoin.tip) + '</p>' +
+                      '</div>' +
+                    '</div>'
+                  );
+                })() +
               '</div>' +
 
               '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] p-4 space-y-3 shadow-sm flex flex-col justify-between">' +
@@ -1356,7 +1636,7 @@
       }
 
       function renderStop4() {
-        const stop = STOPS[3];
+        const stop = STOPS[4];
         const tipAmount = Math.round(1200 * state.tipPct / 100);
         const total = 1200 + tipAmount;
         const react = getTipReaction(state.tipPct);
@@ -1365,17 +1645,20 @@
           '<div class="space-y-4">' +
             renderStopBanner(stop) +
 
-            '<!-- NEW: Tabelog Rating Scale Decoder -->' +
+            '<!-- Tabelog Rating Scale Decoder -->' +
             '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-2.5 shadow-sm">' +
               '<div class="flex flex-wrap items-center justify-between gap-2">' +
                 '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">⭐ Tabelog Rating Scale (Don’t Skip 3.5!)</h2>' +
-                '<span class="text-xs font-bold text-[var(--primary)]">Japan’s food bible</span>' +
+                '<span class="text-xs font-bold text-[var(--primary)]">Book top spots on TableCheck</span>' +
               '</div>' +
               '<div class="grid grid-cols-3 gap-2 text-center text-xs">' +
                 '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5"><p class="font-mono font-black text-base text-[var(--foreground)]">3.0</p><p class="font-bold text-[var(--muted-foreground)]">Solid Local Spot</p></div>' +
                 '<div class="rounded-xl bg-[var(--content)] border-2 border-[var(--warning)] p-2.5"><p class="font-mono font-black text-base text-[var(--warning)]">3.5+</p><p class="font-extrabold text-[var(--foreground)]">ELITE (Top ~3%!)</p></div>' +
                 '<div class="rounded-xl bg-[var(--content)] border-2 border-[var(--primary)] p-2.5"><p class="font-mono font-black text-base text-[var(--primary)]">4.0+</p><p class="font-extrabold text-[var(--foreground)]">Bucket-List Icon</p></div>' +
               '</div>' +
+              '<button type="button" id="openDietaryCardsBtn" class="w-full py-2.5 px-4 rounded-xl bg-[var(--content)] border-2 border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] text-xs font-extrabold text-[var(--foreground)] transition flex items-center justify-center gap-2">' +
+                '<span>🍽️ Show Allergy / Veg Cards (Full-Screen Japanese)</span>' +
+              '</button>' +
             '</div>' +
 
             renderFlipCards(FLIP_CARDS.stop4) +
@@ -1416,7 +1699,7 @@
 
       /* ---------------- STOP 5: STREETS, SHRINES & TEMPLES ---------------- */
       function renderStop5() {
-        const stop = STOPS[4];
+        const stop = STOPS[5];
         const sortedCount = Object.keys(state.trashSorted).length;
         const currentItem = TRASH_ITEMS.find(function (i) { return !state.trashSorted[i.id]; }) || null;
         const isShrine = state.sacredMode === 'shrine';
@@ -1431,7 +1714,7 @@
               { icon: '🕔', text: 'Temples Close 5 PM' }
             ]) +
 
-            '<!-- NEW: Shrine vs Temple Etiquette Switcher -->' +
+            '<!-- Shrine vs Temple Etiquette Switcher -->' +
             '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-3 shadow-sm">' +
               '<div class="flex flex-wrap items-center justify-between gap-2">' +
                 '<h2 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">⛩️ Shrine vs. Temple Etiquette</h2>' +
@@ -1455,6 +1738,18 @@
 
               '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5 text-xs font-semibold text-[var(--foreground)] text-center">' +
                 '💧 <strong>Temizu Water Basin:</strong> 1. Left hand → 2. Right hand → 3. Cup palm to mouth (never sip ladle!) → 4. Tilt ladle vertical to rinse handle' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Omikuji & Restrooms/Nightlife Safety Strip -->' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">' +
+              '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 flex items-start gap-3 shadow-sm">' +
+                '<span class="text-2xl shrink-0">🎋</span>' +
+                '<div><p class="font-extrabold text-[var(--foreground)]">Omikuji Fortunes (¥100–¥200)</p><p class="text-[var(--muted-foreground)]">Shake numbered stick → match drawer → <strong>keep good luck</strong>; fold &amp; tie bad luck to the wooden rack!</p></div>' +
+              '</div>' +
+              '<div class="rounded-2xl bg-[var(--card)] border-2 border-[var(--warning)]/50 p-3.5 flex items-start gap-3 shadow-sm">' +
+                '<span class="text-2xl shrink-0">🧻</span>' +
+                '<div><p class="font-extrabold text-[var(--foreground)]">Restrooms &amp; Nightlife Safety</p><p class="text-[var(--muted-foreground)]">Carry a <strong>handkerchief + soap sheets</strong> (many WCs lack towels). Ignore bar touts in <strong>Kabukicho &amp; Roppongi</strong> (2026 bill scams).</p></div>' +
               '</div>' +
             '</div>' +
 
@@ -1484,7 +1779,7 @@
 
       /* ---------------- STOP 6: RYOKAN, ONSEN & WASHLETS ---------------- */
       function renderStop6() {
-        const stop = STOPS[5];
+        const stop = STOPS[6];
         const pressed = state.washletPressed;
         const hasStop = pressed.indexOf('stop') !== -1;
         const hasFlush = pressed.indexOf('flushBig') !== -1 || pressed.indexOf('flushSmall') !== -1;
@@ -1563,7 +1858,7 @@
 
       /* ---------------- STOP 7: LAST DAY & QUIZ ---------------- */
       function renderStop7() {
-        const stop = STOPS[6];
+        const stop = STOPS[7];
         const correctCount = QUIZ_QUESTIONS.filter(function (q) {
           const i = state.quizAnswers[q.id];
           return typeof i === 'number' && q.options[i] && q.options[i].correct;
@@ -1578,7 +1873,7 @@
               { icon: '🧳', label: 'Ship Bags 2d Early', note: 'Collect before customs!' },
               { icon: '🧾', label: 'Tax-Free Kiosk FIRST', note: 'Before checking bags' },
               { icon: '🪙', label: 'Spend Coins & IC', note: 'Welcome Suica = no refund' },
-              { icon: '🔋', label: 'Power Banks Carry-On', note: 'Never in checked bag' }
+              { icon: '🔋', label: 'Max 2 Power Banks', note: '≤160Wh · NO in-flight use!' }
             ]) +
 
             '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
@@ -1605,9 +1900,9 @@
               ? '<div class="rounded-3xl bg-[var(--card)] border-2 border-[var(--success)] p-6 text-center space-y-3 shadow-lg animate-pop">' +
                   '<div class="inline-flex items-center justify-center w-20 h-20 rounded-full eki-stamp-ring stamp-ink text-xl font-black" style="--stamp-rot:-6deg; border-color:#be123c; color:#be123c;"><span>達人</span></div>' +
                   '<h2 class="text-xl font-black text-[var(--foreground)]">You Are Local Ready!</h2>' +
-                  '<p class="text-sm text-[var(--muted-foreground)]">' + (total === 7 ? 'All 7/7 Eki Stamps collected — have an unforgettable trip!' : 'Final stamp unlocked! ' + total + '/7 stamps collected.') + '</p>' +
+                  '<p class="text-sm text-[var(--muted-foreground)]">' + (total === STOPS.length ? 'All ' + STOPS.length + '/' + STOPS.length + ' Eki Stamps collected — have an unforgettable trip!' : 'Final stamp unlocked! ' + total + '/' + STOPS.length + ' stamps collected.') + '</p>' +
                   '<div class="flex flex-wrap justify-center gap-2">' +
-                    '<button type="button" id="quizOpenPassportBtn" class="px-5 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">🎫 Stamp Book (' + total + '/7)</button>' +
+                    '<button type="button" id="quizOpenPassportBtn" class="px-5 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">🎫 Stamp Book (' + total + '/' + STOPS.length + ')</button>' +
                     '<button type="button" id="quizOpenCheatBtn" class="px-5 py-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-sm font-bold">🆘 Cheat Sheet</button>' +
                   '</div>' +
                 '</div>'
@@ -1623,6 +1918,7 @@
         container.classList.add('animate-scene');
 
         if (state.view === 'home') container.innerHTML = renderHome();
+        else if (state.currentStop === 0) container.innerHTML = renderStop0();
         else if (state.currentStop === 1) container.innerHTML = renderStop1();
         else if (state.currentStop === 2) container.innerHTML = renderStop2();
         else if (state.currentStop === 3) container.innerHTML = renderStop3();
@@ -1637,6 +1933,24 @@
       function bindDynamicEvents() {
         document.querySelectorAll('[data-home-stop]').forEach(function (btn) {
           btn.addEventListener('click', function () { goToStop(Number(btn.getAttribute('data-home-stop'))); });
+        });
+
+        /* Stop 0: Before You Fly */
+        document.querySelectorAll('[data-book-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.bookingFilter = btn.getAttribute('data-book-filter'); saveState(); renderApp(); });
+        });
+        document.querySelectorAll('[data-med-pick]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.medPick = btn.getAttribute('data-med-pick'); saveState(); renderApp(); });
+        });
+        document.querySelectorAll('[data-preflight]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-preflight');
+            state.preflightChecks[id] = !state.preflightChecks[id];
+            const doneCount = PREFLIGHT_ITEMS.filter(function (i) { return Boolean(state.preflightChecks[i.id]); }).length;
+            saveState();
+            if (doneCount >= 4) unlockStamp(0);
+            renderApp();
+          });
         });
 
         document.querySelectorAll('[data-flip-id]').forEach(function (card) {
@@ -1676,6 +1990,35 @@
         document.querySelectorAll('[data-fuji-dir]').forEach(function (btn) {
           btn.addEventListener('click', function () { state.fujiDir = btn.getAttribute('data-fuji-dir'); saveState(); renderApp(); });
         });
+
+        /* Stop 2: Interactive Suitcase Size Checker */
+        function updateBagLiveUI(cm) {
+          state.bagSizeCm = cm;
+          saveState();
+          const info = getBagVerdict(cm);
+          const readout = document.getElementById('bagCmReadout');
+          const box = document.getElementById('bagVerdictBox');
+          const title = document.getElementById('bagVerdictTitle');
+          const badge = document.getElementById('bagVerdictBadge');
+          const detail = document.getElementById('bagVerdictDetail');
+          if (readout) readout.textContent = cm + ' cm';
+          if (box) box.style.borderColor = info.tone;
+          if (title) title.textContent = info.title;
+          if (badge) { badge.textContent = info.badge; badge.style.background = info.tone; }
+          if (detail) detail.textContent = info.detail;
+          const sl = document.getElementById('bagSlider');
+          if (sl && Number(sl.value) !== cm) sl.value = String(cm);
+          document.querySelectorAll('[data-bag-preset]').forEach(function (b) {
+            const active = Number(b.getAttribute('data-bag-preset')) === cm;
+            b.className = 'py-1 px-1 rounded-lg border text-xs font-bold transition ' + (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]');
+          });
+        }
+        const bagSlider = document.getElementById('bagSlider');
+        if (bagSlider) bagSlider.addEventListener('input', function () { updateBagLiveUI(Number(bagSlider.value)); });
+        document.querySelectorAll('[data-bag-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () { updateBagLiveUI(Number(btn.getAttribute('data-bag-preset'))); });
+        });
+
         document.querySelectorAll('[data-train-q]').forEach(function (btn) {
           btn.addEventListener('click', function () { state.trainAnswers[btn.getAttribute('data-train-q')] = Number(btn.getAttribute('data-train-o')); saveState(); checkStop2Stamp(); renderApp(); });
         });
@@ -1686,9 +2029,22 @@
         document.querySelectorAll('[data-onigiri-fill]').forEach(function (btn) {
           btn.addEventListener('click', function () { state.onigiriFilling = btn.getAttribute('data-onigiri-fill'); saveState(); renderApp(); });
         });
+        document.querySelectorAll('[data-coin-pick]').forEach(function (btn) {
+          btn.addEventListener('click', function () { state.selectedCoin = btn.getAttribute('data-coin-pick'); saveState(); renderApp(); });
+        });
         document.querySelectorAll('[data-vend]').forEach(function (btn) {
           btn.addEventListener('click', function () { state.vendMode = btn.getAttribute('data-vend'); renderApp(); });
         });
+
+        /* Stop 4: Dietary Cards trigger */
+        const openDietaryBtn = document.getElementById('openDietaryCardsBtn');
+        if (openDietaryBtn) {
+          openDietaryBtn.addEventListener('click', function () {
+            openCheat();
+            const sec = document.getElementById('dietaryCardsSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
         document.querySelectorAll('[data-onigiri-pull]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const pulled = Number(btn.getAttribute('data-onigiri-pull'));
@@ -1818,12 +2174,33 @@
       }
 
       /* ---------------- MODALS ---------------- */
+      function openShowLocal(jp, romaji, en, isAlert) {
+        const card = document.getElementById('showLocalCard');
+        const badge = document.getElementById('showLocalBadge');
+        document.getElementById('showLocalJp').textContent = jp;
+        document.getElementById('showLocalRomaji').textContent = romaji;
+        document.getElementById('showLocalEn').textContent = en;
+        if (isAlert) {
+          card.style.borderColor = '#dc2626';
+          badge.style.background = '#dc2626';
+          badge.style.color = '#ffffff';
+          badge.textContent = '⚠️ Dietary / Allergy Card';
+        } else {
+          card.style.borderColor = 'var(--primary)';
+          badge.style.background = 'var(--primary)';
+          badge.style.color = 'var(--primary-foreground)';
+          badge.textContent = '🗣️ Show Staff';
+        }
+        document.getElementById('showLocalModal').classList.remove('hidden');
+      }
+
       function renderPassportModal() {
         const count = stampCount();
+        const totalStops = STOPS.length;
         const body = document.getElementById('passportModalBody');
-        const banner = count === 7
-          ? '<div class="p-4 rounded-2xl border-2 border-[var(--success)] bg-[var(--content)] text-center"><p class="text-base font-extrabold text-[var(--success)]">🏆 7 / 7 Complete! Safe Travels!</p></div>'
-          : '<div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1.5"><div class="flex justify-between text-xs font-bold"><span>Progress</span><span class="font-mono text-[var(--primary)]">' + count + ' / 7</span></div><div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full rounded-full bg-[var(--primary)] transition-all" style="width:' + Math.round((count / 7) * 100) + '%;"></div></div></div>';
+        const banner = count === totalStops
+          ? '<div class="p-4 rounded-2xl border-2 border-[var(--success)] bg-[var(--content)] text-center"><p class="text-base font-extrabold text-[var(--success)]">🏆 ' + totalStops + ' / ' + totalStops + ' Complete! Safe Travels!</p></div>'
+          : '<div class="p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)] space-y-1.5"><div class="flex justify-between text-xs font-bold"><span>Progress</span><span class="font-mono text-[var(--primary)]">' + count + ' / ' + totalStops + '</span></div><div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full rounded-full bg-[var(--primary)] transition-all" style="width:' + Math.round((count / totalStops) * 100) + '%;"></div></div></div>';
 
         const grid = STOPS.map(function (s) {
           const earned = Boolean(state.stamps[s.id]);
@@ -1856,23 +2233,36 @@
       function renderCheatModal() {
         const body = document.getElementById('cheatModalBody');
         body.innerHTML =
+          '<section id="dietaryCardsSection" class="space-y-2"><h3 class="text-sm font-extrabold">🍽️ Dietary &amp; Allergy Cards (Tap to Flash)</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+            DIETARY_CARDS.map(function (d, i) {
+              return '<button type="button" data-show-dietary="' + i + '" class="p-3 rounded-xl bg-[var(--content)] border-2 border-[var(--error)]/40 hover:border-[var(--error)] text-left flex items-center justify-between gap-2 transition"><div class="min-w-0"><p class="text-xs font-extrabold text-[var(--foreground)]">' + d.icon + ' ' + escapeHtml(d.title) + '</p><p class="text-xs text-[var(--muted-foreground)] truncate">' + escapeHtml(d.jp) + '</p></div><span class="shrink-0 px-2.5 py-1 rounded-lg bg-[#dc2626] text-white text-xs font-bold">Show</span></button>';
+            }).join('') +
+          '</div></section>' +
           '<section class="space-y-2"><h3 class="text-sm font-extrabold">⭐ 5 Golden Rules</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
             GOLDEN_RULES.map(function (r) { return '<div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex gap-2.5 items-start"><span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center shrink-0">' + r.num + '</span><div><p class="text-xs font-bold">' + escapeHtml(r.title) + '</p><p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(r.desc) + '</p></div></div>'; }).join('') +
           '</div></section>' +
+          '<section class="space-y-2"><h3 class="text-sm font-extrabold">📱 Must-Have 2026 Apps</h3><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' +
+            MUST_HAVE_APPS.map(function (a) {
+              return '<div class="p-2.5 rounded-xl bg-[var(--content)] border ' + (a.ok ? 'border-[var(--border)]' : 'border-[var(--error)]/60') + '"><p class="text-xs font-extrabold ' + (a.ok ? 'text-[var(--foreground)]' : 'text-[var(--error)]') + '">' + a.icon + ' ' + escapeHtml(a.name) + '</p><p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(a.desc) + '</p></div>';
+            }).join('') +
+          '</div></section>' +
           '<section class="space-y-2"><h3 class="text-sm font-extrabold">🗣️ Survival Phrases (Tap Show)</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
-            PHRASES.map(function (p, i) { return '<div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-sm font-bold">' + escapeHtml(p.jp) + '</p><p class="text-xs font-semibold text-[var(--primary)]">' + escapeHtml(p.romaji) + '</p><p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(p.en) + '</p></div><button type="button" data-show-phrase="' + i + '" class="shrink-0 px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">Show</button></div>'; }).join('') +
+            PHRASES.map(function (p, i) { return '<div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-sm font-bold">' + escapeHtml(p.jp) + '</p><p class="text-xs font-semibold text-[var(--primary)]">' + escapeHtml(p.romaji) + '</p><p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(p.en) + '</p></div><button type="button" data-show-phrase="' + i + '" class="shrink-0 px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-bold">Show</button></div>'; }).join('') +
           '</div></section>' +
           '<section class="space-y-2"><h3 class="text-sm font-extrabold">🚨 Emergency Lines</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
             EMERGENCY_NUMBERS.map(function (e) { return '<div class="p-3 rounded-xl bg-[var(--content)] border-2 flex items-center justify-between gap-2" style="border-color:' + e.color + ';"><div><p class="text-xs font-bold">' + escapeHtml(e.label) + '</p><p class="text-xs text-[var(--muted-foreground)]">' + escapeHtml(e.desc) + '</p></div><span class="font-mono font-black text-sm">' + escapeHtml(e.code) + '</span></div>'; }).join('') +
           '</div></section>';
 
+        body.querySelectorAll('[data-show-dietary]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const d = DIETARY_CARDS[Number(btn.getAttribute('data-show-dietary'))];
+            openShowLocal(d.jp, d.romaji, d.en, true);
+          });
+        });
         body.querySelectorAll('[data-show-phrase]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const p = PHRASES[Number(btn.getAttribute('data-show-phrase'))];
-            document.getElementById('showLocalJp').textContent = p.jp;
-            document.getElementById('showLocalRomaji').textContent = p.romaji;
-            document.getElementById('showLocalEn').textContent = p.en;
-            document.getElementById('showLocalModal').classList.remove('hidden');
+            openShowLocal(p.jp, p.romaji, p.en, false);
           });
         });
       }
