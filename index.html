@@ -1420,6 +1420,19 @@
             ['Day 7', 'Half-day Nara deer OR Osaka Dotonbori food crawl before flying home']
           ]
         },
+        '7nikko': {
+          title: '7-Day Tokyo, Nikko & Kyoto (No Osaka)',
+          split: '4N Tokyo · 3N Kyoto · Nikko Day Trip · Zero Osaka',
+          days: [
+            ['Day 1', 'Arrive Tokyo (HND/NRT): tap Suica into city, check in, then Shibuya Crossing & Shinjuku 3D Cat / free Metro Gov 45F skyline'],
+            ['Day 2', 'Tokyo East & West: 7:30 AM Senso-ji & Asakusa 8F free view → Meiji Jingu forest shrine, Harajuku & Omotesando'],
+            ['Day 3', 'Nikko Day Trip: Tobu Spacia X from Asakusa (~1h50m, reserve early!) → UNESCO Toshogu Shrine, Shinkyo Bridge, Lake Chuzenji & Kegon Falls'],
+            ['Day 4', 'Tsukiji Outer Market → teamLab Planets (ends 2027) or Borderless → forward large bags to Kyoto via Yamato Takkyubin'],
+            ['Day 5', 'Morning Nozomi Shinkansen to Kyoto (~2h15m, book right-side Seat E for Mt. Fuji!) → Nishiki Market, Higashiyama lanes & Gion at dusk'],
+            ['Day 6', '7:30 AM Arashiyama Bamboo Grove & Tenryu-ji → Kinkaku-ji Golden Pavilion → Fushimi Inari lantern hike at dusk (no midday crowds)'],
+            ['Day 7', 'Morning Nara deer & Todai-ji OR Uji matcha hop from Kyoto Station, then Haruka Express to KIX or Shinkansen back to Tokyo to fly home']
+          ]
+        },
         '10': {
           title: '10-Day Classic Golden Route',
           split: '4N Tokyo · 1N Hakone · 3N Kyoto · 2N Osaka',
@@ -1565,7 +1578,7 @@
             bagSizeCm: Number(saved.bagSizeCm) >= 100 && Number(saved.bagSizeCm) <= 270 ? Number(saved.bagSizeCm) : 155,
             tripYear: saved.tripYear === '2028' ? '2028' : '2027',
             sightsCity: ['tokyo', 'kyoto', 'osaka'].indexOf(saved.sightsCity) !== -1 ? saved.sightsCity : 'tokyo',
-            routeDays: ['7', '10', '14'].indexOf(saved.routeDays) !== -1 ? saved.routeDays : '10',
+            routeDays: ['7', '7nikko', '10', '14'].indexOf(saved.routeDays) !== -1 ? saved.routeDays : '10',
             quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === 'object' ? saved.quizAnswers : {}
           });
         } catch (e) {
@@ -2458,10 +2471,10 @@
               '<div class="surface-card rounded-3xl p-5 space-y-4">' +
                 '<div class="flex items-center justify-between gap-2 flex-wrap">' +
                   '<h2 class="font-serif-ed text-xl font-bold">Route Blueprints</h2>' +
-                  '<div class="inline-flex p-1 rounded-full" style="background: var(--surface-soft); border: 1px solid var(--line);">' +
-                    ['7', '10', '14'].map(function (d) {
-                      const active = state.routeDays === d;
-                      return '<button type="button" data-route-days="' + d + '" class="h-8 px-3 rounded-full text-xs font-extrabold border-0 cursor-pointer" style="background:' + (active ? 'var(--vermilion)' : 'transparent') + '; color:' + (active ? '#fff' : 'var(--ink)') + ';">' + d + ' Days</button>';
+                  '<div class="inline-flex flex-wrap gap-1 p-1 rounded-2xl sm:rounded-full" style="background: var(--surface-soft); border: 1px solid var(--line);">' +
+                    [['7', '7 Days'], ['7nikko', '7D · Nikko'], ['10', '10 Days'], ['14', '14 Days']].map(function (pair) {
+                      const active = state.routeDays === pair[0];
+                      return '<button type="button" data-route-days="' + pair[0] + '" class="h-8 px-3 rounded-full text-xs font-extrabold border-0 cursor-pointer" style="background:' + (active ? 'var(--vermilion)' : 'transparent') + '; color:' + (active ? '#fff' : 'var(--ink)') + ';">' + pair[1] + '</button>';
                     }).join('') +
                   '</div>' +
                 '</div>' +
