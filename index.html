@@ -898,6 +898,20 @@
           },
           {
             image: 'images/stop4.jpg',
+            caption: 'DINING REALITY · QUEUES & BILLS',
+            tag: 'Wait Times',
+            title: 'Restaurant Queues & Eating-Out Rules',
+            bullets: [
+              '<strong>Beat Peak Queues:</strong> Lunch rush is <strong>12:00–1:30 PM</strong> &amp; dinner <strong>6:30–8:30 PM</strong>. Eat at <strong>11:15 AM</strong> or <strong>5:15 PM</strong> to walk right in!',
+              '<strong>Viral vs. Local Waits:</strong> TikTok/IG viral spots run <strong>45–90+ min</strong> waits — walk 2 blocks to a <strong>3.5+ Tabelog</strong> shop for a 5–10 min wait.',
+              '<strong>Waitlists &amp; Bills:</strong> Sign the <strong>namae-kaki (名前書き)</strong> clipboard outside, check <strong>Last Order (L.O.)</strong> 30–60 min pre-close, expect a <strong>1-drink min</strong> at izakayas/cafes, and <strong>pay together at the register</strong> (no split checks).'
+            ],
+            secret: 'Solo diners often skip the line at counter seats! At ramen &amp; curry shops, eat and leave promptly — lingering after finishing is frowned upon when a line is outside.',
+            toolId: null,
+            toolLabel: null
+          },
+          {
+            image: 'images/stop4.jpg',
             caption: 'SHINJUKU ALLEY · DIETARY',
             tag: 'Dashi Alert',
             title: 'Hidden Fish Stock & Allergy Cards',
@@ -1048,14 +1062,16 @@
       /* All preserved reference & tool data */
       const BOOKING_DROPS = [
         { window: '2–3 Mo', bucket: '2-3m', icon: '🎮', item: 'Nintendo Museum (Kyoto)', rule: '3-month advance lottery', tip: 'Apply early — zero walk-up tickets.' },
-        { window: '2–3 Mo', bucket: '2-3m', icon: '🏨', item: 'Peak Hotels (Sakura / Fall)', rule: 'Book 2–4 mo ahead', tip: 'Kyoto & Shinjuku spike fast.' },
+        { window: '6+ Mo', bucket: '2-3m', icon: '🏨', item: 'Peak Hotels (Sakura / Fall)', rule: 'Book 4–6+ mo ahead', tip: 'Kyoto & Shinjuku spike fast.' },
         { window: '2 Mo', bucket: '2-3m', icon: '🏰', item: 'Tokyo Disney Resort', rule: 'Daily at 2:00 PM JST', tip: 'Fantasy Springs & weekends go first.' },
         { window: '2 Mo', bucket: '2-3m', icon: '🌳', item: 'Ghibli Park (Nagoya)', rule: '10th of month, 2:00 PM JST', tip: 'Premium pass sells out rapidly.' },
         { window: '2 Mo', bucket: '2-3m', icon: '✨', item: 'teamLab Borderless', rule: '~1st of month, 2 mo ahead', tip: 'Dynamic pricing — mornings quieter.' },
         { window: '1 Mo', bucket: '1m', icon: '🎬', item: 'Ghibli Museum (Mitaka)', rule: '10th of month, 10:00 AM JST', tip: 'Gone in minutes! Backup: JTB tour.' },
         { window: '1 Mo', bucket: '1m', icon: '⚡', item: 'Pokémon Café (Tokyo/Osaka)', rule: '1st of month, 6:00 PM JST', tip: 'No resale or walk-ins (shop is open).' },
+        { window: '1 Mo', bucket: '1m', icon: '🚆', item: 'Tobu Spacia X (Nikko)', rule: '1 mo ahead at 9:00 AM JST', tip: 'Direct Asakusa → Nikko express seats sell out on weekends.' },
         { window: '1 Mo', bucket: '1m', icon: '🥋', item: 'Grand Sumo Tournaments', rule: 'Set Saturday ~1 mo out', tip: 'Jan, May & Sep in Tokyo sell out fast.' },
         { window: '1 Mo', bucket: '1m', icon: '🚄', item: 'Peak Shinkansen + Big Bags', rule: '1 mo before departure', tip: 'SmartEX: Golden Week & New Year.' },
+        { window: '2–3 Wk', bucket: '2w', icon: '🗻', item: 'Mt. Fuji Yoshida Trail Pass', rule: 'Mandatory Jul – early Sep', tip: 'Advance reservation + entry fee required to pass 5th Station gate.' },
         { window: '2 Wk', bucket: '2w', icon: '🌇', item: 'Shibuya Sky (Sunset Slot)', rule: 'Rolling 14 days ahead', tip: 'Book right when midnight JST drops.' },
         { window: '2 Wk', bucket: '2w', icon: '🌊', item: 'teamLab Planets / Biovortex', rule: '1–3 wk ahead (weekends)', tip: 'Kyoto Biovortex opened Autumn 2025.' },
         { window: '2 Wk', bucket: '2w', icon: '🎢', item: 'USJ Express Passes', rule: 'Book ASAP once dates set', tip: 'Guarantees Super Nintendo World entry.' }
@@ -1561,6 +1577,26 @@
         { busy: 'Osaka Castle Interior', quiet: 'Original wooden Himeji Castle (45m Shinkansen)', icon: '🏯' }
       ];
 
+      const SHRINES_GUIDE = [
+        { icon: '🦊', name: 'Fushimi Inari Taisha', city: 'Kyoto', type: 'Shinto', timing: 'Sunrise or Dusk', tip: 'Thousands of vermilion torii gates. Open 24h & free — walk past Yotsutsuji crossroads to lose 85% of the crowd.' },
+        { icon: '🌲', name: 'Meiji Jingu', city: 'Tokyo (Harajuku)', type: 'Shinto', timing: 'Before 9:00 AM', tip: 'Tranquil forested shrine right beside Harajuku Station. Great spot for your first Goshuin stamp (~¥500 cash).' },
+        { icon: '🏮', name: 'Senso-ji', city: 'Tokyo (Asakusa)', type: 'Buddhist', timing: '7:30 AM or Night', tip: 'Tokyo’s oldest temple & giant red Kaminarimon lantern. Illuminated dramatically after dark; skip Nakamise stalls if pressed for time.' },
+        { icon: '🍁', name: 'Kiyomizu-dera', city: 'Kyoto (Higashiyama)', type: 'Buddhist', timing: '6:00 AM opening', tip: 'Iconic wooden stage overlooking maple/sakura valleys. Walk down Sannenzaka & Ninenzaka before tour buses arrive.' },
+        { icon: '🐉', name: 'Nikko Toshogu Shrine', city: 'Nikko (Tochigi)', type: 'Shinto', timing: 'Weekday morning', tip: 'Lavish gold-leaf UNESCO shrine in ancient cedars. Pair with Shinkyo Bridge & Kegon Falls via Tobu Spacia X.' },
+        { icon: '🌊', name: 'Itsukushima Shrine', city: 'Miyajima (Hiroshima)', type: 'Shinto', timing: 'High & Low Tide', tip: 'Famous “floating” ocean torii. Check tide charts — walk right under the gate at low tide, watch it float at high tide.' },
+        { icon: '✨', name: 'Kinkaku-ji (Golden Pavilion)', city: 'Kyoto (North)', type: 'Buddhist', timing: '9:00 AM sharp', tip: 'Gold-leaf Zen pavilion reflected in Mirror Pond. Quick one-way garden loop (~45 min); pair with nearby Ryoan-ji rock garden.' },
+        { icon: '🦌', name: 'Todai-ji Temple', city: 'Nara', type: 'Buddhist', timing: '8:30 AM', tip: 'Houses the towering 15m Great Buddha inside one of the world’s largest wooden halls. Feed bowing deer along the park approach.' }
+      ];
+
+      const TREKS_GUIDE = [
+        { icon: '🏘️', name: 'Nakasendo Trail (Magome → Tsumago)', region: 'Kiso Valley · Nagano/Gifu', time: '2.5–3 hrs (8 km)', level: 'Easy–Mod', tip: 'Historic samurai post-town stone trail through cedar forests. Optional luggage forwarding between towns!' },
+        { icon: '⛰️', name: 'Mt. Takao', region: 'West Tokyo', time: '3–4 hrs RT', level: 'Easy', tip: '50 min direct from Shinjuku (Keio Line). Paved Trail 1 or scenic Trail 6 + cable car option; clear Mt. Fuji views in winter.' },
+        { icon: '🦊', name: 'Fushimi Inari Summit Loop', region: 'Kyoto', time: '2–2.5 hrs RT (4 km)', level: 'Moderate', tip: 'Climb all the way past the tourist half to quiet moss-covered shrines & city viewpoints. Bring water & insect spray in summer.' },
+        { icon: '🎋', name: 'Kurama → Kibune', region: 'North Kyoto Mountains', time: '2–3 hrs (3.5 km)', level: 'Moderate', tip: 'Mystic cedar forest hike linking Kurama-dera Temple to riverside Kibune Shrine (Eizan Railway from Demachiyanagi).' },
+        { icon: '🏞️', name: 'Kamikochi Valley Walk', region: 'Japan Alps · Nagano', time: '2–4 hrs flat', level: 'Easy', tip: 'Turquoise river & dramatic alpine peaks (open mid-Apr to mid-Nov). Bus from Matsumoto or Takayama; bring a bear bell.' },
+        { icon: '🗻', name: 'Mt. Fuji Yoshida Trail', region: 'Yamanashi', time: '10–12 hrs (often 2 days)', level: 'Hard', tip: 'Open early Jul – early Sep ONLY. Mandatory advance booking & entry fee required to pass the 5th Station gate!' }
+      ];
+
       const PARK_PICKS = {
         biovortex: { label: 'teamLab Biovortex', city: 'Kyoto Station', price: '¥3,800+', dur: '3–4 hrs', badge: 'NEW & LARGEST', desc: 'Opened Oct 2025 a short walk from Kyoto Station — teamLab’s largest museum in Japan (50+ works, 10,000 m²). Dry museum; ideal rainy-day or arrival anchor!' },
         planets: { label: 'teamLab Planets', city: 'Toyosu, Tokyo', price: '¥3,800+', dur: '3–4 hrs', badge: 'ENDS 2027!', desc: 'Barefoot sensory museum where knee-deep water surrounds you — top pick with kids. Scheduled to run only until the END OF 2027, so prioritize it now!' },
@@ -1653,7 +1689,8 @@
         { id: 'meds', icon: '💊', title: 'Banned Meds Check', tag: 'Customs', desc: 'Adderall, Vyvanse, Sudafed, Codeine & Yakkan', accent: '#dc2626' },
         { id: 'coins', icon: '🪙', title: 'Yen Coin & Bill Decoder', tag: 'Visual', desc: '¥5 & ¥50 holes, ¥500 & 2024 new banknotes', accent: 'var(--amber)' },
         { id: 'konbini', icon: '🏪', title: 'Big 3 & Onigiri Kanji', tag: 'Decoder', desc: '7-Eleven vs Lawson vs FamiMa + kanji fillings', accent: 'var(--matcha)' },
-        { id: 'rules', icon: '🔮', title: '2026–28 Rules & Costs', tag: 'FY28 JESTA', desc: '2027 vs 2028+ toggle, full yen table & sources', accent: 'var(--indigo)' }
+        { id: 'rules', icon: '🔮', title: '2026–28 Rules & Costs', tag: 'FY28 JESTA', desc: '2027 vs 2028+ toggle, full yen table & sources', accent: 'var(--indigo)' },
+        { id: 'appspack', icon: '📱', title: 'Apps, Plugs & Packing', tag: 'Pre-Flight', desc: 'Must-have apps, Android Suica, 100V plugs & ATM JPY trap', accent: 'var(--indigo)' }
       ];
 
       function defaultState() {
@@ -2430,6 +2467,7 @@
         const tabs = [
           ['cities', '🏙️ Cities'],
           ['daytrips', '🚆 Day Trips'],
+          ['shrines', '⛩️ Shrines & Treks'],
           ['viral', '🛍️ Viral & Shopping'],
           ['crowds', '⏰ Crowds & Parks'],
           ['routes', '🗓️ Routes & Seasons']
@@ -2522,6 +2560,69 @@
                     '</div>' +
                   '</div>';
                 }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        } else if (tab === 'shrines') {
+          content = (
+            '<div class="space-y-4">' +
+              /* Iconic Shrines & Temples */
+              '<div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<h2 class="font-serif-ed text-xl font-bold">Iconic Shrines &amp; Temples</h2>' +
+                  '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">Shinto = Clap · Buddhist = Bow</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                  SHRINES_GUIDE.map(function (sh) {
+                    const isShinto = sh.type === 'Shinto';
+                    const pillBg = isShinto ? 'var(--vermilion-soft)' : 'var(--indigo-soft)';
+                    const pillFg = isShinto ? 'var(--vermilion-pill-fg)' : 'var(--indigo)';
+                    return '<div class="surface-soft rounded-2xl p-4 space-y-1.5">' +
+                      '<div class="flex items-start justify-between gap-2">' +
+                        '<div>' +
+                          '<p class="text-sm font-extrabold leading-snug">' + sh.icon + ' ' + escapeHtml(sh.name) + '</p>' +
+                          '<p class="font-mono-ed text-[10px] font-semibold mt-0.5" style="color: var(--muted);">' + escapeHtml(sh.city) + ' · Best: ' + escapeHtml(sh.timing) + '</p>' +
+                        '</div>' +
+                        '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0" style="background:' + pillBg + '; color:' + pillFg + ';">' + escapeHtml(sh.type) + '</span>' +
+                      '</div>' +
+                      '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(sh.tip) + '</p>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              /* Scenic Treks & Day Hikes */
+              '<div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<h2 class="font-serif-ed text-xl font-bold">Scenic Treks &amp; Day Hikes</h2>' +
+                  '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--matcha-soft); color: var(--matcha);">Trail Access &amp; Permits</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                  TREKS_GUIDE.map(function (tr) {
+                    return '<div class="surface-soft rounded-2xl p-4 space-y-1.5">' +
+                      '<div class="flex items-start justify-between gap-2">' +
+                        '<div>' +
+                          '<p class="text-sm font-extrabold leading-snug">' + tr.icon + ' ' + escapeHtml(tr.name) + '</p>' +
+                          '<p class="font-mono-ed text-[10px] font-semibold mt-0.5" style="color: var(--muted);">' + escapeHtml(tr.region) + ' · ' + escapeHtml(tr.time) + '</p>' +
+                        '</div>' +
+                        '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0" style="background: var(--surface); color: var(--matcha); border: 1px solid var(--line);">' + escapeHtml(tr.level) + '</span>' +
+                      '</div>' +
+                      '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(tr.tip) + '</p>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              /* 2026–27 Respect & Fine Alerts */
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+                '<div class="surface-card rounded-2xl p-4 space-y-1" style="border-left: 4px solid var(--vermilion);">' +
+                  '<p class="text-sm font-extrabold">⚠️ Gion &amp; Street Smoking Fines</p>' +
+                  '<p class="text-xs leading-relaxed" style="color: var(--muted);">Private alleys &amp; unconsented geiko photos in Gion carry a <strong>¥10,000 fine</strong>. Central Tokyo &amp; Kyoto fine walking-while-smoking outside designated boxes.</p>' +
+                '</div>' +
+                '<div class="surface-card rounded-2xl p-4 space-y-1" style="border-left: 4px solid var(--amber);">' +
+                  '<p class="text-sm font-extrabold">🐻 Bear Bells &amp; Mt. Fuji Permit</p>' +
+                  '<p class="text-xs leading-relaxed" style="color: var(--muted);">Carry a <strong>bear bell</strong> on rural/Alps trails (sightings rose in 2025–26). Climbing <strong>Mt. Fuji’s Yoshida Trail (Jul–Sep)</strong> requires an advance booking &amp; fee.</p>' +
+                '</div>' +
               '</div>' +
             '</div>'
           );
@@ -2675,7 +2776,7 @@
             '<div>' +
               '<p class="font-mono-ed text-[11px] font-bold uppercase tracking-wider" style="color: var(--vermilion-pill-fg);">What To See &amp; Do · 2026–2027</p>' +
               '<h1 class="font-serif-ed text-3xl font-extrabold leading-tight">Sightseeing Guide</h1>' +
-              '<p class="text-sm mt-1" style="color: var(--muted);">Neighborhood playbooks, station-to-sight day trips, viral shopping, free views &amp; 7–14 day routes.</p>' +
+              '<p class="text-sm mt-1" style="color: var(--muted);">Neighborhood playbooks, day trips, shrines &amp; treks, viral spots &amp; 7–14 day routes.</p>' +
             '</div>' +
             '<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">' + tabBar + '</div>' +
             content +
@@ -2695,7 +2796,7 @@
               '</div>' +
               '<div class="grid grid-cols-2 md:grid-cols-3 gap-3.5">' +
                 TOOL_DEFS.map(function (t, idx) {
-                  const spanCls = idx === TOOL_DEFS.length - 1 ? 'col-span-2 md:col-span-1' : '';
+                  const spanCls = (TOOL_DEFS.length % 2 === 1 && idx === TOOL_DEFS.length - 1) ? 'col-span-2 md:col-span-1' : '';
                   return (
                     '<button type="button" data-open-tool="' + t.id + '" class="' + spanCls + ' surface-card rounded-2xl p-4 text-left cursor-pointer flex flex-col justify-between gap-3 transition hover:-translate-y-1">' +
                       '<div class="flex items-start justify-between gap-2">' +
@@ -2979,7 +3080,7 @@
         }
 
         /* 9. 2026–28 Rules, JESTA & Costs */
-        else {
+        else if (def.id === 'rules') {
           const is28 = state.tripYear === '2028';
           inner = (
             '<div class="space-y-4">' +
@@ -3012,6 +3113,65 @@
                 REVIEWED_SITES.map(function (s) {
                   return '<div class="surface-soft rounded-xl p-3 text-xs"><p class="font-bold">' + escapeHtml(s.name) + ' <span class="font-mono-ed text-[10px]" style="color: var(--muted);">(' + escapeHtml(s.badge) + ')</span></p><p style="color: var(--muted);">' + escapeHtml(s.note) + '</p></div>';
                 }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        /* 10. Pre-Flight Apps, Plugs & Packing */
+        else if (def.id === 'appspack') {
+          const appItems = [
+            ['🗺️', 'Google Maps', 'Shows exact train car, exit number, platform & live fares down to the minute.'],
+            ['🌐', 'Google Translate / Papago', 'Download offline Japanese + use Camera mode on menus, vending machines & washlets.'],
+            ['💄', 'Payke', 'Scan Japanese drugstore barcodes (skincare, snacks, OTC meds) for instant English ingredients.'],
+            ['🚨', 'Safety Tips (JTA)', 'Official Japan Tourism Agency push alerts for earthquakes, tsunamis & typhoons.'],
+            ['🚆', 'Japan Travel by NAVITIME', 'Great backup for station exits & filtering routes by JR/regional rail passes.'],
+            ['🚄', 'SmartEX', 'Book Tokaido Shinkansen (Tokyo–Kyoto–Osaka) seats + oversized bags ahead.'],
+            ['🚕', 'GO Taxi', 'Japan’s #1 ride-hailing app (far more reliable than Uber outside central Tokyo).'],
+            ['🍜', 'Tabelog + TableCheck', 'Check true local ratings (3.5+ = elite) & book sought-after spots in English.'],
+            ['💬', 'LINE', 'Japan’s everyday messaging app — often used for restaurant waitlists & tour guides.']
+          ];
+          const gotchas = [
+            ['🤖', 'Android ≠ Mobile Suica', 'iPhones worldwide support Apple Wallet Suica/PASMO, but most non-Japanese Android phones lack the FeliCa chip — buy a physical Welcome Suica or ICOCA at the airport.'],
+            ['🔓', 'Carrier-Unlocked Phone Check', 'Confirm your phone is unlocked before buying Ubigi or Airalo eSIMs (carrier-locked phones need a Pocket Wi-Fi instead).'],
+            ['🏧', 'ATM “Always Pick JPY”', 'At 7-Bank ATMs and card readers, decline USD/EUR/GBP conversion (Dynamic Currency Conversion) — choosing JPY avoids a silent 5–10% markup.']
+          ];
+          const packing = [
+            ['🔌', 'Type A 2-Prong · 100V', 'US/CA 3-prong laptop bricks need a 3-to-2 adapter; UK/EU/AU need Type A. High-wattage hair tools (Dyson Airwrap/curlers) may overheat or fail on 100V.'],
+            ['🧻', 'No Hand Dryers or Towels', 'Many public restrooms lack paper towels & hand dryers (and sometimes soap). Pack a mini quick-dry hand towel/tenugui + soap sheets.'],
+            ['🧴', 'Deodorant, Slip-Ons & Coin Pouch', 'Western antiperspirant is hard to find in Japan. Pack broken-in slip-on walking shoes (20k steps + shoes-off temples) and a zippered coin pouch.'],
+            ['🧳', 'Pack Lighter for Small Rooms', 'Business hotel rooms are compact (hard to open two huge bags flat), and almost all hotels provide pajamas, slippers, toothbrushes & toiletries.']
+          ];
+          inner = (
+            '<div class="space-y-4">' +
+              '<div class="surface-card rounded-3xl p-5 space-y-3">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<h2 class="font-serif-ed text-xl font-bold">Must-Download Apps (Before You Board)</h2>' +
+                  '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--indigo-soft); color: var(--indigo);">Download on Wi-Fi</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">' +
+                  appItems.map(function (a) {
+                    return '<div class="surface-soft rounded-2xl p-3 space-y-1"><p class="text-xs font-extrabold">' + a[0] + ' ' + escapeHtml(a[1]) + '</p><p class="text-[11px] leading-relaxed" style="color: var(--muted);">' + escapeHtml(a[2]) + '</p></div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="surface-card rounded-3xl p-5 space-y-3">' +
+                '<h2 class="font-serif-ed text-xl font-bold">Phone, IC Card &amp; ATM Gotchas</h2>' +
+                '<div class="grid grid-cols-1 md:grid-cols-3 gap-3">' +
+                  gotchas.map(function (g) {
+                    return '<div class="surface-soft rounded-2xl p-3.5 space-y-1" style="border-left: 4px solid var(--vermilion);"><p class="text-xs font-extrabold">' + g[0] + ' ' + escapeHtml(g[1]) + '</p><p class="text-[11px] leading-relaxed" style="color: var(--muted);">' + escapeHtml(g[2]) + '</p></div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="surface-card rounded-3xl p-5 space-y-3">' +
+                '<h2 class="font-serif-ed text-xl font-bold">Smart Packing &amp; Hotel Reality</h2>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+                  packing.map(function (p) {
+                    return '<div class="surface-soft rounded-2xl p-3.5 space-y-1"><p class="text-xs font-extrabold">' + p[0] + ' ' + escapeHtml(p[1]) + '</p><p class="text-[11px] leading-relaxed" style="color: var(--muted);">' + escapeHtml(p[2]) + '</p></div>';
+                  }).join('') +
+                '</div>' +
               '</div>' +
             '</div>'
           );
