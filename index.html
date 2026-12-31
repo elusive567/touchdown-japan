@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Touchdown Japan — 2026–2028 Photo Guide & Interactive Companion</title>
-  <meta name="description" content="A Warm Daylight Tokyo Film photo guide and interactive companion for first-time Japan travelers: 2026–2028 rules, hands-free luggage shipping, swipeable photo stories, calculators, Eki Stamp passport & allergy flashcards." />
+  <meta name="description" content="A Warm Daylight Tokyo Film photo guide and interactive companion for first-time Japan travelers: 2026–2028 rules, hands-free luggage shipping, swipeable photo stories, calculators, survival phrases & allergy flashcards." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -565,8 +565,6 @@
         <button type="button" class="top-nav-btn" data-nav="explore"><span>🧭</span><span>Explore</span></button>
         <button type="button" class="top-nav-btn" data-nav="sights"><span>🗾</span><span>Sights</span></button>
         <button type="button" class="top-nav-btn" data-nav="tools"><span>🧰</span><span>Tools</span></button>
-        <button type="button" class="top-nav-btn" data-nav="passport"><span>🎫</span><span>Passport</span></button>
-        <button type="button" class="top-nav-btn" data-nav="sos"><span>🆘</span><span>SOS</span></button>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -574,19 +572,13 @@
           <span id="themeIcon">🌙</span>
           <span id="themeLabel" class="hidden sm:inline">Dark</span>
         </button>
-        <button type="button" id="headerPassportBtn" class="h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-bold cursor-pointer transition" style="background: var(--vermilion-soft); border: 1px solid rgba(239,68,68,0.32); color: var(--vermilion-pill-fg);">
-          <span>🎫</span>
-          <span id="headerStampCount" class="font-mono-ed">0/8</span>
-        </button>
       </div>
     </div>
 
-    <nav class="grid grid-cols-5 md:hidden" aria-label="Mobile navigation" style="border-top: 1px solid var(--line);">
+    <nav class="grid grid-cols-3 md:hidden" aria-label="Mobile navigation" style="border-top: 1px solid var(--line);">
       <button type="button" class="mobile-nav-btn" data-nav="explore"><span>🧭</span><span>Explore</span></button>
       <button type="button" class="mobile-nav-btn" data-nav="sights"><span>🗾</span><span>Sights</span></button>
       <button type="button" class="mobile-nav-btn" data-nav="tools"><span>🧰</span><span>Tools</span></button>
-      <button type="button" class="mobile-nav-btn" data-nav="passport"><span>🎫</span><span>Passport</span></button>
-      <button type="button" class="mobile-nav-btn" data-nav="sos"><span>🆘</span><span>SOS</span></button>
     </nav>
   </header>
 
@@ -647,7 +639,7 @@
         { id: 4, code: '04', short: 'Ramen', title: 'Ramen & Dining', icon: '🍜', kanji: '満腹', stampTitle: 'Ramen Master', stampColor: '#B45309', rot: '6deg', image: 'images/stop4.jpg', teaser: 'Ticket machines, ¥0 tip & dashi' },
         { id: 5, code: '05', short: 'Shrines', title: 'Streets & Shrines', icon: '⛩️', kanji: '清潔', stampTitle: 'Clean Streets', stampColor: '#0f766e', rot: '-6deg', image: 'images/stop5.jpg', teaser: 'Kyoto ¥360 bus, bikes & scams' },
         { id: 6, code: '06', short: 'Onsen', title: 'Onsen & Washlet', icon: '♨️', kanji: '極楽', stampTitle: 'Zen Master', stampColor: '#6d28d9', rot: '4deg', image: 'images/stop6.jpg', teaser: 'Slippers, tattoos & toilet panel' },
-        { id: 7, code: '07', short: 'Last Day', title: 'Last Day & Quiz', icon: '🏆', kanji: '達人', stampTitle: 'Local Ready', stampColor: '#be123c', rot: '-5deg', image: 'images/stop7.jpg', teaser: 'Airport tax refund & final stamp' }
+        { id: 7, code: '07', short: 'Last Day', title: 'Last Day & Quiz', icon: '🏆', kanji: '達人', stampTitle: 'Local Ready', stampColor: '#be123c', rot: '-5deg', image: 'images/stop7.jpg', teaser: 'Airport tax refund & readiness quiz' }
       ];
 
       /* Instagram-style Circular Hot Drops Story Bubbles */
@@ -718,7 +710,7 @@
               '<strong>Jan 2027 Question 4:</strong> Immigration asks <em>“Do you intend to comply with Japanese laws?”</em> — read carefully so you don’t reflexively check <strong>NO</strong>.',
               '<strong>Airport ATM First:</strong> Pull ¥10,000 at a <strong>7-Bank ATM</strong> (always choose <strong>JPY</strong>) and skip currency booths.'
             ],
-            secret: 'Checking NO on Q4 by mistake routes you into secondary questioning. Test yourself in the Play & Stamp tab!',
+            secret: 'Checking NO on Q4 by mistake routes you into secondary questioning. Test yourself in the Practice tab!',
             toolId: null,
             toolLabel: null
           },
@@ -920,9 +912,9 @@
               '<strong>Chopstick taboo:</strong> Never stick chopsticks upright in rice or pass food chopstick-to-chopstick (funeral rituals).',
               '<strong>Show clear Japanese cards</strong> at the counter — verbal English allergy checks get misheard in busy kitchens.'
             ],
-            secret: 'Use our full-screen red-alert Japanese Allergy Flashcards inside the SOS tab whenever you sit down to eat!',
-            toolId: 'sos_allergy',
-            toolLabel: 'Open SOS Allergy Cards →'
+            secret: 'Use our full-screen red-alert Japanese Allergy Flashcards inside the Tools tab whenever you sit down to eat!',
+            toolId: 'survival',
+            toolLabel: 'Open Allergy & Survival Cards →'
           }
         ],
         5: [
@@ -1046,13 +1038,13 @@
             image: 'images/photo_yen_tray.jpg',
             caption: 'FINAL CHECK · 2026–28',
             tag: 'Ready to Fly',
-            title: 'Burn Last Coins & Final Stamp',
+            title: 'Burn Last Coins & Final Quiz',
             bullets: [
               '<strong>Use leftover yen coins</strong> at airport konbinis or top up your physical Suica card — coins can’t easily be exchanged home.',
-              '<strong>Head to Play & Stamp</strong> to pass the 4-question Local-Ready Quiz and earn your <strong>8th and final Eki Stamp (達人)</strong>!',
+              '<strong>Head to Practice</strong> to try the 4-question Local-Ready Quiz and double-check every 2026–28 rule!',
               'Check our 2026–28 Rules & Costs sheet anytime for a complete single-page cheat table.'
             ],
-            secret: 'Every stamp stays saved locally in your browser passport — screenshot it when you hit 8/8!',
+            secret: 'Use the Survival Cards & Emergency tools anytime offline from the Tools tab.',
             toolId: 'rules',
             toolLabel: 'Open 2026–28 Rules & Costs →'
           }
@@ -1681,6 +1673,8 @@
       };
 
       const TOOL_DEFS = [
+        { id: 'survival', icon: '🗣️', title: 'Survival & Allergy Cards', tag: 'Tap-to-Flash', desc: 'Show-staff Japanese dietary flashcards & copyable survival phrases', accent: 'var(--vermilion)' },
+        { id: 'emergency', icon: '🚨', title: 'Emergency & 5 Golden Rules', tag: '110 / 119', desc: 'Tap-to-call Japan emergency lines & the 5 golden travel rules', accent: '#dc2626' },
         { id: 'luggage', icon: '🧳', title: 'Hands-Free Luggage', tag: '4 Tabs', desc: 'Ship to hotel, store 30d at airport, lockers & Ecbo Cloak', accent: 'var(--vermilion)' },
         { id: 'tax', icon: '🏨', title: '2027 Hotel Tax Slider', tag: 'Live Calc', desc: 'Tokyo 3%, Okinawa 2%, Kyoto 5-tier & Osaka nights', accent: 'var(--amber)' },
         { id: 'jr', icon: '🧮', title: 'JR Pass & Airport Trains', tag: 'Jul ’27', desc: 'Haneda vs Narita + Nozomi +¥700 break-even math', accent: 'var(--indigo)' },
@@ -1696,7 +1690,7 @@
       function defaultState() {
         return {
           theme: 'light',
-          screen: 'explore', // explore | chapter | sights | tools | passport | sos
+          screen: 'explore', // explore | chapter | sights | tools
           sightsTab: 'cities',
           sightsCity: 'tokyo',
           dayTripFilter: 'all',
@@ -1708,7 +1702,6 @@
           storyIndex: 0,
           secretOpen: false,
           activeTool: null, // null = grid, or TOOL_DEFS id
-          stamps: {},
           preflightChecks: {},
           bagGuideTab: 'ship',
           taxCity: 'tokyo',
@@ -1733,15 +1726,13 @@
           onigiriWarning: '',
           onigiriQuizPick: null,
           tipPct: 0,
-          tipTestedNonZero: false,
           ramenTicket: null,
           trashSorted: {},
           trashFeedback: null,
           kyotoCheckPick: null,
           washletPressed: [],
           washletLast: null,
-          quizAnswers: {},
-          resetConfirmPending: false
+          quizAnswers: {}
         };
       }
 
@@ -1763,7 +1754,6 @@
           if (!saved || typeof saved !== 'object') return base;
           return Object.assign(base, {
             theme: saved.theme === 'dark' ? 'dark' : 'light',
-            stamps: saved.stamps && typeof saved.stamps === 'object' ? saved.stamps : {},
             preflightChecks: saved.preflightChecks && typeof saved.preflightChecks === 'object' ? saved.preflightChecks : {},
             bagGuideTab: ['ship', 'store', 'lockers', 'rules'].indexOf(saved.bagGuideTab) !== -1 ? saved.bagGuideTab : 'ship',
             taxCity: ['tokyo', 'kyoto', 'osaka', 'okinawa'].indexOf(saved.taxCity) !== -1 ? saved.taxCity : 'tokyo',
@@ -1791,7 +1781,6 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             theme: state.theme,
-            stamps: state.stamps,
             preflightChecks: state.preflightChecks,
             bagGuideTab: state.bagGuideTab,
             taxCity: state.taxCity,
@@ -1819,10 +1808,6 @@
         if (lbl) lbl.textContent = state.theme === 'dark' ? 'Light' : 'Dark';
       }
 
-      function stampCount() {
-        return STOPS.filter(function (s) { return Boolean(state.stamps[s.id]); }).length;
-      }
-
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, function (c) {
           return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -1838,37 +1823,7 @@
         toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3000);
       }
 
-      function spawnSakuraBurst() {
-        const layer = document.getElementById('burstLayer');
-        const colors = ['#f9a8d4', '#fbcfe8', '#C8372D', '#fde047', '#f472b6'];
-        for (let i = 0; i < 16; i++) {
-          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.25;
-          const dist = 70 + Math.random() * 115;
-          const span = document.createElement('span');
-          span.className = 'burst-petal';
-          span.style.background = colors[i % colors.length];
-          span.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
-          span.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px');
-          layer.appendChild(span);
-          setTimeout(function () { span.remove(); }, 900);
-        }
-      }
-
-      function unlockStamp(stopId) {
-        const id = validStopId(stopId);
-        if (state.stamps[id]) return false;
-        state.stamps[id] = true;
-        saveState();
-        updateHeader();
-        spawnSakuraBurst();
-        const st = STOPS[id];
-        showToast('Stamp Unlocked: ' + st.kanji + ' ' + st.stampTitle, stampCount() + ' of 8 collected in your Passport');
-        return true;
-      }
-
       function updateHeader() {
-        const el = document.getElementById('headerStampCount');
-        if (el) el.textContent = stampCount() + '/8';
         document.querySelectorAll('[data-nav]').forEach(function (btn) {
           const nav = btn.getAttribute('data-nav');
           const active = (nav === state.screen) || (nav === 'explore' && state.screen === 'chapter');
@@ -1891,18 +1846,15 @@
 
       function navigate(screen, opts) {
         opts = opts || {};
-        state.screen = screen;
-        if (screen === 'chapter') {
+        state.screen = ['explore', 'chapter', 'sights', 'tools'].indexOf(screen) !== -1 ? screen : 'explore';
+        if (state.screen === 'chapter') {
           state.currentStop = validStopId(opts.stopId !== undefined ? opts.stopId : state.currentStop);
           state.chapterMode = opts.mode || 'stories';
           state.storyIndex = typeof opts.slideIdx === 'number' ? opts.slideIdx : 0;
           state.secretOpen = false;
         }
-        if (screen === 'tools') {
+        if (state.screen === 'tools') {
           state.activeTool = opts.toolId !== undefined ? opts.toolId : null;
-        }
-        if (screen === 'passport') {
-          state.resetConfirmPending = false;
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         render();
@@ -1910,7 +1862,7 @@
 
       function openToolOrRoute(toolId) {
         if (toolId === 'sos_allergy') {
-          navigate('sos');
+          navigate('tools', { toolId: 'survival' });
           return;
         }
         navigate('tools', { toolId: toolId });
@@ -1931,7 +1883,6 @@
 
       /* ---------------- SCREEN 1: EXPLORE ---------------- */
       function renderExplore() {
-        const earned = stampCount();
         const hotDropsHtml = HOT_DROPS.map(function (d) {
           return (
             '<button type="button" data-hot-drop="' + d.id + '" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 h-9 px-3 rounded-full cursor-pointer transition hover:-translate-y-0.5" style="background: var(--surface); border: 1px solid var(--line); color: var(--ink);">' +
@@ -1943,16 +1894,13 @@
         }).join('');
 
         const chaptersHtml = STOPS.map(function (s) {
-          const done = Boolean(state.stamps[s.id]);
           return (
             '<button type="button" data-open-stop="' + s.id + '" class="surface-card rounded-2xl overflow-hidden text-left cursor-pointer p-0 transition-transform duration-200 hover:-translate-y-1 flex flex-col">' +
               '<div class="relative w-full aspect-[4/3] overflow-hidden" style="background: var(--surface-soft);">' +
                 '<img src="' + s.image + '" alt="' + escapeHtml(s.title) + '" class="w-full h-full object-cover" loading="lazy" />' +
                 '<div class="absolute inset-0" style="background: var(--scrim-soft);"></div>' +
                 '<span class="absolute top-2.5 left-2.5 font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background: rgba(23,21,19,0.68); backdrop-filter: blur(6px);">' + s.code + '</span>' +
-                (done
-                  ? '<span class="absolute top-2.5 right-2.5 font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background: var(--vermilion);">✓ ' + s.kanji + '</span>'
-                  : '<span class="absolute top-2.5 right-2.5 text-sm drop-shadow">' + s.icon + '</span>') +
+                '<span class="absolute top-2.5 right-2.5 text-sm drop-shadow">' + s.icon + '</span>' +
                 '<p class="absolute bottom-2 left-2.5 right-2.5 font-serif-ed text-base sm:text-lg font-bold text-white leading-tight drop-shadow">' + escapeHtml(s.short) + '</p>' +
               '</div>' +
               '<div class="p-3 flex-1 flex items-start">' +
@@ -1985,7 +1933,7 @@
             '<div class="space-y-3">' +
               '<div class="flex items-center justify-between px-0.5">' +
                 '<h2 class="font-serif-ed text-xl font-bold">Explore by Topic</h2>' +
-                '<button type="button" data-jump-passport class="text-xs font-bold border-0 bg-transparent cursor-pointer" style="color: var(--vermilion-pill-fg);">Passport ' + earned + '/8 →</button>' +
+                '<button type="button" data-open-tool="survival" class="text-xs font-bold border-0 bg-transparent cursor-pointer" style="color: var(--vermilion-pill-fg);">🗣️ Survival Cards →</button>' +
               '</div>' +
               '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">' + chaptersHtml + '</div>' +
             '</div>' +
@@ -2024,21 +1972,20 @@
         );
       }
 
-      /* ---------------- SCREEN 2: CHAPTER VIEW (PHOTO STORIES | PLAY & STAMP) ---------------- */
+      /* ---------------- SCREEN 2: CHAPTER VIEW (VISUAL GUIDE | PRACTICE) ---------------- */
       function renderChapter() {
         const stop = STOPS[validStopId(state.currentStop)];
         const slides = PHOTO_STORIES[stop.id] || [];
         const maxIdx = Math.max(0, slides.length - 1);
         if (state.storyIndex > maxIdx) state.storyIndex = maxIdx;
         if (state.storyIndex < 0) state.storyIndex = 0;
-        const done = Boolean(state.stamps[stop.id]);
 
         const stripHtml = STOPS.map(function (s) {
           const active = s.id === stop.id;
           return (
             '<button type="button" data-switch-stop="' + s.id + '" class="shrink-0 h-8 px-2.5 rounded-full text-xs font-bold cursor-pointer transition" ' +
               'style="background:' + (active ? 'var(--ink)' : 'var(--surface)') + '; color:' + (active ? 'var(--bg)' : 'var(--muted)') + '; border:1px solid ' + (active ? 'var(--ink)' : 'var(--line)') + ';">' +
-              s.icon + ' ' + escapeHtml(s.short) + (state.stamps[s.id] ? ' ✓' : '') +
+              s.icon + ' ' + escapeHtml(s.short) +
             '</button>'
           );
         }).join('');
@@ -2105,7 +2052,7 @@
                     '<button type="button" data-story-prev class="h-10 px-4 rounded-full text-xs sm:text-sm font-bold cursor-pointer transition ' + (state.storyIndex === 0 ? 'opacity-40' : '') + '" style="background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line);">‹ Prev</button>' +
                     (state.storyIndex < slides.length - 1
                       ? '<button type="button" data-story-next class="h-10 px-5 rounded-full text-xs sm:text-sm font-extrabold text-white border-0 cursor-pointer transition" style="background: var(--vermilion);">Next Tip ›</button>'
-                      : '<button type="button" data-chapter-mode="play" class="h-10 px-5 rounded-full text-xs sm:text-sm font-extrabold text-white border-0 cursor-pointer transition" style="background: var(--matcha);">🎮 Practice &amp; Stamp →</button>') +
+                      : '<button type="button" data-chapter-mode="play" class="h-10 px-5 rounded-full text-xs sm:text-sm font-extrabold text-white border-0 cursor-pointer transition" style="background: var(--matcha);">🎮 Try Practice Lab →</button>') +
                   '</div>' +
                 '</div>' +
               '</div>' +
@@ -2132,7 +2079,7 @@
               '</div>' +
               '<div class="inline-flex p-1 rounded-full shrink-0 self-start sm:self-auto" style="background: var(--surface-soft); border: 1px solid var(--line);">' +
                 '<button type="button" data-chapter-mode="stories" class="h-9 px-4 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (state.chapterMode === 'stories' ? 'var(--surface)' : 'transparent') + '; color:' + (state.chapterMode === 'stories' ? 'var(--ink)' : 'var(--muted)') + '; box-shadow:' + (state.chapterMode === 'stories' ? '0 2px 8px rgba(0,0,0,0.08)' : 'none') + ';">📖 Visual Guide</button>' +
-                '<button type="button" data-chapter-mode="play" class="h-9 px-4 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (state.chapterMode === 'play' ? 'var(--surface)' : 'transparent') + '; color:' + (state.chapterMode === 'play' ? 'var(--vermilion-pill-fg)' : 'var(--ink)') + '; opacity:' + (state.chapterMode === 'play' ? '1' : '0.82') + '; box-shadow:' + (state.chapterMode === 'play' ? '0 2px 8px rgba(0,0,0,0.12)' : 'none') + ';">🎮 Practice' + (done ? ' ✓' : '') + '</button>' +
+                '<button type="button" data-chapter-mode="play" class="h-9 px-4 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (state.chapterMode === 'play' ? 'var(--surface)' : 'transparent') + '; color:' + (state.chapterMode === 'play' ? 'var(--vermilion-pill-fg)' : 'var(--ink)') + '; opacity:' + (state.chapterMode === 'play' ? '1' : '0.82') + '; box-shadow:' + (state.chapterMode === 'play' ? '0 2px 8px rgba(0,0,0,0.12)' : 'none') + ';">🎮 Practice</button>' +
               '</div>' +
             '</div>' +
 
@@ -2142,18 +2089,13 @@
       }
 
       function renderPlayLab(stop) {
-        const done = Boolean(state.stamps[stop.id]);
-        const stampBadge = done
-          ? '<span class="whitespace-nowrap shrink-0 font-mono-ed text-[11px] font-bold px-2.5 py-1 rounded-full text-white" style="background: var(--vermilion);">✓ ' + stop.kanji + '</span>'
-          : '<span class="whitespace-nowrap shrink-0 font-mono-ed text-[11px] font-bold px-2.5 py-1 rounded-full" style="background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line);">Earn ' + stop.kanji + '</span>';
-
         /* Ch 0: Pre-Flight Checklist */
         if (stop.id === 0) {
           const checkedCount = PREFLIGHT_ITEMS.filter(function (i) { return Boolean(state.preflightChecks[i.id]); }).length;
           return (
             '<div class="surface-card rounded-3xl p-5 space-y-4">' +
-              '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Pre-Flight Checklist</h2>' + stampBadge + '</div>' +
-              '<p class="text-sm" style="color: var(--muted);">Check off at least <strong>4 essentials</strong> before flying to earn the <strong>準備 Flight Ready</strong> stamp.</p>' +
+              '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Pre-Flight Checklist</h2>' + '</div>' +
+              '<p class="text-sm" style="color: var(--muted);">Check off your essentials before flying — saved automatically in your browser.</p>' +
               '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
                 PREFLIGHT_ITEMS.map(function (i) {
                   const ck = Boolean(state.preflightChecks[i.id]);
@@ -2177,7 +2119,7 @@
           return (
             '<div class="space-y-4">' +
               '<div class="surface-card rounded-3xl p-5 space-y-3">' +
-                '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Jan 2027 Arrival Card Q4</h2>' + stampBadge + '</div>' +
+                '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Jan 2027 Arrival Card Q4</h2>' + '</div>' +
                 '<div class="rounded-2xl p-3.5" style="background: var(--surface-soft); border: 1px solid var(--line);">' +
                   '<p class="font-mono-ed text-[10px] font-bold uppercase" style="color: var(--vermilion);">New Immigration Question</p>' +
                   '<p class="text-sm font-bold mt-1">“Do you intend to comply with the laws and regulations of Japan?”</p>' +
@@ -2216,7 +2158,7 @@
           return (
             '<div class="space-y-4">' +
               '<div class="surface-card rounded-3xl p-5 space-y-4">' +
-                '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Escalator Side Flip</h2>' + stampBadge + '</div>' +
+                '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Escalator Side Flip</h2>' + '</div>' +
                 '<div class="inline-flex w-full p-1 rounded-full" style="background: var(--surface-soft); border: 1px solid var(--line);">' +
                   '<button type="button" data-esc-city="tokyo" class="flex-1 h-10 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (isTokyo ? 'var(--indigo)' : 'transparent') + '; color:' + (isTokyo ? '#fff' : 'var(--muted)') + ';">🗼 Tokyo</button>' +
                   '<button type="button" data-esc-city="osaka" class="flex-1 h-10 rounded-full text-xs font-extrabold border-0 cursor-pointer transition" style="background:' + (!isTokyo ? 'var(--vermilion)' : 'transparent') + '; color:' + (!isTokyo ? '#fff' : 'var(--muted)') + ';">🏯 Osaka</button>' +
@@ -2261,7 +2203,7 @@
           return (
             '<div class="space-y-4">' +
               '<div class="surface-card rounded-3xl p-5 space-y-3 text-center">' +
-                '<div class="flex items-center justify-between gap-2 text-left"><h2 class="font-serif-ed text-xl font-bold leading-tight">1-2-3 Onigiri Unwrapper</h2>' + stampBadge + '</div>' +
+                '<div class="flex items-center justify-between gap-2 text-left"><h2 class="font-serif-ed text-xl font-bold leading-tight">1-2-3 Onigiri Unwrapper</h2>' + '</div>' +
                 '<p class="text-xs" style="color: var(--muted);">Tap directly on <strong>tab 1 → 2 → 3</strong> on the wrapper (or buttons below) for razor-crisp nori!</p>' +
                 '<div class="flex justify-center">' +
                   '<svg viewBox="0 0 240 205" class="w-56 h-auto select-none" role="img" aria-label="Interactive onigiri wrapper">' +
@@ -2331,7 +2273,7 @@
           return (
             '<div class="space-y-4">' +
               '<div class="surface-card rounded-3xl p-5 space-y-4">' +
-                '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Tipping Trap Tester</h2>' + stampBadge + '</div>' +
+                '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Tipping Trap Tester</h2>' + '</div>' +
                 '<p class="text-xs" style="color: var(--muted);">Slide from 0% to 20% on a ¥1,200 ramen bowl to see what actually happens.</p>' +
                 '<div class="space-y-2">' +
                   '<div class="flex items-center justify-between font-mono-ed text-sm font-bold"><span>Tip: <span id="tipPctOut">' + tip + '%</span></span><span id="tipYenOut">¥' + tipYen + '</span></div>' +
@@ -2364,7 +2306,7 @@
           return (
             '<div class="space-y-4">' +
               '<div class="surface-card rounded-3xl p-5 space-y-4">' +
-                '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Where Does This Trash Go?</h2>' + stampBadge + '</div>' +
+                '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Where Does This Trash Go?</h2>' + '</div>' +
                 (nextItem
                   ? '<div class="rounded-2xl p-4 text-center" style="background: var(--surface-soft); border: 1px solid var(--line);">' +
                       '<span class="text-4xl">' + nextItem.icon + '</span>' +
@@ -2399,8 +2341,8 @@
           const pressed = state.washletPressed || [];
           return (
             '<div class="surface-card rounded-3xl p-5 space-y-4">' +
-              '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Washlet Panel Simulator</h2>' + stampBadge + '</div>' +
-              '<p class="text-xs" style="color: var(--muted);">Tap any <strong>3 buttons</strong> to decode a real Japanese Toto Washlet and earn <strong>極楽 Zen Master</strong>.</p>' +
+              '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Washlet Panel Simulator</h2>' + '</div>' +
+              '<p class="text-xs" style="color: var(--muted);">Tap buttons below to decode a real Japanese Toto Washlet control panel.</p>' +
               (last
                 ? '<div class="rounded-2xl p-3.5 space-y-0.5" style="background: var(--surface-soft); border: 1.5px solid var(--indigo);">' +
                     '<p class="font-serif-ed text-base font-bold">' + last.icon + ' ' + last.kanji + ' — ' + escapeHtml(last.en) + '</p>' +
@@ -2434,8 +2376,8 @@
         }).length;
         return (
           '<div class="surface-card rounded-3xl p-5 space-y-5">' +
-            '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Final Local-Ready Quiz</h2>' + stampBadge + '</div>' +
-            '<p class="text-xs" style="color: var(--muted);">Answer at least <strong>3 of 4</strong> correctly to unlock the final <strong>達人 Local Ready</strong> stamp! Current score: <strong class="font-mono-ed">' + score + '/4</strong></p>' +
+            '<div class="flex items-center justify-between gap-2"><h2 class="font-serif-ed text-xl font-bold">Final Local-Ready Quiz</h2></div>' +
+            '<p class="text-xs" style="color: var(--muted);">Test your 2026–28 Japan readiness! Current score: <strong class="font-mono-ed">' + score + '/4</strong></p>' +
             QUIZ_QUESTIONS.map(function (q, qi) {
               const ans = state.quizAnswers[q.id];
               return (
@@ -2588,6 +2530,21 @@
                       '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(sh.tip) + '</p>' +
                     '</div>';
                   }).join('') +
+                '</div>' +
+              '</div>' +
+
+              /* Real-World Goshuincho Temple Seal Guide */
+              '<div class="surface-card rounded-3xl p-4 sm:p-5 space-y-2.5">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<h2 class="font-serif-ed text-lg font-bold">Real Goshuincho Stamp Guide</h2>' +
+                  '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">¥300–¥500 Coins</span>' +
+                '</div>' +
+                '<p class="text-xs leading-relaxed" style="color: var(--muted);">In Japan, temples &amp; shrines give hand-brushed red calligraphy seals (<em>goshuin</em>) as proof of your visit. Keep these rules in mind:</p>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">' +
+                  '<div class="surface-soft rounded-xl p-3"><strong>1. Buy a Goshuincho (¥1,500–¥2,500):</strong> Accordion-fold book sold at shrine desks. Plain notebooks are refused!</div>' +
+                  '<div class="surface-soft rounded-xl p-3"><strong>2. Carry ¥300–¥500 in Coins:</strong> Most seal desks are cash-only (limited paper-cut editions run ¥1,000–¥1,500).</div>' +
+                  '<div class="surface-soft rounded-xl p-3"><strong>3. Counter Hours (9 AM – 4 PM):</strong> Visit during daytime — offices close before dusk even if grounds stay open.</div>' +
+                  '<div class="surface-soft rounded-xl p-3"><strong>4. Pre-Written Sheets (Kaki-oki):</strong> During busy seasons, staff hand out loose calligraphy sheets to glue in later.</div>' +
                 '</div>' +
               '</div>' +
 
@@ -2818,8 +2775,77 @@
         const def = TOOL_DEFS.find(function (t) { return t.id === state.activeTool; }) || TOOL_DEFS[0];
         let inner = '';
 
-        /* 1. Hands-Free Luggage Planner */
-        if (def.id === 'luggage') {
+        /* 1. Survival & Allergy Tap-to-Flash Cards */
+        if (def.id === 'survival') {
+          inner = (
+            '<div class="space-y-5">' +
+              '<div class="space-y-2.5">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<h2 class="font-serif-ed text-lg font-bold">Dietary &amp; Allergy Cards</h2>' +
+                  '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">Show Staff</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">' +
+                  DIETARY_CARDS.map(function (c) {
+                    return '<button type="button" data-flash-diet="' + c.id + '" class="surface-card rounded-2xl p-3.5 text-left cursor-pointer transition hover:-translate-y-0.5" style="border-left: 4px solid var(--vermilion);"><span class="text-xl block">' + c.icon + '</span><p class="text-xs sm:text-sm font-extrabold mt-1 leading-tight">' + escapeHtml(c.title) + '</p><p class="text-[11px] mt-0.5 truncate" style="color: var(--muted);">Tap to show Japanese</p></button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="space-y-2.5">' +
+                '<h2 class="font-serif-ed text-lg font-bold">Tap-to-Flash Survival Phrases</h2>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+                  PHRASES.map(function (p, i) {
+                    return '<div class="surface-card rounded-2xl p-3.5 flex items-center justify-between gap-2 transition hover:opacity-95">' +
+                      '<button type="button" data-flash-phrase="' + i + '" class="min-w-0 flex-1 text-left bg-transparent border-0 p-0 cursor-pointer" style="color: var(--ink);">' +
+                        '<p class="text-base font-extrabold">' + p.jp + '</p>' +
+                        '<p class="font-mono-ed text-[11px]" style="color: var(--vermilion-pill-fg);">' + p.romaji + '</p>' +
+                        '<p class="text-xs font-semibold mt-0.5" style="color: var(--muted);">' + escapeHtml(p.en) + '</p>' +
+                      '</button>' +
+                      '<button type="button" data-copy-phrase="' + i + '" class="shrink-0 h-8 px-2.5 rounded-full text-[11px] font-bold cursor-pointer" style="background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink);">Copy</button>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        /* 2. Emergency Lines & 5 Golden Rules */
+        else if (def.id === 'emergency') {
+          inner = (
+            '<div class="space-y-5">' +
+              '<div class="space-y-2.5">' +
+                '<h2 class="font-serif-ed text-lg font-bold">Emergency Lines</h2>' +
+                '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' +
+                  EMERGENCY_NUMBERS.map(function (n) {
+                    const telHref = 'tel:' + n.code.replace(/[^0-9#+]/g, '');
+                    return '<a href="' + telHref + '" class="surface-card rounded-2xl p-3.5 text-center block no-underline transition hover:-translate-y-0.5" style="border-top: 3px solid ' + n.color + '; color: var(--ink);">' +
+                      '<p class="font-mono-ed text-base font-extrabold" style="color:' + n.color + ';">' + n.code + '</p>' +
+                      '<p class="text-xs font-bold mt-1">' + n.label + '</p>' +
+                      '<p class="text-[11px]" style="color: var(--muted);">' + n.desc + '</p>' +
+                      '<span class="inline-block font-mono-ed text-[10px] font-bold mt-1.5 px-2 py-0.5 rounded-full" style="background: var(--surface-soft); color:' + n.color + ';">Tap to call</span>' +
+                    '</a>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="surface-card rounded-3xl p-5 space-y-3">' +
+                '<h2 class="font-serif-ed text-xl font-bold">5 Golden Rules</h2>' +
+                '<div class="space-y-2.5">' +
+                  GOLDEN_RULES.map(function (r) {
+                    return '<div class="surface-soft rounded-2xl p-3.5 flex items-start gap-3 text-xs sm:text-sm">' +
+                      '<span class="w-6 h-6 rounded-full flex items-center justify-center font-mono-ed font-bold shrink-0 text-[11px] text-white" style="background: var(--vermilion);">' + r.num + '</span>' +
+                      '<div><strong>' + escapeHtml(r.title) + ':</strong> <span style="color: var(--muted);">' + escapeHtml(r.desc) + '</span></div>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        /* 3. Hands-Free Luggage Planner */
+        else if (def.id === 'luggage') {
           const tab = state.bagGuideTab || 'ship';
           inner = (
             '<div class="surface-card rounded-3xl overflow-hidden">' +
@@ -3199,143 +3225,15 @@
         return { badge: '🚫 OVER 250 CM LIMIT', title: 'Too Large for Shinkansen', desc: 'Not permitted on bullet trains — ship ahead via Yamato Black Cat or JAL ABC.', color: 'var(--vermilion)', bg: 'var(--vermilion-soft)' };
       }
 
-      /* ---------------- SCREEN 4: PASSPORT (GOSHUINCHO) ---------------- */
-      function renderPassport() {
-        const earned = stampCount();
-        const pct = Math.round((earned / STOPS.length) * 100);
-        return (
-          '<section class="screen-enter space-y-5 max-w-3xl mx-auto">' +
-            '<div class="surface-card goshuin-card rounded-3xl p-6 text-center space-y-3">' +
-              '<p class="font-mono-ed text-[11px] font-bold uppercase tracking-widest" style="color: var(--vermilion);">御朱印帳 · Eki Stamp Notebook</p>' +
-              '<h1 class="font-serif-ed text-3xl font-extrabold">Your Japan Passport</h1>' +
-              '<p class="text-sm" style="color: var(--muted);">' + earned + ' of 8 stamps collected — tap any empty stamp to jump straight to its challenge!</p>' +
-              '<div class="max-w-xs mx-auto h-2.5 rounded-full overflow-hidden" style="background: var(--surface-soft); border: 1px solid var(--line);"><div class="h-full rounded-full transition-all duration-500" style="width:' + pct + '%; background: var(--vermilion);"></div></div>' +
-            '</div>' +
-
-            '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">' +
-              STOPS.map(function (s) {
-                const done = Boolean(state.stamps[s.id]);
-                return (
-                  '<button type="button" data-passport-stop="' + s.id + '" class="surface-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 cursor-pointer transition hover:-translate-y-0.5">' +
-                    (done
-                      ? '<div class="eki-stamp w-20 h-20" style="transform: rotate(' + s.rot + ');"><span class="text-2xl font-extrabold leading-none">' + s.kanji + '</span><span class="font-mono-ed text-[9px] font-bold uppercase mt-1">' + s.code + '</span></div>'
-                      : '<div class="w-20 h-20 rounded-full flex flex-col items-center justify-center" style="border: 2px dashed var(--line); color: var(--muted);"><span class="text-xl opacity-50">' + s.icon + '</span><span class="font-mono-ed text-[10px] mt-0.5">' + s.kanji + '</span></div>') +
-                    '<div class="text-center"><p class="font-serif-ed text-sm font-bold leading-tight">' + escapeHtml(s.stampTitle) + '</p><p class="text-[11px]" style="color: var(--muted);">' + (done ? 'Unlocked' : 'Tap to earn →') + '</p></div>' +
-                  '</button>'
-                );
-              }).join('') +
-            '</div>' +
-
-            '<div class="surface-card rounded-2xl p-5 space-y-2.5">' +
-              '<div class="flex items-center justify-between gap-2">' +
-                '<h2 class="font-serif-ed text-lg font-bold">Real Goshuincho Stamp Guide</h2>' +
-                '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">¥300–¥500 Coins</span>' +
-              '</div>' +
-              '<p class="text-xs leading-relaxed" style="color: var(--muted);">In Japan, temples &amp; shrines give hand-brushed red calligraphy seals (<em>goshuin</em>) as proof of your visit. Keep these rules in mind:</p>' +
-              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">' +
-                '<div class="surface-soft rounded-xl p-3"><strong>1. Buy a Goshuincho (¥1,500–¥2,500):</strong> Accordion-fold book sold at shrine desks. Plain notebooks are refused!</div>' +
-                '<div class="surface-soft rounded-xl p-3"><strong>2. Carry ¥300–¥500 in Coins:</strong> Most seal desks are cash-only (limited paper-cut editions run ¥1,000–¥1,500).</div>' +
-                '<div class="surface-soft rounded-xl p-3"><strong>3. Counter Hours (9 AM – 4 PM):</strong> Visit during daytime — offices close before dusk even if grounds stay open.</div>' +
-                '<div class="surface-soft rounded-xl p-3"><strong>4. Pre-Written Sheets (Kaki-oki):</strong> During busy seasons, staff hand out loose calligraphy sheets to glue in later.</div>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3 flex-wrap">' +
-              '<p class="text-xs" style="color: var(--muted);">Progress is saved automatically in your browser.</p>' +
-              (!state.resetConfirmPending
-                ? '<button type="button" id="askResetBtn" class="h-9 px-3.5 rounded-full text-xs font-bold cursor-pointer" style="background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line);">Reset Passport</button>'
-                : '<div class="flex items-center gap-2">' +
-                    '<button type="button" id="cancelResetBtn" class="h-9 px-3 rounded-full text-xs font-bold cursor-pointer" style="background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line);">Cancel</button>' +
-                    '<button type="button" id="confirmResetBtn" class="h-9 px-3.5 rounded-full text-xs font-extrabold text-white border-0 cursor-pointer" style="background: var(--vermilion);">Confirm Reset</button>' +
-                  '</div>') +
-            '</div>' +
-          '</section>'
-        );
-      }
-
-      /* ---------------- SCREEN 5: SOS (ALLERGY CARDS, PHRASES, APPS, EMERGENCY) ---------------- */
-      function renderSos() {
-        return (
-          '<section class="screen-enter space-y-6 max-w-3xl mx-auto">' +
-            '<div>' +
-              '<p class="font-mono-ed text-[11px] font-bold uppercase tracking-wider" style="color: var(--vermilion);">Offline-Ready Pocket Help</p>' +
-              '<h1 class="font-serif-ed text-3xl font-extrabold">SOS &amp; Show-Staff Cards</h1>' +
-              '<p class="text-sm mt-1" style="color: var(--muted);">Tap any card to open a huge, high-contrast Japanese screen you can hand straight to staff.</p>' +
-            '</div>' +
-
-            /* Red-Alert Dietary & Allergy Flashcards */
-            '<div class="space-y-2.5">' +
-              '<h2 class="font-serif-ed text-lg font-bold">Dietary &amp; Allergy Cards</h2>' +
-              '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">' +
-                DIETARY_CARDS.map(function (c) {
-                  return '<button type="button" data-flash-diet="' + c.id + '" class="surface-card rounded-2xl p-3.5 text-left cursor-pointer transition hover:-translate-y-0.5" style="border-left: 4px solid var(--vermilion);"><span class="text-xl block">' + c.icon + '</span><p class="text-xs sm:text-sm font-extrabold mt-1 leading-tight">' + escapeHtml(c.title) + '</p><p class="text-[11px] mt-0.5 truncate" style="color: var(--muted);">Tap to show Japanese</p></button>';
-                }).join('') +
-              '</div>' +
-            '</div>' +
-
-            /* Tap-to-Flash Survival Phrases */
-            '<div class="space-y-2.5">' +
-              '<h2 class="font-serif-ed text-lg font-bold">Tap-to-Flash Survival Phrases</h2>' +
-              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
-                PHRASES.map(function (p, i) {
-                  return '<div class="surface-card rounded-2xl p-3.5 flex items-center justify-between gap-2 transition hover:opacity-95">' +
-                    '<button type="button" data-flash-phrase="' + i + '" class="min-w-0 flex-1 text-left bg-transparent border-0 p-0 cursor-pointer" style="color: var(--ink);">' +
-                      '<p class="text-base font-extrabold">' + p.jp + '</p>' +
-                      '<p class="font-mono-ed text-[11px]" style="color: var(--vermilion-pill-fg);">' + p.romaji + '</p>' +
-                      '<p class="text-xs font-semibold mt-0.5" style="color: var(--muted);">' + escapeHtml(p.en) + '</p>' +
-                    '</button>' +
-                    '<button type="button" data-copy-phrase="' + i + '" class="shrink-0 h-8 px-2.5 rounded-full text-[11px] font-bold cursor-pointer" style="background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink);">Copy</button>' +
-                  '</div>';
-                }).join('') +
-              '</div>' +
-            '</div>' +
-
-            /* Emergency Numbers */
-            '<div class="space-y-2.5">' +
-              '<h2 class="font-serif-ed text-lg font-bold">Emergency Lines</h2>' +
-              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' +
-                EMERGENCY_NUMBERS.map(function (n) {
-                  const telHref = 'tel:' + n.code.replace(/[^0-9#+]/g, '');
-                  return '<a href="' + telHref + '" class="surface-card rounded-2xl p-3.5 text-center block no-underline transition hover:-translate-y-0.5" style="border-top: 3px solid ' + n.color + '; color: var(--ink);">' +
-                    '<p class="font-mono-ed text-base font-extrabold" style="color:' + n.color + ';">' + n.code + '</p>' +
-                    '<p class="text-xs font-bold mt-1">' + n.label + '</p>' +
-                    '<p class="text-[11px]" style="color: var(--muted);">' + n.desc + '</p>' +
-                    '<span class="inline-block font-mono-ed text-[10px] font-bold mt-1.5 px-2 py-0.5 rounded-full" style="background: var(--surface-soft); color:' + n.color + ';">Tap to call</span>' +
-                  '</a>';
-                }).join('') +
-              '</div>' +
-            '</div>' +
-
-            /* Must-Have Apps & 5 Golden Rules */
-            '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
-              '<div class="surface-card rounded-2xl p-4 space-y-2.5">' +
-                '<h3 class="font-serif-ed text-lg font-bold">Must-Have 2026–27 Apps</h3>' +
-                MUST_HAVE_APPS.map(function (a) {
-                  return '<div class="flex items-center justify-between gap-2 text-xs py-1"><span>' + a.icon + ' <strong>' + escapeHtml(a.name) + '</strong></span><span style="color:' + (a.ok ? 'var(--muted)' : 'var(--vermilion)') + ';">' + escapeHtml(a.desc) + '</span></div>';
-                }).join('') +
-              '</div>' +
-              '<div class="surface-card rounded-2xl p-4 space-y-2.5">' +
-                '<h3 class="font-serif-ed text-lg font-bold">5 Golden Rules</h3>' +
-                GOLDEN_RULES.map(function (r) {
-                  return '<div class="flex items-start gap-2.5 text-xs"><span class="w-5 h-5 rounded-full flex items-center justify-center font-mono-ed font-bold shrink-0 text-[10px] text-white" style="background: var(--vermilion);">' + r.num + '</span><div><strong>' + escapeHtml(r.title) + ':</strong> <span style="color: var(--muted);">' + escapeHtml(r.desc) + '</span></div></div>';
-                }).join('') +
-              '</div>' +
-            '</div>' +
-          '</section>'
-        );
-      }
-
       /* ---------------- MAIN RENDER + EVENT BINDING ---------------- */
       function render() {
         applyTheme();
         updateHeader();
         const root = document.getElementById('appRoot');
-        if (state.screen === 'explore') root.innerHTML = renderExplore();
-        else if (state.screen === 'chapter') root.innerHTML = renderChapter();
+        if (state.screen === 'chapter') root.innerHTML = renderChapter();
         else if (state.screen === 'sights') root.innerHTML = renderSights();
         else if (state.screen === 'tools') root.innerHTML = renderTools();
-        else if (state.screen === 'passport') root.innerHTML = renderPassport();
-        else root.innerHTML = renderSos();
+        else root.innerHTML = renderExplore();
         bindDynamicEvents();
       }
 
@@ -3362,8 +3260,6 @@
           el.addEventListener('click', function () { openToolOrRoute(el.getAttribute('data-open-tool')); });
         });
 
-        const jp = document.querySelector('[data-jump-passport]');
-        if (jp) jp.addEventListener('click', function () { navigate('passport'); });
         const js = document.querySelector('[data-jump-sights]');
         if (js) js.addEventListener('click', function () { navigate('sights'); });
 
@@ -3435,14 +3331,12 @@
           }, { passive: true });
         }
 
-        /* Play & Stamp Labs */
+        /* Practice Labs */
         document.querySelectorAll('[data-preflight]').forEach(function (el) {
           el.addEventListener('click', function () {
             const k = el.getAttribute('data-preflight');
             state.preflightChecks[k] = !state.preflightChecks[k];
-            const count = PREFLIGHT_ITEMS.filter(function (i) { return state.preflightChecks[i.id]; }).length;
             saveState();
-            if (count >= 4) unlockStamp(0);
             render();
           });
         });
@@ -3450,7 +3344,6 @@
         document.querySelectorAll('[data-law-pick]').forEach(function (el) {
           el.addEventListener('click', function () {
             state.lawCheckPick = el.getAttribute('data-law-pick');
-            if (state.lawCheckPick === 'yes') unlockStamp(1);
             render();
           });
         });
@@ -3458,8 +3351,6 @@
         document.querySelectorAll('[data-arrival-pick]').forEach(function (el) {
           el.addEventListener('click', function () {
             state.arrivalPick = el.getAttribute('data-arrival-pick');
-            const opt = ARRIVAL_SCENARIO.options.find(function (o) { return o.id === state.arrivalPick; });
-            if (opt && opt.correct) unlockStamp(1);
             render();
           });
         });
@@ -3467,7 +3358,6 @@
         document.querySelectorAll('[data-esc-city]').forEach(function (el) {
           el.addEventListener('click', function () {
             state.escalatorCity = el.getAttribute('data-esc-city');
-            if (state.escalatorCity === 'osaka') unlockStamp(2);
             render();
           });
         });
@@ -3477,8 +3367,6 @@
             const q = el.getAttribute('data-train-q');
             const oi = Number(el.getAttribute('data-train-oi'));
             state.trainAnswers[q] = oi;
-            const scObj = TRAIN_SCENARIOS.find(function (s) { return s.id === q; });
-            if (scObj && scObj.options[oi].correct) unlockStamp(2);
             render();
           });
         });
@@ -3489,7 +3377,6 @@
             if (n === state.onigiriStep + 1) {
               state.onigiriStep = n;
               state.onigiriWarning = '';
-              if (n === 3) unlockStamp(3);
             } else if (n > state.onigiriStep + 1) {
               state.onigiriWarning = 'Pull tab ' + (state.onigiriStep + 1) + ' first so the seaweed doesn’t tear!';
             }
@@ -3502,7 +3389,6 @@
         document.querySelectorAll('[data-onigiri-quiz]').forEach(function (el) {
           el.addEventListener('click', function () {
             state.onigiriQuizPick = el.getAttribute('data-onigiri-quiz');
-            if (state.onigiriQuizPick === 'salmon') unlockStamp(3);
             render();
           });
         });
@@ -3522,10 +3408,6 @@
               : tip <= 10
                 ? 'Waiter looks confused and chases you down the alley to return ¥' + yen + '!'
                 : 'Full sprint rescue! They insist you forgot ¥' + yen + ' on the table!';
-            if (tip > 0 && !state.tipTestedNonZero) {
-              state.tipTestedNonZero = true;
-              unlockStamp(4);
-            }
           });
         }
 
@@ -3542,7 +3424,6 @@
             if (item.correctBin === binId) {
               state.trashSorted[itemId] = true;
               state.trashFeedback = { ok: true, msg: '✅ ' + item.explanation };
-              if (Object.keys(state.trashSorted).length === TRASH_ITEMS.length) unlockStamp(5);
             } else {
               state.trashFeedback = { ok: false, msg: '❌ Try again — ' + item.hint };
             }
@@ -3553,7 +3434,6 @@
         document.querySelectorAll('[data-kyoto-pick]').forEach(function (el) {
           el.addEventListener('click', function () {
             state.kyotoCheckPick = el.getAttribute('data-kyoto-pick');
-            if (state.kyotoCheckPick === 'subway') unlockStamp(5);
             render();
           });
         });
@@ -3563,7 +3443,6 @@
             const k = el.getAttribute('data-washlet');
             state.washletLast = k;
             if (state.washletPressed.indexOf(k) === -1) state.washletPressed.push(k);
-            if (state.washletPressed.length >= 3) unlockStamp(6);
             render();
           });
         });
@@ -3574,11 +3453,6 @@
             const oi = Number(el.getAttribute('data-quiz-oi'));
             state.quizAnswers[qid] = oi;
             saveState();
-            const scNow = QUIZ_QUESTIONS.filter(function (q) {
-              const p = state.quizAnswers[q.id];
-              return typeof p === 'number' && q.options[p] && q.options[p].correct;
-            }).length;
-            if (scNow >= 3) unlockStamp(7);
             render();
           });
         });
@@ -3685,30 +3559,7 @@
           el.addEventListener('click', function () { state.tripYear = el.getAttribute('data-trip-year'); saveState(); render(); });
         });
 
-        /* Passport */
-        document.querySelectorAll('[data-passport-stop]').forEach(function (el) {
-          el.addEventListener('click', function () { navigate('chapter', { stopId: el.getAttribute('data-passport-stop'), mode: 'play' }); });
-        });
-        const askR = document.getElementById('askResetBtn');
-        if (askR) askR.addEventListener('click', function () { state.resetConfirmPending = true; render(); });
-        const canR = document.getElementById('cancelResetBtn');
-        if (canR) canR.addEventListener('click', function () { state.resetConfirmPending = false; render(); });
-        const confR = document.getElementById('confirmResetBtn');
-        if (confR) confR.addEventListener('click', function () {
-          const keepTheme = state.theme;
-          /* Explicitly wipe ALL legacy keys v2–v7 so reloading never resurrects old stamps */
-          try {
-            LEGACY_KEYS.forEach(function (k) { localStorage.removeItem(k); });
-          } catch (e) {}
-          state = defaultState();
-          state.theme = keepTheme;
-          state.screen = 'passport';
-          saveState();
-          showToast('Passport Reset', 'All 8 stamps cleared to 0/8');
-          render();
-        });
-
-        /* SOS Flashcards */
+        /* Survival & Allergy Flashcards */
         document.querySelectorAll('[data-flash-diet]').forEach(function (el) {
           el.addEventListener('click', function () {
             const c = DIETARY_CARDS.find(function (d) { return d.id === el.getAttribute('data-flash-diet'); });
@@ -3741,7 +3592,6 @@
 
       /* Global static listeners */
       document.getElementById('brandBtn').addEventListener('click', function () { navigate('explore'); });
-      document.getElementById('headerPassportBtn').addEventListener('click', function () { navigate('passport'); });
       document.getElementById('themeToggleBtn').addEventListener('click', function () {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         saveState();
