@@ -564,6 +564,7 @@
       <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
         <button type="button" class="top-nav-btn" data-nav="explore"><span>🧭</span><span>Explore</span></button>
         <button type="button" class="top-nav-btn" data-nav="sights"><span>🗾</span><span>Sights</span></button>
+        <button type="button" class="top-nav-btn" data-nav="food"><span>🍜</span><span>Food</span></button>
         <button type="button" class="top-nav-btn" data-nav="tools"><span>🧰</span><span>Tools</span></button>
       </nav>
 
@@ -575,9 +576,10 @@
       </div>
     </div>
 
-    <nav class="grid grid-cols-3 md:hidden" aria-label="Mobile navigation" style="border-top: 1px solid var(--line);">
+    <nav class="grid grid-cols-4 md:hidden" aria-label="Mobile navigation" style="border-top: 1px solid var(--line);">
       <button type="button" class="mobile-nav-btn" data-nav="explore"><span>🧭</span><span>Explore</span></button>
       <button type="button" class="mobile-nav-btn" data-nav="sights"><span>🗾</span><span>Sights</span></button>
+      <button type="button" class="mobile-nav-btn" data-nav="food"><span>🍜</span><span>Food</span></button>
       <button type="button" class="mobile-nav-btn" data-nav="tools"><span>🧰</span><span>Tools</span></button>
     </nav>
   </header>
@@ -636,7 +638,7 @@
         { id: 1, code: '01', short: 'Airport', title: 'Airport Arrival', icon: '✈️', kanji: '到着', stampTitle: 'Touchdown', stampColor: '#C8372D', rot: '-7deg', image: 'images/stop1.jpg', teaser: 'Q4 trap, bag ship & mobile Suica' },
         { id: 2, code: '02', short: 'Trains', title: 'Trains & Taxis', icon: '🚆', kanji: '乗車', stampTitle: 'Rail Rider', stampColor: '#1E3A5F', rot: '5deg', image: 'images/stop2.jpg', teaser: 'Fuji seat E, 160cm bags & doors' },
         { id: 3, code: '03', short: 'Konbini', title: 'The Konbini', icon: '🏪', kanji: '便利', stampTitle: 'Konbini Pro', stampColor: '#2D6A4F', rot: '-4deg', image: 'images/stop3.jpg', teaser: '1% takeout tax, coins & onigiri' },
-        { id: 4, code: '04', short: 'Ramen', title: 'Ramen & Dining', icon: '🍜', kanji: '満腹', stampTitle: 'Ramen Master', stampColor: '#B45309', rot: '6deg', image: 'images/stop4.jpg', teaser: 'Ticket machines, ¥0 tip & dashi' },
+        { id: 4, code: '04', short: 'Food', title: 'Food & Dining', icon: '🍜', kanji: '満腹', stampTitle: 'Ramen Master', stampColor: '#B45309', rot: '6deg', image: 'images/stop4.jpg', teaser: 'Regional eats, queues, ¥0 tip & dashi' },
         { id: 5, code: '05', short: 'Shrines', title: 'Streets & Shrines', icon: '⛩️', kanji: '清潔', stampTitle: 'Clean Streets', stampColor: '#0f766e', rot: '-6deg', image: 'images/stop5.jpg', teaser: 'Kyoto ¥360 bus, bikes & scams' },
         { id: 6, code: '06', short: 'Onsen', title: 'Onsen & Washlet', icon: '♨️', kanji: '極楽', stampTitle: 'Zen Master', stampColor: '#6d28d9', rot: '4deg', image: 'images/stop6.jpg', teaser: 'Slippers, tattoos & toilet panel' },
         { id: 7, code: '07', short: 'Last Day', title: 'Last Day & Quiz', icon: '🏆', kanji: '達人', stampTitle: 'Local Ready', stampColor: '#be123c', rot: '-5deg', image: 'images/stop7.jpg', teaser: 'Airport tax refund & readiness quiz' }
@@ -899,8 +901,8 @@
               '<strong>Waitlists &amp; Bills:</strong> Sign the <strong>namae-kaki (名前書き)</strong> clipboard outside, check <strong>Last Order (L.O.)</strong> 30–60 min pre-close, expect a <strong>1-drink min</strong> at izakayas/cafes, and <strong>pay together at the register</strong> (no split checks).'
             ],
             secret: 'Solo diners often skip the line at counter seats! At ramen & curry shops, eat and leave promptly — lingering after finishing is frowned upon when a line is outside.',
-            toolId: null,
-            toolLabel: null
+            toolId: 'food_guide',
+            toolLabel: 'Open Full Regional & Viral Food Guide →'
           },
           {
             image: 'images/stop4.jpg',
@@ -1589,6 +1591,174 @@
         { icon: '🗻', name: 'Mt. Fuji Yoshida Trail', region: 'Yamanashi', time: '10–12 hrs (often 2 days)', level: 'Hard', tip: 'Open early Jul – early Sep ONLY. Mandatory advance booking & entry fee required to pass the 5th Station gate!' }
       ];
 
+      const FOOD_REGIONAL = [
+        {
+          group: 'cities', regionLabel: 'Big 3 City', icon: '🗼', area: 'Tokyo', tag: 'SUSHI · RAMEN · DEPACHIKA',
+          dishes: [
+            '<strong>Edomae Sushi &amp; Tsukemen:</strong> Counter nigiri, conveyor belts (Sushiro/Kura), and thick dipping noodles.',
+            '<strong>Monjayaki (Tsukishima):</strong> Tokyo’s savory griddled batter specialty — scrape crispy edges right off the teppan.',
+            '<strong>Tendon &amp; Depachika Halls:</strong> Tempura rice bowls plus luxury Isetan Shinjuku / Daimaru Tokyo basement food halls.'
+          ],
+          tip: 'Hit Depachika basements after 7:30 PM for 20–50% markdown stickers on fresh sushi & wagyu bentos!'
+        },
+        {
+          group: 'cities', regionLabel: 'Big 3 City', icon: '⛩️', area: 'Kyoto', tag: 'OBANZAI · YUDOFU · MATCHA',
+          dishes: [
+            '<strong>Obanzai &amp; Yudofu:</strong> Seasonal Kyoto home-style side plates &amp; silky tofu simmered in kelp broth.',
+            '<strong>Nishiki Market Bites:</strong> Sesame dango, grilled tako-tamago skewers, matcha warabimochi &amp; <em>kyo-tsukemono</em> pickles.',
+            '<strong>Matcha &amp; Hojicha Parfaits:</strong> Layered tea jellies, soft serve &amp; mochi at Nakamura Tokichi or Tsujiri.'
+          ],
+          tip: 'Skip crowded Nishiki lunches at noon — snack early (10 AM) and pause beside stalls (no walking while eating).'
+        },
+        {
+          group: 'cities', regionLabel: 'Big 3 City', icon: '🐙', area: 'Osaka', tag: 'KUIDAORE · STREET FOOD',
+          dishes: [
+            '<strong>Takoyaki &amp; Osaka Okonomiyaki:</strong> Molten octopus balls &amp; savory cabbage-pork griddle pancakes.',
+            '<strong>Kushikatsu (Shinsekai):</strong> Deep-fried meat/veggie skewers — strictly <strong>zero double-dipping</strong> in shared sauce!',
+            '<strong>Rikuro’s Cheesecake &amp; 551 Horai:</strong> Warm jiggly soufflé cheesecake &amp; cult steamed pork buns.'
+          ],
+          tip: 'Buy a chilled Rikuro’s cheesecake from the cold counter line to skip the long warm-batch queue!'
+        },
+        {
+          group: 'tokyo_trips', regionLabel: 'Tokyo Day Trip', icon: '⛩️', area: 'Nikko', tag: 'YUBA · SOBA · BERRIES',
+          dishes: [
+            '<strong>Yuba (Silky Tofu Skin):</strong> Nikko’s signature mountain delicacy — served in creamy ramen, sashimi-style, or rice bowls.',
+            '<strong>Fried Yuba Manju:</strong> Crispy sweet-salty red-bean pastry dusted with coarse sea salt right outside Tobu-Nikko Station.',
+            '<strong>Buckwheat Soba &amp; Tochiotome:</strong> Cold spring-water soba + sweet Tochigi strawberries in winter/spring.'
+          ],
+          tip: 'Grab a fried Yuba Manju at Sakaeya right near the station before boarding your train back to Asakusa.'
+        },
+        {
+          group: 'tokyo_trips', regionLabel: 'Tokyo Day Trip', icon: '🌊', area: 'Kamakura & Enoshima', tag: 'SHIRASU · SENBEI · CURRY',
+          dishes: [
+            '<strong>Shirasu-don:</strong> Freshly caught coastal whitebait over warm rice (raw or lightly boiled — best spring–fall).',
+            '<strong>Giant Tako Senbei (Enoshima):</strong> Whole squid/octopus pressed paper-thin on a sizzling iron plate right in front of you.',
+            '<strong>Giraffa Crispy Curry Pan:</strong> Viral golden-fried bread stuffed with rich spiced cheese curry on Komachi-dori.'
+          ],
+          tip: 'Fresh raw shirasu (nama-shirasu) is weather-dependent — look for the morning catch sign outside Enoshima shops.'
+        },
+        {
+          group: 'tokyo_trips', regionLabel: 'Tokyo Day Trip', icon: '♨️', area: 'Hakone', tag: 'KURO-TAMAGO · ONSEN',
+          dishes: [
+            '<strong>Kuro-tamago (Black Eggs):</strong> Hard-boiled in Owakudani’s volcanic sulfur springs (locals say +7 years of life per egg!).',
+            '<strong>Onsen Manju &amp; Wakasagi:</strong> Steamed brown-sugar buns &amp; crispy Lake Ashi pond smelt.',
+            '<strong>Handmade Zaru Soba:</strong> Chilled mountain buckwheat noodles near Hakone-Yumoto Station.'
+          ],
+          tip: 'Buy kuro-tamago in 4-packs at the Owakudani ropeway summit — they’re sold hot straight from the sulfur steam.'
+        },
+        {
+          group: 'tokyo_trips', regionLabel: 'Tokyo Day Trip', icon: '🗻', area: 'Lake Kawaguchiko', tag: 'HOTO · FUJI SWEETS',
+          dishes: [
+            '<strong>Hoto Noodle Stew:</strong> Thick, flat udon-style noodles simmered in hearty miso broth with sweet kabocha pumpkin &amp; mushrooms.',
+            '<strong>Fuji-Shaped Melonpan:</strong> Blue-and-white iced buns shaped like snow-capped Mt. Fuji at local bakeries.',
+            '<strong>Yamanashi Peaches &amp; Grapes:</strong> Peak juicy summer-to-early-autumn local fruit parfaits &amp; soft serve.'
+          ],
+          tip: 'Hoto Fudo serves bubbling cast-iron pots inside an iconic cloud-shaped pavilion — go early on cool Fuji days.'
+        },
+        {
+          group: 'tokyo_trips', regionLabel: 'Tokyo Day Trip', icon: '🏮', area: 'Yokohama & Kawagoe', tag: 'DUMPLINGS · SWEET POTATO',
+          dishes: [
+            '<strong>Yokohama Chinatown:</strong> Pan-fried soup dumplings (<em>yaki-shoronpo</em>) &amp; giant steamed pork buns.',
+            '<strong>Cup Noodles Museum:</strong> Custom-design your own cup ramen flavor &amp; toppings in Minatomirai.',
+            '<strong>Kawagoe (Little Edo):</strong> Crisp sweet-potato chips (<em>oimo-chips</em>), purple soft serve &amp; charcoal-grilled <em>unagi</em>.'
+          ],
+          tip: 'In Kawagoe, try aged unagi lunch sets in the Kurazukuri warehouse district before mid-afternoon sellouts.'
+        },
+        {
+          group: 'kansai_beyond', regionLabel: 'Kansai Day Trip', icon: '🦌', area: 'Nara', tag: 'MOCHI · LEAF SUSHI',
+          dishes: [
+            '<strong>Nakatanidou Yomogi Mochi:</strong> Famous high-speed hand-pounded mugwort mochi filled with warm sweet red bean.',
+            '<strong>Kakinoha-zushi:</strong> Pressed salmon or mackerel sushi wrapped in fragrant persimmon leaves — great train lunch.',
+            '<strong>Kuzu Mochi &amp; Chagayu:</strong> Translucent arrowroot dessert &amp; soothing roasted-tea rice porridge.'
+          ],
+          tip: 'Watch Nakatanidou’s pounding demo along Sanjo-dori (near Kintetsu-Nara) and eat the mochi while it’s still warm!'
+        },
+        {
+          group: 'kansai_beyond', regionLabel: 'Kansai Day Trip', icon: '🍵', area: 'Uji', tag: 'CEREMONIAL MATCHA',
+          dishes: [
+            '<strong>Nama Cha Zeri:</strong> Signature chilled matcha jelly with ice cream, shiratama dumplings &amp; red bean at Nakamura Tokichi.',
+            '<strong>Itohkyuemon Parfaits:</strong> Seasonal Uji matcha towers &amp; creamy matcha tiramisu along the river.',
+            '<strong>Green Matcha Soba:</strong> Delicate tea-infused buckwheat noodles served hot or chilled.'
+          ],
+          tip: 'Grab a paper waitlist ticket at Nakamura Tokichi Honten FIRST, then stroll Byodoin Temple while waiting.'
+        },
+        {
+          group: 'kansai_beyond', regionLabel: 'Kansai Day Trip', icon: '🏯', area: 'Himeji', tag: 'GINGER ODEN · ANAGO',
+          dishes: [
+            '<strong>Himeji Oden:</strong> Comforting simmered daikon, egg &amp; fishcake uniquely served with sharp <strong>ginger soy sauce</strong>.',
+            '<strong>Grilled Anago-don:</strong> Fluffy glazed sea conger eel served over hot rice — lighter and sweeter than unagi.',
+            '<strong>Almond Toast:</strong> Classic local kissaten café breakfast slathered in sweet roasted-almond butter.'
+          ],
+          tip: 'Anago stalls sit right down Miyuki-dori between Himeji Station and the white castle keep.'
+        },
+        {
+          group: 'kansai_beyond', regionLabel: 'Kansai & Island', icon: '🕊️', area: 'Hiroshima & Miyajima', tag: 'OKONOMIYAKI · OYSTERS',
+          dishes: [
+            '<strong>Hiroshima-Style Okonomiyaki:</strong> Layered crepe, mountain of cabbage, crispy yakisoba/udon noodles &amp; fried egg.',
+            '<strong>Charred Miyajima Oysters:</strong> Plump Seto Inland Sea oysters grilled right on the half-shell.',
+            '<strong>Momiji Manju:</strong> Warm maple-leaf sponge cakes filled with custard, matcha, red bean, or fried on a stick (<em>age-momiji</em>).'
+          ],
+          tip: 'Sit at the teppan griddle at Okonomimura (multi-floor building) to watch chefs build the layered pancake live!'
+        },
+        {
+          group: 'kansai_beyond', regionLabel: 'Beyond Golden Route', icon: '🎨', area: 'Kanazawa', tag: 'SEAFOOD · GOLD LEAF',
+          dishes: [
+            '<strong>Nodoguro &amp; Kaisendon:</strong> Rich “blackthroat seaperch” &amp; overflowing Sea of Japan sashimi bowls at Omicho Market.',
+            '<strong>Kanazawa Curry:</strong> Thick dark curry topped with pork katsu &amp; shredded cabbage — eaten with a fork!',
+            '<strong>Gold-Leaf Soft Serve:</strong> Creamy Hokkaido milk cone wrapped in edible 24k Kanazawa gold leaf.'
+          ],
+          tip: 'Visit Omicho Market right at 9–10 AM for breakfast kaisendon before lunch lines wrap around the alley.'
+        },
+        {
+          group: 'kansai_beyond', regionLabel: 'Japan Alps', icon: '🏡', area: 'Shirakawa-go & Takayama', tag: 'HIDA BEEF · MISO',
+          dishes: [
+            '<strong>Hida Beef Skewers &amp; Nigiri:</strong> Melt-in-your-mouth A5 alpine wagyu served over edible crispy rice crackers.',
+            '<strong>Hoba Miso:</strong> Savory sweet miso, mushrooms &amp; beef grilled on a fragrant dried magnolia leaf.',
+            '<strong>Gohei Mochi:</strong> Skewered pounded rice cakes brushed with nutty roasted miso glaze.'
+          ],
+          tip: 'Hida beef in Takayama’s Sanmachi old town rivals Kobe beef at noticeably gentler prices.'
+        },
+        {
+          group: 'kansai_beyond', regionLabel: 'Subtropical Island', icon: '🌺', area: 'Okinawa', tag: 'OKINAWA SOBA · UBE',
+          dishes: [
+            '<strong>Okinawa Soba:</strong> Thick wheat noodles in light bonito-pork broth topped with melting braised <em>rafute</em> pork belly.',
+            '<strong>Goya Champuru &amp; Sata Andagi:</strong> Stir-fried bitter melon with tofu/egg &amp; crisp brown-sugar Okinawan doughnuts.',
+            '<strong>Blue Seal Beni-imo:</strong> Cult purple sweet potato soft serve &amp; island shikuwasa citrus sorbet.'
+          ],
+          tip: 'Grab Okinawan soba + soki ribs near Shuri Castle or Makishi Public Market in Naha.'
+        }
+      ];
+
+      const FOOD_MUST_TRY = [
+        { icon: '🍜', name: 'Ramen (4 Regional Styles)', category: 'Noodles · Ticket Machine', price: '¥900–¥1,500', orderTip: 'Try Tokyo Shoyu (soy), Hakata Tonkotsu (rich pork), Sapporo Miso, or light Shio — plus thick dipping Tsukemen. Order at the vending machine, sit, slurp!' },
+        { icon: '🍣', name: 'Sushi: Belt + Counter', category: 'Seafood · Classic', price: '¥1k–¥6k+', orderTip: 'Start at conveyor belts (Sushiro/Kura, ¥100–¥300/plate on English tablets), then splurge on a lunch omakase set (~1/3 the price of dinner).' },
+        { icon: '🥩', name: 'Wagyu Yakiniku & Gyukatsu', category: 'Beef · Grill It Yourself', price: '¥1,800–¥5k', orderTip: 'Grill marbled A5 slices at your yakiniku table, or try seared rare panko-crusted beef cutlet (gyukatsu) finished on a personal hot stone.' },
+        { icon: '🍢', name: 'Yakitori & Izakaya Night', category: 'Skewers · Pub Food', price: '¥2k–¥4k', orderTip: 'Charcoal chicken skewers — order negima (scallion), tsukune (meatball) & kawa (crispy skin). Pick shio (salt) or tare (sweet soy). Pair with highball or lemon sour!' },
+        { icon: '🍛', name: 'Tonkatsu & Katsu Curry', category: 'Comfort Food', price: '¥1,000–¥2.2k', orderTip: 'Choose rosu (juicy pork loin) or hire (lean fillet) with endless shredded cabbage. For rich curry rice, hit CoCo Ichibanya or Joto Curry.' },
+        { icon: '🍤', name: 'Tempura & Tendon', category: 'Crispy · Light Batter', price: '¥900–¥2.5k', orderTip: 'Airy fried shrimp & seasonal veggies served fresh — dip in tentsuyu broth (contains fish dashi!) or flake salt & yuzu.' },
+        { icon: '🍚', name: 'Donburi Rice Bowls', category: 'Fast & Filling', price: '¥500–¥2.5k', orderTip: 'Kaisendon (sashimi over rice), oyakodon (chicken & egg), or gyudon beef bowls at Yoshinoya/Matsuya for a fast sub-¥700 hot meal.' },
+        { icon: '🥢', name: 'Udon & Cold Zaru Soba', category: 'Noodles · Everyday', price: '¥600–¥1.2k', orderTip: 'Chewy self-serve Sanuki udon (Marugame Seimen) with hot tempura, or chilled buckwheat soba dipped in cold tsuyu — lifesaver in humid summer.' },
+        { icon: '🍱', name: 'Teishoku Sets & Depachika', category: 'Balanced Meal', price: '¥800–¥1.6k', orderTip: 'Local lunch set meals (grilled fish/ginger pork + rice + miso + pickles) offer unmatched value. Also grab bentos in department-store basements.' },
+        { icon: '🐟', name: 'Unagi (Grilled Eel)', category: 'Regional Classic', price: '¥2.5k–¥4.5k', orderTip: 'Charcoal-grilled river eel lacquered in sweet-savory tare over fluffy rice. Order hitsumabushi style to enjoy it 3 ways (plain, condiments, poured dashi).' },
+        { icon: '🏪', name: 'Konbini Food Run', category: '24/7 Essential', price: '¥400–¥800', orderTip: '7-Eleven creamy egg sando, FamilyMart Famichiki fried chicken, Lawson Karaage-kun bites & crispy pull-tab onigiri — legitimately delicious.' },
+        { icon: '🍲', name: 'Shabu-Shabu & Sukiyaki', category: 'Hot Pot · Group', price: '¥2.5k–¥5k', orderTip: 'Swish paper-thin wagyu in simmering kelp broth (shabu-shabu) or sweet soy broth dipped in safe, pasteurized raw egg (sukiyaki).' }
+      ];
+
+      const FOOD_VIRAL = [
+        { icon: '🥤', name: '7-Eleven Fresh Smoothies', where: '7-Eleven Freezers Nationwide', verdict: 'WORTH IT', desc: 'Pick a frozen real-fruit cup (mango/berry/green), scan at the register (~¥300), and blend it yourself in 60 seconds inside the in-store machine.' },
+        { icon: '🥩', name: 'Gyukatsu Motomura', where: 'Shinjuku · Shibuya · Kyoto · Osaka', verdict: 'GO EARLY', desc: 'Viral rare-fried beef cutlet seared on your own sizzling hot stone. Peak waits hit 60m+ — line up right at 11 AM opening or 3 PM lull!' },
+        { icon: '🍵', name: 'Suzukien Matcha Gelato (Lv 1–7)', where: 'Asakusa, Tokyo', verdict: 'WORTH IT', desc: 'Seven matcha intensity tiers ending at pitch-green Level 7 — the world’s richest gelato. Grab Level 4–5 for balance or brave Level 7 if you love bitter tea!' },
+        { icon: '🍩', name: 'I’m donut? Brioche Nama Donuts', where: 'Shibuya · Harajuku · Omotesando', verdict: 'SMART SWAP', desc: 'Pillowy melt-in-mouth donuts. Shibuya queues hit 60m+ — skip the line by hitting smaller branches early or grabbing a bakery crepe nearby.' },
+        { icon: '🥪', name: 'Age.3 Fried Sandos & Maisen', where: 'Ginza / Harajuku / Depachika', verdict: 'GO EARLY', desc: 'Age.3’s crispy fried whipped-cream sandos blow up on IG/TikTok; Maisen’s pork katsu sando in department stores is a zero-wait classic.' },
+        { icon: '🥞', name: 'Fluffy Soufflé Pancakes', where: 'A Happy Pancake · Flipper’s', verdict: 'BOOK AHEAD', desc: 'Cloud-soft wobbling stacks cooked to order (~20 min bake time). Reserve online 2 weeks ahead so you don’t lose an hour standing outside.' },
+        { icon: '🥐', name: 'Truffle Bakery Shio Pan', where: 'Tokyo Station · Hiroo · Osaka', verdict: 'WORTH IT', desc: 'Japan’s cult ~¥250 white-truffle salted butter roll. Fast grab-and-go line — buy two, it’s unbelievable warm.' },
+        { icon: '🍈', name: 'Kagetsudo Melonpan & Cremia', where: 'Asakusa & Tourist Cafes', verdict: 'WORTH IT', desc: 'Warm jumbo cookie-crust bun (2,000 baked daily, sells out early) + silky 25% Hokkaido-cream Cremia soft serve in a crisp cookie cone.' },
+        { icon: '🧀', name: 'Rikuro’s Cheesecake & 551 Horai', where: 'Namba / Shin-Osaka Station', verdict: 'PRO HACK', desc: 'Famous bell-ringing jiggly cheesecake (~¥1k) & steamed pork buns. Skip the hot line by picking up a chilled box to eat later in your hotel!' },
+        { icon: '🍜', name: 'Ichiran Solo Ramen Booths', where: 'Nationwide (many 24h)', verdict: 'SMART SWAP', desc: 'Fun “focus booth” tonkotsu ritual via paper sheet — great late-night jet-lag meal, but skip 60m peak waits in favor of a 3.5+ Tabelog shop.' },
+        { icon: '🍓', name: 'Strawberry Daifuku & Taiyaki', where: 'Market Streets · Winter–Spring', verdict: 'SEASONAL HIT', desc: 'Sweet juicy whole strawberries wrapped in soft mochi & bean paste (or candied ichigo ame), plus fresh crispy fish-shaped taiyaki.' },
+        { icon: '🏷️', name: '7:30 PM Depachika Half-Price Run', where: 'Isetan · Daimaru · Takashimaya', verdict: 'LOCAL HACK', desc: 'Department-store food basements slash chef-made sushi, tempura & wagyu bentos 20–50% off about 45–60 min before closing!' }
+      ];
+
       const PARK_PICKS = {
         biovortex: { label: 'teamLab Biovortex', city: 'Kyoto Station', price: '¥3,800+', dur: '3–4 hrs', badge: 'NEW & LARGEST', desc: 'Opened Oct 2025 a short walk from Kyoto Station — teamLab’s largest museum in Japan (50+ works, 10,000 m²). Dry museum; ideal rainy-day or arrival anchor!' },
         planets: { label: 'teamLab Planets', city: 'Toyosu, Tokyo', price: '¥3,800+', dur: '3–4 hrs', badge: 'ENDS 2027!', desc: 'Barefoot sensory museum where knee-deep water surrounds you — top pick with kids. Scheduled to run only until the END OF 2027, so prioritize it now!' },
@@ -1690,9 +1860,11 @@
       function defaultState() {
         return {
           theme: 'light',
-          screen: 'explore', // explore | chapter | sights | tools
+          screen: 'explore', // explore | chapter | sights | food | tools
           sightsTab: 'cities',
           sightsCity: 'tokyo',
+          foodTab: 'regional',
+          foodRegion: 'all',
           dayTripFilter: 'all',
           parkPick: 'biovortex',
           routeDays: '10',
@@ -1846,7 +2018,7 @@
 
       function navigate(screen, opts) {
         opts = opts || {};
-        state.screen = ['explore', 'chapter', 'sights', 'tools'].indexOf(screen) !== -1 ? screen : 'explore';
+        state.screen = ['explore', 'chapter', 'sights', 'food', 'tools'].indexOf(screen) !== -1 ? screen : 'explore';
         if (state.screen === 'chapter') {
           state.currentStop = validStopId(opts.stopId !== undefined ? opts.stopId : state.currentStop);
           state.chapterMode = opts.mode || 'stories';
@@ -1861,6 +2033,10 @@
       }
 
       function openToolOrRoute(toolId) {
+        if (toolId === 'food_guide') {
+          navigate('food');
+          return;
+        }
         if (toolId === 'sos_allergy') {
           navigate('tools', { toolId: 'survival' });
           return;
@@ -2741,7 +2917,166 @@
         );
       }
 
-      /* ---------------- SCREEN 3: TOOLS HUB (9 STANDALONE TOOLS) ---------------- */
+      /* ---------------- SCREEN: FOOD (REGIONAL · MUST-TRY · VIRAL YT/IG/TIKTOK · RULES) ---------------- */
+      function renderFood() {
+        const tab = state.foodTab || 'regional';
+        const tabs = [
+          ['regional', '🗺️ Regional Specialties'],
+          ['musttry', '🍽️ First-Timer Must-Tries'],
+          ['viral', '🔥 Viral YT / IG / TikTok'],
+          ['etiquette', '🥢 Dining Rules & Queues']
+        ];
+
+        const tabBar = tabs.map(function (t) {
+          const active = tab === t[0];
+          return '<button type="button" data-food-tab="' + t[0] + '" class="shrink-0 whitespace-nowrap h-9 px-3.5 rounded-full text-xs font-extrabold cursor-pointer transition" ' +
+            'style="background:' + (active ? 'var(--ink)' : 'var(--surface)') + '; color:' + (active ? 'var(--bg)' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--ink)' : 'var(--line)') + ';">' + t[1] + '</button>';
+        }).join('');
+
+        let content = '';
+        if (tab === 'regional') {
+          const flt = state.foodRegion || 'all';
+          const list = flt === 'all' ? FOOD_REGIONAL : FOOD_REGIONAL.filter(function (f) { return f.group === flt; });
+          content = (
+            '<div class="space-y-4">' +
+              '<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">' +
+                [['all', 'All Areas (' + FOOD_REGIONAL.length + ')'], ['cities', 'Big 3 Cities'], ['tokyo_trips', 'Tokyo Day Trips'], ['kansai_beyond', 'Kansai & Beyond']].map(function (f) {
+                  const active = flt === f[0];
+                  return '<button type="button" data-food-region="' + f[0] + '" class="shrink-0 whitespace-nowrap h-8 px-3 rounded-full text-xs font-bold cursor-pointer transition" ' +
+                    'style="background:' + (active ? 'var(--vermilion)' : 'var(--surface)') + '; color:' + (active ? '#fff' : 'var(--ink)') + '; border:1px solid ' + (active ? 'var(--vermilion)' : 'var(--line)') + ';">' + f[1] + '</button>';
+                }).join('') +
+              '</div>' +
+
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                list.map(function (r) {
+                  return '<div class="surface-card rounded-2xl p-4 space-y-2">' +
+                    '<div class="flex items-start justify-between gap-2">' +
+                      '<div>' +
+                        '<p class="font-serif-ed text-base font-bold leading-snug">' + r.icon + ' ' + escapeHtml(r.area) + '</p>' +
+                        '<p class="font-mono-ed text-[10px] font-semibold mt-0.5" style="color: var(--vermilion-pill-fg);">' + escapeHtml(r.tag) + '</p>' +
+                      '</div>' +
+                      '<span class="font-mono-ed text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0" style="background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line);">' + escapeHtml(r.regionLabel) + '</span>' +
+                    '</div>' +
+                    '<ul class="space-y-1 m-0 p-0 list-none">' +
+                      r.dishes.map(function (d) {
+                        return '<li class="flex items-start gap-2 text-xs leading-relaxed"><span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--vermilion);"></span><span>' + d + '</span></li>';
+                      }).join('') +
+                    '</ul>' +
+                    '<p class="text-[11px] leading-relaxed p-2.5 rounded-xl" style="background: var(--surface-soft); color: var(--muted);"><strong>Tip:</strong> ' + escapeHtml(r.tip) + '</p>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        } else if (tab === 'musttry') {
+          content = (
+            '<div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3">' +
+              '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                '<h2 class="font-serif-ed text-xl font-bold">12 Essential First-Timer Dishes</h2>' +
+                '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--matcha-soft); color: var(--matcha);">Zero Tipping Anywhere</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                FOOD_MUST_TRY.map(function (m) {
+                  return '<div class="surface-soft rounded-2xl p-4 space-y-1.5">' +
+                    '<div class="flex items-start justify-between gap-2">' +
+                      '<div>' +
+                        '<p class="text-sm font-extrabold leading-snug">' + m.icon + ' ' + escapeHtml(m.name) + '</p>' +
+                        '<p class="font-mono-ed text-[10px] font-semibold mt-0.5" style="color: var(--muted);">' + escapeHtml(m.category) + '</p>' +
+                      '</div>' +
+                      '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0" style="background: var(--surface); color: var(--vermilion-pill-fg); border: 1px solid var(--line);">' + escapeHtml(m.price) + '</span>' +
+                    '</div>' +
+                    '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(m.orderTip) + '</p>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        } else if (tab === 'viral') {
+          content = (
+            '<div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3">' +
+              '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                '<h2 class="font-serif-ed text-xl font-bold">Trending on YouTube, Instagram &amp; TikTok</h2>' +
+                '<span class="font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--vermilion-soft); color: var(--vermilion-pill-fg);">Honest Wait-Time Verdicts</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                FOOD_VIRAL.map(function (v) {
+                  const isGreen = v.verdict === 'WORTH IT' || v.verdict === 'LOCAL HACK' || v.verdict === 'PRO HACK';
+                  const isAmber = v.verdict === 'GO EARLY' || v.verdict === 'BOOK AHEAD' || v.verdict === 'SEASONAL HIT';
+                  const vBg = isGreen ? 'var(--matcha-soft)' : isAmber ? 'var(--amber-soft)' : 'var(--indigo-soft)';
+                  const vFg = isGreen ? 'var(--matcha)' : isAmber ? 'var(--amber)' : 'var(--indigo)';
+                  return '<div class="surface-soft rounded-2xl p-4 space-y-1.5">' +
+                    '<div class="flex items-start justify-between gap-2">' +
+                      '<div>' +
+                        '<p class="text-sm font-extrabold leading-snug">' + v.icon + ' ' + escapeHtml(v.name) + '</p>' +
+                        '<p class="font-mono-ed text-[10px] font-semibold mt-0.5" style="color: var(--muted);">' + escapeHtml(v.where) + '</p>' +
+                      '</div>' +
+                      '<span class="font-mono-ed text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0" style="background:' + vBg + '; color:' + vFg + ';">' + escapeHtml(v.verdict) + '</span>' +
+                    '</div>' +
+                    '<p class="text-xs leading-relaxed" style="color: var(--muted);">' + escapeHtml(v.desc) + '</p>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        } else {
+          content = (
+            '<div class="space-y-4">' +
+              '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+                '<div class="surface-card rounded-2xl p-4 space-y-1.5" style="border-left: 4px solid var(--vermilion);">' +
+                  '<p class="text-sm font-extrabold">⏱️ Beat Peak Restaurant Queues</p>' +
+                  '<p class="text-xs leading-relaxed" style="color: var(--muted);">Lunch rush hits <strong>12:00–1:30 PM</strong> &amp; dinner <strong>6:30–8:30 PM</strong>. Eat at <strong>11:15 AM</strong> or <strong>5:15 PM</strong> to walk straight in — and solo diners often skip the line at counter seats!</p>' +
+                '</div>' +
+                '<div class="surface-card rounded-2xl p-4 space-y-1.5" style="border-left: 4px solid var(--indigo);">' +
+                  '<p class="text-sm font-extrabold">📋 Namae-kaki Waitlists &amp; Last Order</p>' +
+                  '<p class="text-xs leading-relaxed" style="color: var(--muted);">If a clipboard sits outside, write your name + party size (<em>namae-kaki</em> / 名前書き). Check <strong>Last Order (L.O.)</strong> — usually 30–60 min before closing.</p>' +
+                '</div>' +
+                '<div class="surface-card rounded-2xl p-4 space-y-1.5" style="border-left: 4px solid var(--matcha);">' +
+                  '<p class="text-sm font-extrabold">⭐ Tabelog 3.5+ vs. Viral Wait Times</p>' +
+                  '<p class="text-xs leading-relaxed" style="color: var(--muted);">TikTok/IG spots often run <strong>45–90+ min</strong> waits. Japanese locals grade tough on Tabelog — anything <strong>3.5+</strong> two blocks away usually tastes just as incredible with a 5–10 min wait.</p>' +
+                '</div>' +
+                '<div class="surface-card rounded-2xl p-4 space-y-1.5" style="border-left: 4px solid var(--amber);">' +
+                  '<p class="text-sm font-extrabold">💴 Zero Tipping, Otoshi &amp; Single Check</p>' +
+                  '<p class="text-xs leading-relaxed" style="color: var(--muted);">Never tip (¥0). Expect a normal <strong>¥300–¥500 otoshi</strong> appetizer at izakayas, a <strong>1-drink min</strong> at cafes/bars, and <strong>pay together at the register</strong> (no split checks).</p>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="surface-card rounded-2xl p-4 space-y-1.5" style="border-left: 4px solid #dc2626;">' +
+                '<p class="text-sm font-extrabold">🐟 Hidden Fish Dashi &amp; Chopstick Etiquette</p>' +
+                '<p class="text-xs leading-relaxed" style="color: var(--muted);">Clear miso soup, veggie udon &amp; tempura dipping sauce (<em>tentsuyu</em>) almost always contain <strong>bonito fish stock</strong>. Never stick chopsticks upright in rice or pass food chopstick-to-chopstick.</p>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+                '<button type="button" data-open-tool="survival" class="surface-card rounded-2xl p-4 text-left cursor-pointer transition hover:-translate-y-0.5 flex items-center justify-between gap-3">' +
+                  '<div><p class="text-sm font-extrabold">🗣️ Allergy &amp; Survival Cards</p><p class="text-xs mt-0.5" style="color: var(--muted);">Tap-to-flash Japanese cards to show staff</p></div>' +
+                  '<span class="text-lg font-bold" style="color: var(--vermilion);">→</span>' +
+                '</button>' +
+                '<button type="button" data-jump-food-practice class="surface-card rounded-2xl p-4 text-left cursor-pointer transition hover:-translate-y-0.5 flex items-center justify-between gap-3">' +
+                  '<div><p class="text-sm font-extrabold">🎮 Tipping &amp; Ticket Lab</p><p class="text-xs mt-0.5" style="color: var(--muted);">Practice ramen machines &amp; the ¥0 tip slider</p></div>' +
+                  '<span class="text-lg font-bold" style="color: var(--matcha);">→</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<section class="screen-enter space-y-4 max-w-4xl mx-auto">' +
+            '<div class="relative rounded-3xl overflow-hidden shadow-md" style="min-height: 155px;">' +
+              '<img src="images/stop4.jpg" alt="Japanese food alley at night" class="absolute inset-0 w-full h-full object-cover" />' +
+              '<div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(16,14,12,0.88) 0%, rgba(16,14,12,0.62) 60%, rgba(16,14,12,0.28) 100%);"></div>' +
+              '<div class="relative z-10 p-5 sm:p-6 flex flex-col justify-end" style="min-height: 155px;">' +
+                '<p class="font-mono-ed text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-white/85">満腹 · Regional &amp; Viral Eats</p>' +
+                '<h1 class="font-serif-ed text-2xl sm:text-3xl font-extrabold text-white leading-tight">Japan Food Guide</h1>' +
+                '<p class="text-xs sm:text-sm text-white/90 mt-1 max-w-lg">Regional specialties for every stop on your route, first-timer must-tries &amp; YouTube / IG / TikTok hits.</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">' + tabBar + '</div>' +
+            content +
+          '</section>'
+        );
+      }
+
+      /* ---------------- SCREEN 3: TOOLS HUB (12 STANDALONE TOOLS) ---------------- */
       function renderTools() {
         if (!state.activeTool) {
           return (
@@ -3232,6 +3567,7 @@
         const root = document.getElementById('appRoot');
         if (state.screen === 'chapter') root.innerHTML = renderChapter();
         else if (state.screen === 'sights') root.innerHTML = renderSights();
+        else if (state.screen === 'food') root.innerHTML = renderFood();
         else if (state.screen === 'tools') root.innerHTML = renderTools();
         else root.innerHTML = renderExplore();
         bindDynamicEvents();
@@ -3262,6 +3598,17 @@
 
         const js = document.querySelector('[data-jump-sights]');
         if (js) js.addEventListener('click', function () { navigate('sights'); });
+
+        /* Food Screen Listeners */
+        document.querySelectorAll('[data-food-tab]').forEach(function (el) {
+          el.addEventListener('click', function () { state.foodTab = el.getAttribute('data-food-tab'); render(); });
+        });
+        document.querySelectorAll('[data-food-region]').forEach(function (el) {
+          el.addEventListener('click', function () { state.foodRegion = el.getAttribute('data-food-region'); render(); });
+        });
+        document.querySelectorAll('[data-jump-food-practice]').forEach(function (el) {
+          el.addEventListener('click', function () { navigate('chapter', { stopId: 4, mode: 'play' }); });
+        });
 
         /* Sights Screen Listeners */
         document.querySelectorAll('[data-sights-tab]').forEach(function (el) {
