@@ -7,14 +7,14 @@
   <meta name="description" content="A Warm Daylight Tokyo Film photo guide and interactive companion for first-time Japan travelers: 2026–2028 rules, hands-free luggage shipping, swipeable photo stories, calculators, Eki Stamp passport & allergy flashcards." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     /* Theme tokens live strictly on body classes (zero :root block for sandbox/artifact parity) */
     body.theme-light {
       --bg: #FAF7F2;
-      --surface: #FFFFFF;
-      --surface-soft: #F3EDE3;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-soft: rgba(246, 241, 234, 0.92);
       --ink: #171513;
       --muted: #635B53;
       --line: #E8DFD1;
@@ -31,15 +31,29 @@
       --header-bg: rgba(250, 247, 242, 0.88);
       --shadow-card: 0 12px 30px -14px rgba(23, 21, 19, 0.14);
       --shadow-dock: 0 14px 34px -10px rgba(23, 21, 19, 0.22);
-      --grain-opacity: 0.035;
+      --jp-sky-top: #FDFBF7;
+      --jp-sky-mid: #F8F1EA;
+      --jp-sky-bot: #EFE6DD;
+      --jp-sun: #E24436;
+      --jp-sun-opacity: 0.16;
+      --jp-fuji: #1E3A5F;
+      --jp-fuji-opacity: 0.11;
+      --jp-snow: #FFFFFF;
+      --jp-snow-opacity: 0.82;
+      --jp-ridge: #334E73;
+      --jp-ridge-opacity: 0.08;
+      --jp-wave: #1E3A5F;
+      --jp-wave-opacity: 0.065;
+      --jp-sakura: #E57A90;
+      --jp-sakura-opacity: 0.32;
       --scrim: linear-gradient(180deg, rgba(23, 21, 19, 0.30) 0%, rgba(23, 21, 19, 0.62) 52%, rgba(23, 21, 19, 0.92) 100%);
       --scrim-soft: linear-gradient(180deg, rgba(23, 21, 19, 0) 40%, rgba(23, 21, 19, 0.72) 100%);
     }
 
     body.theme-dark {
-      --bg: #0B0D12;
-      --surface: #141822;
-      --surface-soft: #1C2232;
+      --bg: #090D16;
+      --surface: rgba(18, 23, 35, 0.90);
+      --surface-soft: rgba(27, 34, 50, 0.90);
       --ink: #F5F3EE;
       --muted: #B4BCCF;
       --line: #262E42;
@@ -53,10 +67,24 @@
       --amber: #FBBF24;
       --amber-soft: rgba(251, 191, 36, 0.15);
       --dock-bg: rgba(20, 24, 34, 0.86);
-      --header-bg: rgba(11, 13, 18, 0.86);
+      --header-bg: rgba(9, 13, 22, 0.86);
       --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
       --shadow-dock: 0 16px 40px -10px rgba(0, 0, 0, 0.65);
-      --grain-opacity: 0.04;
+      --jp-sky-top: #070B14;
+      --jp-sky-mid: #0D1424;
+      --jp-sky-bot: #151E32;
+      --jp-sun: #EF4444;
+      --jp-sun-opacity: 0.22;
+      --jp-fuji: #60A5FA;
+      --jp-fuji-opacity: 0.14;
+      --jp-snow: #E2E8F0;
+      --jp-snow-opacity: 0.22;
+      --jp-ridge: #94A3B8;
+      --jp-ridge-opacity: 0.09;
+      --jp-wave: #60A5FA;
+      --jp-wave-opacity: 0.075;
+      --jp-sakura: #F472B6;
+      --jp-sakura-opacity: 0.22;
       --scrim: linear-gradient(180deg, rgba(11, 13, 18, 0.32) 0%, rgba(11, 13, 18, 0.64) 52%, rgba(11, 13, 18, 0.94) 100%);
       --scrim-soft: linear-gradient(180deg, rgba(11, 13, 18, 0) 35%, rgba(11, 13, 18, 0.80) 100%);
     }
@@ -69,44 +97,84 @@
       overflow-x: clip;
       background-color: var(--bg);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
       transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms ease;
     }
 
     body {
       min-height: 100vh;
       padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
-      background-image:
-        radial-gradient(circle at 12% 8%, var(--vermilion-soft), transparent 36%),
-        radial-gradient(circle at 88% 12%, var(--indigo-soft), transparent 34%),
-        radial-gradient(circle at 50% 96%, var(--amber-soft), transparent 40%);
+      background-image: linear-gradient(180deg, var(--jp-sky-top) 0%, var(--jp-sky-mid) 52%, var(--jp-sky-bot) 100%);
       background-attachment: fixed;
     }
 
-    body::before {
-      content: '';
+    .japan-backdrop {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       z-index: 0;
-      opacity: var(--grain-opacity);
-      background-image: radial-gradient(rgba(128,120,110,0.8) 0.6px, transparent 0.6px);
-      background-size: 5px 5px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .japan-backdrop .jp-waves-layer {
+      position: absolute;
+      inset: 38% 0 0 0;
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.9) 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.9) 100%);
+    }
+
+    .japan-backdrop .jp-sun-wrap {
+      position: absolute;
+      top: -6%;
+      right: -4%;
+      width: min(52vw, 520px);
+      height: min(52vw, 520px);
+    }
+
+    .japan-backdrop .jp-scene-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: min(44vh, 420px);
+      min-height: 220px;
+    }
+
+    .japan-backdrop .jp-sakura-left {
+      position: absolute;
+      top: 68px;
+      left: -10px;
+      width: 240px;
+      height: 260px;
+    }
+
+    .japan-backdrop .jp-sakura-right {
+      position: absolute;
+      top: 90px;
+      right: -12px;
+      width: 220px;
+      height: 240px;
     }
 
     .font-serif-ed {
-      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
-      font-optical-sizing: auto;
+      font-family: 'Sora', 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.025em;
     }
 
     .font-mono-ed {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .surface-card {
       background: var(--surface);
       border: 1px solid var(--line);
       box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .surface-soft {
@@ -391,13 +459,106 @@
   </style>
 </head>
 <body class="theme-light">
+  <!-- Modern Japanese Scenic Backdrop -->
+  <div class="japan-backdrop" aria-hidden="true">
+    <!-- Subtle Seigaiha (青海波) Ocean Wave Pattern -->
+    <svg class="jp-waves-layer w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="seigaiha" width="60" height="30" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="var(--jp-wave)" stroke-width="1.25" opacity="var(--jp-wave-opacity)">
+            <circle cx="0" cy="30" r="28" />
+            <circle cx="0" cy="30" r="21" />
+            <circle cx="0" cy="30" r="14" />
+            <circle cx="0" cy="30" r="7" />
+            <circle cx="60" cy="30" r="28" />
+            <circle cx="60" cy="30" r="21" />
+            <circle cx="60" cy="30" r="14" />
+            <circle cx="60" cy="30" r="7" />
+            <circle cx="30" cy="15" r="28" />
+            <circle cx="30" cy="15" r="21" />
+            <circle cx="30" cy="15" r="14" />
+            <circle cx="30" cy="15" r="7" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#seigaiha)" />
+    </svg>
+
+    <!-- Minimalist Rising Sun & Halo -->
+    <svg class="jp-sun-wrap" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="jpSunHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--jp-sun)" stop-opacity="var(--jp-sun-opacity)" />
+          <stop offset="55%" stop-color="var(--jp-sun)" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="var(--jp-sun)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="240" cy="155" r="180" fill="url(#jpSunHalo)" />
+      <circle cx="240" cy="155" r="96" fill="var(--jp-sun)" opacity="var(--jp-sun-opacity)" />
+    </svg>
+
+    <!-- Outer Margin Sakura Petals -->
+    <svg class="jp-sakura-left" viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg">
+      <g fill="var(--jp-sakura)" opacity="var(--jp-sakura-opacity)">
+        <path d="M46 42c6-9 18-8 20 1-8 5-14 7-20-1z" transform="rotate(-24 56 42)" />
+        <path d="M92 94c5-8 16-7 18 1-7 4-13 6-18-1z" transform="rotate(18 101 94)" />
+        <path d="M28 136c6-9 19-8 21 2-8 4-15 6-21-2z" transform="rotate(-42 38 136)" />
+        <path d="M74 188c5-7 15-6 17 1-7 4-12 5-17-1z" transform="rotate(32 82 188)" />
+        <path d="M128 32c4-6 13-6 14 1-5 4-10 5-14-1z" transform="rotate(12 135 32)" />
+        <path d="M18 76c4-6 12-5 13 1-5 3-9 4-13-1z" transform="rotate(-12 24 76)" />
+      </g>
+    </svg>
+    <svg class="jp-sakura-right" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg">
+      <g fill="var(--jp-sakura)" opacity="var(--jp-sakura-opacity)">
+        <path d="M160 36c6-8 18-7 20 2-8 4-14 6-20-2z" transform="rotate(28 170 36)" />
+        <path d="M120 82c5-7 15-6 16 1-6 4-11 5-16-1z" transform="rotate(-22 128 82)" />
+        <path d="M178 128c5-8 16-7 18 1-7 4-13 6-18-1z" transform="rotate(-38 187 128)" />
+        <path d="M138 174c6-8 17-7 19 1-8 4-13 6-19-1z" transform="rotate(16 148 174)" />
+        <path d="M84 48c4-6 12-5 13 1-5 3-9 4-13-1z" transform="rotate(42 90 48)" />
+      </g>
+    </svg>
+
+    <!-- Bottom-Anchored Mt. Fuji Silhouette, Layered Ridges & Distant Torii -->
+    <svg class="jp-scene-bottom" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Distant misty mountain ridge -->
+      <path d="M0 320 Q180 230 390 295 T820 275 T1220 250 T1440 285 L1440 420 L0 420 Z" fill="var(--jp-ridge)" opacity="var(--jp-ridge-opacity)" />
+      <!-- Iconic Mt. Fuji silhouette -->
+      <path d="M620 420 C760 375 885 310 960 225 C988 193 1010 156 1028 134 C1038 124 1054 124 1064 134 C1082 156 1104 193 1132 225 C1207 310 1332 375 1440 412 L1440 420 Z" fill="var(--jp-fuji)" opacity="var(--jp-fuji-opacity)" />
+      <!-- Crisp Mt. Fuji Snowcap -->
+      <path d="M1028 134 C1038 124 1054 124 1064 134 C1078 150 1094 176 1111 198 L1094 192 L1076 208 L1056 190 L1038 209 L1019 191 L1000 202 L981 198 C998 176 1014 150 1028 134 Z" fill="var(--jp-snow)" opacity="var(--jp-snow-opacity)" />
+      <!-- Soft foreground rolling hill -->
+      <path d="M0 368 Q260 326 520 362 T1060 356 T1440 342 L1440 420 L0 420 Z" fill="var(--jp-fuji)" opacity="var(--jp-ridge-opacity)" />
+      <!-- Subtle distant Torii gate silhouette on left shoreline -->
+      <g fill="var(--jp-fuji)" opacity="var(--jp-fuji-opacity)" transform="translate(152, 294) scale(0.95)">
+        <path d="M-4 4 C22 -2 54 -2 80 4 L80 11 C54 6 22 6 -4 11 Z" />
+        <rect x="6" y="18" width="64" height="5.5" rx="1.5" />
+        <rect x="16" y="11" width="6" height="46" rx="1" />
+        <rect x="54" y="11" width="6" height="46" rx="1" />
+        <rect x="35" y="11" width="6" height="8" rx="1" />
+      </g>
+    </svg>
+  </div>
+
   <!-- Sticky Top Header + Integrated Navigation -->
   <header class="top-header">
-    <div class="max-w-5xl mx-auto h-[54px] px-4 flex items-center justify-between gap-3">
-      <button type="button" id="brandBtn" class="flex items-center gap-2 border-0 bg-transparent cursor-pointer p-0 text-left shrink-0">
-        <span class="w-8 h-8 rounded-full flex items-center justify-center text-base" style="background: var(--vermilion-soft); color: var(--vermilion);">⛩️</span>
-        <span class="font-serif-ed font-bold text-base sm:text-lg tracking-tight whitespace-nowrap" style="color: var(--ink);">Touchdown Japan</span>
-        <span class="hidden lg:inline-block font-mono-ed text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line);">2026–28</span>
+    <div class="max-w-5xl mx-auto h-[56px] px-4 flex items-center justify-between gap-3">
+      <button type="button" id="brandBtn" class="flex items-center gap-2.5 border-0 bg-transparent cursor-pointer p-0 text-left shrink-0 group">
+        <span class="w-[34px] h-[34px] rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105" style="background: linear-gradient(135deg, #E13E2F 0%, #B91C1C 100%); box-shadow: 0 6px 14px -4px rgba(185, 28, 28, 0.45);">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Rising sun dot -->
+            <circle cx="14" cy="11.5" r="3" fill="#FDE68A" />
+            <!-- Minimalist Mt. Fuji peak -->
+            <path d="M7.5 21.5L13.1 14.3C13.6 13.7 14.4 13.7 14.9 14.3L20.5 21.5H7.5Z" fill="#FFFFFF" fill-opacity="0.28" />
+            <path d="M11.6 16.2L13.1 14.3C13.6 13.7 14.4 13.7 14.9 14.3L16.4 16.2L14.8 15.6L14 16.6L13.2 15.6L11.6 16.2Z" fill="#FFFFFF" fill-opacity="0.95" />
+            <!-- Crisp geometric Torii gate -->
+            <path d="M4.5 7.4C10.5 5.7 17.5 5.7 23.5 7.4V9.3C17.5 7.9 10.5 7.9 4.5 9.3V7.4Z" fill="#FFFFFF" />
+            <rect x="6.5" y="10.8" width="15" height="2" rx="1" fill="#FFFFFF" />
+            <rect x="9.1" y="8.8" width="2.2" height="13.2" rx="1" fill="#FFFFFF" />
+            <rect x="16.7" y="8.8" width="2.2" height="13.2" rx="1" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="font-serif-ed font-extrabold text-[15px] sm:text-[17px] tracking-tight whitespace-nowrap leading-none" style="color: var(--ink);">Touchdown <span style="color: var(--vermilion);">Japan</span></span>
+        <span class="hidden lg:inline-flex items-center gap-1 font-mono-ed text-[10px] font-semibold px-2 py-0.5 rounded-full leading-none" style="background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line);">日本 · 2026–28</span>
       </button>
 
       <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
